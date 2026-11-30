@@ -147,7 +147,14 @@
         "ERMI Testing",
         "Well Water Testing",
         "Thermal Imaging Inspection",
-        "Pre-Purchase Real Estate Inspection"
+        "Pre-Purchase Real Estate Inspection",
+        "Radon Testing",
+        "VOC Testing",
+        "MVOC Hidden Mold Testing",
+        "Formaldehyde Testing",
+        "Allergen Testing",
+        "Dust and Particulate Identification",
+        "Meth Residue Screening"
       ],
       "hasCredential": {
         "@type": "EducationalOccupationalCredential",
@@ -200,7 +207,15 @@
           {
             "@type": "Offer",
             "itemOffered": { "@type": "Service", "name": "DIY Microbial Air & Surface Sampling" }
-          }
+          },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "MVOC (Hidden-Mold) Testing" }, "url": "https://www.olympicinspect.com/mvoc-hidden-mold-testing" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Radon Testing" }, "url": "https://www.olympicinspect.com/radon-testing" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "VOC & Indoor Air Quality Testing" }, "url": "https://www.olympicinspect.com/voc-air-quality-testing" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Formaldehyde Testing" }, "url": "https://www.olympicinspect.com/formaldehyde-testing" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Allergen Testing" }, "url": "https://www.olympicinspect.com/allergen-testing" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dust & Particulate Identification" }, "url": "https://www.olympicinspect.com/dust-particulate-testing" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Meth & Drug-Residue Screening" }, "url": "https://www.olympicinspect.com/meth-residue-testing" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Healthy Home Package" }, "url": "https://www.olympicinspect.com/healthy-home-package" }
         ]
       },
       "potentialAction": {
@@ -348,6 +363,7 @@
             </a>
             <div class="nav-links">
                 <a href="#services">Services</a>
+                <a href="#add-ons">Air Quality</a>
                 <a href="#markets">Markets</a>
                 <a href="#locations">Locations</a>
                 <a href="#about">About</a>
@@ -365,6 +381,7 @@
     <div class="mobile-drawer" id="mobileDrawer">
         <button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
         <a href="#services">Services</a>
+        <a href="#add-ons">Air Quality Testing</a>
         <a href="#markets">Markets</a>
         <a href="#locations">Locations</a>
         <a href="#about">About</a>
@@ -381,7 +398,9 @@
                 <div class="hero-content reveal">
                     <span class="hero-eyebrow hero-eyebrow--glow">Upfront pricing &middot; No hidden fees</span>
                     <h1><span class="accent">Breathe Easier</span> Indoors.</h1>
+                    <p class="hero-subhead">Mold, radon, air quality, and water testing &mdash; a clear picture of what you&rsquo;re breathing, in plain English.</p>
                     <p class="lead">Family-owned mold and air quality testing for homes and businesses across Washington. Honest answers. Lab-backed reports. No remediation upsell.</p>
+                    <p class="hero-trustline">Independent and family-owned. We don&rsquo;t offer remediation, so our only job is to give you honest results.</p>
                     <div class="hero-ctas">
                         <a href="#book" class="btn-primary">Book an Inspection</a>
                         <a href="#calculator" class="btn-outline">Get an Estimate</a>
@@ -466,7 +485,7 @@
                 <h2 class="section-title reveal">Tests &amp; Inspections We Offer</h2>
             </div>
             <p class="section-sub reveal">If you need it, we&rsquo;ve probably done it. Wondering if mold is affecting your air quality? Here&rsquo;s how easy it is to get answers with Olympic Inspections &amp; Testing.</p>
-            <div class="services-grid">
+            <div class="services-grid services-grid--center">
                 <div class="service-card reveal">
                     <div class="service-icon" aria-hidden="true">🔬</div>
                     <h3>Complete Mold Inspection</h3>
@@ -476,6 +495,13 @@
                     <div class="service-icon" aria-hidden="true">💨</div>
                     <h3>DIY Microbial Air &amp; Surface Sampling</h3>
                     <p>This service is designed for clients who already have a good understanding of what they need and simply want us to handle the sampling process. It&rsquo;s ideal for those who want to verify whether an issue exists, as well as for contractors working with clients who need confirmation that the air and surfaces are clear. We take care of the sampling so you can focus on the rest.</p>
+                </div>
+                <!-- MVOC sits with the mold cards per Luke (2026-11-29): it is a hidden-mold test. -->
+                <div class="service-card reveal">
+                    <div class="service-icon" aria-hidden="true">🔎</div>
+                    <h3>MVOC (Hidden-Mold) Testing</h3>
+                    <p>Microbial VOCs are the gases mold produces as it grows &mdash; often detectable before mold is visible, such as behind walls or beneath flooring. An MVOC air test helps determine whether a hidden mold source is contributing to a musty odor, and pairs naturally with our mold inspections. Accredited-lab analysis, plain-English results.</p>
+                    <a href="/mvoc-hidden-mold-testing" class="card-link">Request a quote &rarr;</a>
                 </div>
                 <div class="service-card reveal">
                     <div class="service-icon" aria-hidden="true">🧪</div>
@@ -488,6 +514,66 @@
                     <p>We test wells and general water quality for peace of mind. Whether it&rsquo;s a private well, a city tap that suddenly tastes off, or pre-purchase due-diligence, we collect samples and ship them to an accredited lab &mdash; coliform bacteria, E. coli, nitrates, lead, arsenic, hardness, pH, and the panel your situation calls for. Real-estate-ready chain-of-custody, plain-English results.</p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- ADD-ON & SPECIALTY TESTING (added 2026-11-29, Luke's brief).
+         Secondary to mold: lighter section, flat cards, NO prices,
+         never name the lab, no asbestos/lead. Each card links to its
+         own SEO page (scripts/oit-addon-testing-pages.mjs). MVOC lives
+         in the mold grid above, per Luke. -->
+    <section id="add-ons" class="addons">
+        <div class="container">
+            <div class="section-titlewrap">
+                <h2 class="section-title reveal">Add-On &amp; Specialty Testing</h2>
+            </div>
+            <p class="section-sub reveal">Beyond mold: we now offer radon, VOC air-quality, hidden-mold (MVOC), formaldehyde, and allergen testing &mdash; all through an accredited lab.</p>
+            <p class="addons-note reveal"><em>Add any of these to your inspection &mdash; or book them on their own. All analyzed by an accredited lab.</em></p>
+            <div class="addons-grid">
+                <a href="/radon-testing" class="addon-card reveal">
+                    <span class="addon-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4"/><path d="M4 20h16"/></svg></span>
+                    <h3>Radon Testing</h3>
+                    <p>Radon is a naturally occurring, odorless gas that can collect indoors. The EPA recommends testing every home, and it&rsquo;s a routine request during real-estate transactions. We place a lab-grade monitor for 48&ndash;96 hours, then send it to an accredited lab for clear, plain-English results. For homes on a private well, we also offer radon-in-water testing. Real-estate-ready chain-of-custody.</p>
+                    <span class="addon-cta">Request a quote &rarr;</span>
+                </a>
+                <a href="/voc-air-quality-testing" class="addon-card reveal">
+                    <span class="addon-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span>
+                    <h3>VOC &amp; Indoor Air Quality Testing</h3>
+                    <p>Volatile Organic Compounds (VOCs) are chemicals that off-gas from materials like paint, flooring, adhesives, cleaning products, and stored fuels &mdash; a common source of indoor-air complaints. We collect an air sample and an accredited lab identifies what&rsquo;s present, so you have facts rather than guesses. Plain-English results.</p>
+                    <span class="addon-cta">Request a quote &rarr;</span>
+                </a>
+                <a href="/formaldehyde-testing" class="addon-card reveal">
+                    <span class="addon-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></span>
+                    <h3>Formaldehyde Testing</h3>
+                    <p>Formaldehyde off-gasses from materials common in new and remodeled homes &mdash; cabinetry, laminate and LVP flooring, pressed-wood furniture, and some insulation. If your home is newly built, recently renovated, or newly furnished, a formaldehyde air test shows where levels stand. Accredited-lab analysis, plain-English results.</p>
+                    <span class="addon-cta">Request a quote &rarr;</span>
+                </a>
+                <a href="/allergen-testing" class="addon-card reveal">
+                    <span class="addon-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c0-6 2.2-10 8-12-1 7-4 11-8 12z"/><path d="M12 21c0-5-2.2-8.2-7-9.2 1 5 3 8.2 7 9.2z"/></svg></span>
+                    <h3>Allergen Testing</h3>
+                    <p>Dust-mite, pet dander, cockroach, and rodent allergens are common triggers for year-round congestion, sneezing, and asthma. From a single dust sample, an accredited lab measures the specific allergens present in the home &mdash; useful for allergy-sensitive households and for pre-purchase peace of mind.</p>
+                    <span class="addon-cta">Request a quote &rarr;</span>
+                </a>
+                <a href="/dust-particulate-testing" class="addon-card reveal">
+                    <span class="addon-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="1.6"/><circle cx="13" cy="5" r="1.1"/><circle cx="18" cy="9" r="1.8"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="15" r="1.5"/><circle cx="6" cy="18" r="1.3"/><circle cx="19" cy="19" r="1"/></svg></span>
+                    <h3>Dust &amp; Particulate Identification</h3>
+                    <p>Not every irritant is mold. Fiberglass, soot and char, skin cells, pollen, and construction dust can all look alike. This test identifies what&rsquo;s actually settling in the home, so the right issue gets addressed. Accredited-lab analysis, plain-English results.</p>
+                    <span class="addon-cta">Request a quote &rarr;</span>
+                </a>
+                <a href="/meth-residue-testing" class="addon-card reveal">
+                    <span class="addon-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 13.5l2 2 4-4.5"/></svg></span>
+                    <h3>Meth &amp; Drug-Residue Screening</h3>
+                    <p>Surface methamphetamine residue isn&rsquo;t visible and can remain long after use. Our lab-analyzed surface wipe gives buyers, landlords, and property managers a clear result. Note: this is a screening test, not a state cleanup clearance.</p>
+                    <span class="addon-cta">Request a quote &rarr;</span>
+                </a>
+                <a href="/healthy-home-package" class="addon-card addon-card--wide reveal">
+                    <span class="addon-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4.5 9 4.5-9 4.5-9-4.5z"/><path d="M3 7.5v9l9 4.5 9-4.5v-9"/><path d="M12 12v9"/></svg></span>
+                    <h3>Healthy Home Package</h3>
+                    <p>A single-visit bundle of our most-requested tests &mdash; radon, VOC/MVOC air quality, and an allergen panel &mdash; for an overall picture of your home&rsquo;s air.</p>
+                    <span class="addon-cta">Request a quote &rarr;</span>
+                </a>
+            </div>
+            <p class="addons-note reveal">Serving Sequim, Port Angeles, Port Townsend, and the Olympic Peninsula. <a href="/indoor-air-quality-testing" style="color: var(--forest); font-weight: 600;">All air quality tests &rarr;</a></p>
         </div>
     </section>
 
@@ -1060,7 +1146,7 @@
                         </div>
                         <div>
                             <strong>Olympic Inspections &amp; Testing</strong>
-                            <small>Mold &middot; Water</small>
+                            <small>Mold &middot; Air &middot; Water</small>
                         </div>
                     </div>
                     <p style="font-size: 0.9rem; color: rgba(250,246,238,0.65); line-height: 1.6; max-width: 320px;">
@@ -1083,6 +1169,7 @@
                         <li><a href="/mold-inspection-sequim-wa">Mold Inspection</a></li>
                         <li><a href="/ermi-testing-olympic-peninsula">ERMI Testing</a></li>
                         <li><a href="/well-water-testing-sequim">Well Water Testing</a></li>
+                        <li><a href="/indoor-air-quality-testing">Air Quality Testing</a></li>
                         <li><a href="/#book">Book inspection</a></li>
                     </ul>
                 </div>

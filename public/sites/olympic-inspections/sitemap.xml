@@ -58,4 +58,16 @@
   <url><loc>https://www.olympicinspect.com/mold-inspection-tumwater</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.olympicinspect.com/mold-inspection-yelm</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
+
+  <!-- Add-on & specialty testing, Olympic Peninsula (added 2026-11-29) -->
+  <url><loc>https://www.olympicinspect.com/indoor-air-quality-testing</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.olympicinspect.com/radon-testing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.olympicinspect.com/voc-air-quality-testing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.olympicinspect.com/mvoc-hidden-mold-testing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.olympicinspect.com/formaldehyde-testing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.olympicinspect.com/allergen-testing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.olympicinspect.com/dust-particulate-testing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.olympicinspect.com/meth-residue-testing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.olympicinspect.com/healthy-home-package</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
 </urlset>
