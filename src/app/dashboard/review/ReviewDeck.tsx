@@ -432,7 +432,7 @@ function VehicleView({
       {c.why ? (
         <div className="mt-4">
           <div className="text-[11px] uppercase tracking-wide text-slate-400">Is it a good deal</div>
-          <p className="mt-1 text-[15px] leading-relaxed">{c.why.replace(/^(STEAL|GOOD|FAIR|HIGH)\.\s*/, "")}</p>
+          <p className="mt-1 whitespace-pre-line text-[15px] leading-relaxed">{c.why.replace(/^(STEAL|GOOD|FAIR|HIGH)\.\s*/, "")}</p>
         </div>
       ) : null}
       <div className="mt-4">
