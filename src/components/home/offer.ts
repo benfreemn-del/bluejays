@@ -1,6 +1,6 @@
 // Single source of truth for the homepage offer (repositioned 2026-12-06:
 // business licensing + logo + website for local small businesses, with trades accepted).
-// ⚠️ Logo + licensing prices are DRAFTS pending Ben's sign-off. Change them here only.
+// Prices approved by Ben 2026-12-06 ($197 licensing, $297 logo, $1,297 bundle). Change them here only.
 // CLAUDE.md rule: every price mention of the website must say it includes
 // domain registration AND hosting setup.
 
