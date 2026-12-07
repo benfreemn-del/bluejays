@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "crypto";
 import { checkSessionCookie } from "@/lib/auth";
 import { rateLimit } from "@/lib/rate-limit";
-import { authenticateByEmail } from "@/lib/bluejays-auth";
+import { authenticateByEmail, authenticateOwnerByPassword } from "@/lib/bluejays-auth";
 
 /**
  * Login endpoint — Q4=A locked 2026-05-08. Two passwords supported:
@@ -71,6 +71,17 @@ export async function POST(request: NextRequest) {
     } else if (SALES_PASSWORD && password === SALES_PASSWORD) {
       role = "sales";
       tokenSource = SALES_PASSWORD;
+    }
+  }
+
+  // Path 3: password only, matched against the owner's own login.
+  if (!role && password && !email) {
+    const user = await authenticateOwnerByPassword(password);
+    if (user) {
+      role = "owner";
+      userId = user.id;
+      userName = user.name;
+      tokenSource = OWNER_PASSWORD;
     }
   }
 

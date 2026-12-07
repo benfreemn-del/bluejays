@@ -81,6 +81,29 @@ export async function authenticateByEmail(
   return user;
 }
 
+/**
+ * Password-only login (email left blank): match the owner account by
+ * password alone. Owner only, so a sales password can't be guessed into
+ * owner access, and only when exactly one owner matches.
+ */
+export async function authenticateOwnerByPassword(
+  password: string,
+): Promise<BluejaysUser | null> {
+  const { data, error } = await getSupabase()
+    .from("bluejays_users")
+    .select("*")
+    .eq("role", "owner")
+    .eq("active", true)
+    .eq("password_hash", sha256Password(password));
+  if (error || !data || data.length !== 1) return null;
+  const user = data[0] as BluejaysUser;
+  await getSupabase()
+    .from("bluejays_users")
+    .update({ last_login_at: new Date().toISOString() })
+    .eq("id", user.id);
+  return user;
+}
+
 export async function listUsers(): Promise<BluejaysUser[]> {
   const { data, error } = await getSupabase()
     .from("bluejays_users")
