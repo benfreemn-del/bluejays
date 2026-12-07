@@ -137,6 +137,7 @@ const PROTECTED_PATHS = [
   "/api/domains",
   "/api/managed-domains",  // Command-center domain inventory — admin-only
   "/api/outbox",          // bj ai Day-4 outbox approval endpoints — admin-only
+  "/api/money-maker/outcome", // Ben logs call outcomes from /dashboard/money — admin-only
   "/funnel-tracker",
 ];
 

@@ -9,6 +9,7 @@ import AuditFaqVideos from "./AuditFaqVideos";
 import AuditCTAHub from "./AuditCTAHub";
 import StickyBookCallPill from "./StickyBookCallPill";
 import PrintPdfButton from "./PrintPdfButton";
+import NeighborAudit from "./NeighborAudit";
 
 const PRINT_CSS = `@media print {
   @page { margin: 0.5in; size: letter; }
@@ -64,6 +65,7 @@ type Audit = {
   prospect_id: string;
   generated_at: string | null;
   first_viewed_at: string | null;
+  metadata: Record<string, unknown> | null;
 };
 
 type Prospect = { business_name: string };
@@ -89,7 +91,7 @@ export default async function ProductAuditResultsPage({
   const { data: audit } = await supabase
     .from("site_audits")
     .select(
-      "id, status, audit_content, target_url, business_category, prospect_id, generated_at, first_viewed_at",
+      "id, status, audit_content, target_url, business_category, prospect_id, generated_at, first_viewed_at, metadata",
     )
     .eq("id", id)
     .maybeSingle();
@@ -132,6 +134,20 @@ export default async function ProductAuditResultsPage({
       view_count: (await getViewCount(id)) + 1,
     })
     .eq("id", id);
+
+  // Leads Ben called himself get the plain "note from Ben" version, not the
+  // agency-style leak report. Trust is the whole pitch on those calls.
+  if (a.metadata?.submittedFrom === "money_maker") {
+    return (
+      <NeighborAudit
+        businessName={businessName}
+        targetUrl={a.target_url}
+        content={content}
+        benPhone={process.env.BEN_PHONE || ""}
+        generatedAt={a.generated_at}
+      />
+    );
+  }
 
   // Top 5 fixes — pulled from the pre-ranked prioritizedRoadmap.
   // If the audit only generated 3 fixes (small site), we show what's

@@ -29,14 +29,15 @@ export async function POST(
 ) {
   const auth = request.headers.get("authorization");
   const cronSecret = process.env.CRON_SECRET;
-  if (cronSecret && auth !== `Bearer ${cronSecret}`) {
-    // Allow dashboard-authenticated calls too — the middleware will
-    // have already stripped any non-admin requests before we get here
-    // since the route isn't in PUBLIC_API_PATHS. So this is a belt-and-
-    // suspenders gate for direct curl/test calls.
-    if (auth !== "Bearer dev") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+  // Locked 2026-12-06: the old "Bearer dev" fallback was accepted even in
+  // production, so anyone could trigger paid AI audits + the Day 0 email.
+  // Now the cron secret is required whenever it is set; "dev" only works
+  // on a machine with no secret (local dev).
+  const authorized = cronSecret
+    ? auth === `Bearer ${cronSecret}`
+    : process.env.NODE_ENV !== "production" && auth === "Bearer dev";
+  if (!authorized) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   if (!isSupabaseConfigured()) {

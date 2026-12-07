@@ -75,7 +75,7 @@ async function runCron(request?: NextRequest) {
   // index lookup is cheap.
   const { data: auditRows, error: auditErr } = await supabase
     .from("site_audits")
-    .select("id, prospect_id, created_at, target_url")
+    .select("id, prospect_id, created_at, target_url, metadata")
     .eq("status", "ready")
     .lte("created_at", fiveDaysAgo);
 
@@ -84,7 +84,11 @@ async function runCron(request?: NextRequest) {
     return NextResponse.json({ error: auditErr.message }, { status: 500 });
   }
 
-  const audits = auditRows || [];
+  // Money-maker cold audits are built for Ben's call sheet, not requested
+  // by the business, so they never trigger a paid postcard automatically.
+  const audits = (auditRows || []).filter(
+    (r) => (r.metadata as Record<string, unknown> | null)?.submittedFrom !== "money_maker",
+  );
   if (audits.length === 0) {
     return NextResponse.json({
       message: "No audits past Day 5 yet.",

@@ -46,6 +46,7 @@ export type NavTabId =
   | "sales-pipeline"
   | "win-loss"
   | "sales-portal"
+  | "money-calls"
   | "case-studies"
   | "ai-skills"
   | "ai-bots"
@@ -140,6 +141,13 @@ const CATEGORIES: NavCategory[] = [
         emoji: "📉",
         href: "/dashboard/win-loss",
         hint: "Why we won / lost — last 30d",
+      },
+      {
+        id: "money-calls",
+        label: "Today's Calls",
+        emoji: "📞",
+        href: "/dashboard/money",
+        hint: "Ben's local call sheet: hook, script, voicemail, log it",
       },
       {
         id: "sales-portal",

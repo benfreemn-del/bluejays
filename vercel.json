@@ -179,6 +179,10 @@
     {
       "path": "/api/leads/sweep-following-up",
       "schedule": "0 15 * * *"
+    },
+    {
+      "path": "/api/money-maker/run",
+      "schedule": "5 13,14,15 * * 1-5"
     }
   ],
   "functions": {
@@ -186,6 +190,9 @@
       "maxDuration": 300
     },
     "src/app/api/audit/generate/[id]/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/money-maker/run/route.ts": {
       "maxDuration": 300
     }
   }

@@ -65,6 +65,17 @@ export async function dropVoicemail(
     sentAt: new Date().toISOString(),
   };
 
+  // HARD OFF (Ben, 2026-12-06): a prerecorded / AI-voice voicemail drop on a
+  // sales call needs prior express consent under the TCPA (FCC 2022: ringless
+  // voicemail is a call; FCC 2024: AI voices are "artificial"), and Washington
+  // RCW 80.36.400 bans recorded-message sales calls. Ben leaves voicemails
+  // himself, live, from the call sheet. Do not re-enable for cold prospects.
+  if (process.env.VOICEMAIL_DROPS_LEGAL_REVIEWED !== "yes-inbound-consent-only") {
+    console.log(`  [BLOCKED] Voicemail drop for ${businessName} refused: prerecorded sales voicemail is disabled.`);
+    drop.status = "failed";
+    return drop;
+  }
+
   if (!TWILIO_ACCOUNT_SID || !TWILIO_AUTH_TOKEN || !TWILIO_PHONE_NUMBER) {
     console.log(`  [MOCK] Voicemail drop to ${to} for ${businessName}`);
     drop.status = "sent";
