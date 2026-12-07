@@ -26,7 +26,9 @@ export default function LoginPage() {
     });
 
     if (res.ok) {
-      router.push("/dashboard");
+      // Owner lands on the daily review (money maker + vehicle pitches).
+      const j = await res.json().catch(() => ({}));
+      router.push(j.role === "owner" ? "/dashboard/review" : "/dashboard");
     } else {
       const j = await res.json().catch(() => ({ error: "Invalid email or password" }));
       setError(j.error || "Invalid email or password");
