@@ -102,9 +102,9 @@ export function localProofFor(tradeKey: string, county: string): string {
 /** Daily volume knobs. Ben wants 30 to 40 live dials a day. */
 export const DAILY = {
   /** New leads to add per run (cron runs a few times each morning). */
-  newLeadsPerRun: 15,
+  newLeadsPerRun: 10,
   /** Max Google searches per run (each ~ $0.03 + details per result). */
-  searchesPerRun: 6,
+  searchesPerRun: 4,
   /** Audits per run, each ~30 to 60 s and ~$0.03. */
   auditsPerRun: 6,
   /** Copy (hook + scripts) per run, ~$0.01 each. */
