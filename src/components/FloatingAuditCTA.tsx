@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
+// "/" removed 2026-12-06: the new homepage has its own sticky nav with a "Free review" button.
 const ALLOW_PATTERNS: Array<RegExp> = [
-  /^\/$/,
   /^\/v2(\/|$)/,
   /^\/templates(\/|$)/,
 ];

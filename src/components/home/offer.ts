@@ -1,0 +1,77 @@
+// Single source of truth for the homepage offer (repositioned 2026-12-06:
+// business licensing + logo + website for local small businesses, with trades accepted).
+// ⚠️ Logo + licensing prices are DRAFTS pending Ben's sign-off. Change them here only.
+// CLAUDE.md rule: every price mention of the website must say it includes
+// domain registration AND hosting setup.
+
+export const CONTACT_EMAIL = "ben@bluejayportfolio.com";
+export const REVIEW_HREF = "/audit";
+
+export type Service = {
+  id: string;
+  name: string;
+  kicker: string;
+  price: string;
+  priceNote: string;
+  pitch: string;
+  includes: string[];
+};
+
+export const SERVICES: Service[] = [
+  {
+    id: "licensing",
+    name: "Business licensing",
+    kicker: "Make it official",
+    price: "$197",
+    priceNote: "+ state filing fees, paid at cost",
+    pitch:
+      "The paperwork most people put off for a year. I file it, track it and hand you a folder with everything in it.",
+    includes: [
+      "Washington LLC formation (or sole prop setup)",
+      "UBI number + state business license",
+      "City and county endorsements you need",
+      "Federal EIN for banking and taxes",
+      "A one-page checklist of your renewal dates",
+    ],
+  },
+  {
+    id: "logo",
+    name: "Logo + brand kit",
+    kicker: "Look the part",
+    price: "$297",
+    priceNote: "one-time, you own every file",
+    pitch:
+      "A mark that looks right on a truck door, a hat and a phone screen. Three directions, then we refine your favorite.",
+    includes: [
+      "3 original logo concepts, 2 rounds of edits",
+      "Color palette + fonts that match",
+      "Files for print, web, social and vinyl",
+      "Business card and social profile versions",
+      "Full ownership and source files",
+    ],
+  },
+  {
+    id: "website",
+    name: "Custom website",
+    kicker: "Get found, get called",
+    price: "$997",
+    priceNote: "one-time, includes domain registration and hosting setup",
+    pitch:
+      "A fast, custom site built for your trade and your town. You see it finished before you pay a dime.",
+    includes: [
+      "Custom design for your industry (no templates)",
+      "Domain registration and hosting setup included",
+      "Built to rank on Google in your service area",
+      "Quote and contact forms that text you leads",
+      "$100/year after year one for hosting and updates",
+    ],
+  },
+];
+
+export const BUNDLE = {
+  name: "Open for Business",
+  price: "$1,297",
+  priceNote: "+ state filing fees",
+  separately: "$1,491",
+  line: "License, logo and website together. The whole starting line, done in about two weeks.",
+};

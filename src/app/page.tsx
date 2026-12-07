@@ -1,71 +1,67 @@
 import type { Metadata } from "next";
-import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
-import AboutBen from "@/components/AboutBen";
-import AgencySection from "@/components/AgencySection";
-import FAQ from "@/components/FAQ";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import AuditTestimonials from "@/app/audit/AuditTestimonials";
+import { Fraunces } from "next/font/google";
+import HomePage from "@/components/home/HomePage";
+import "@/components/home/home.css";
 import { jsonLdString, organizationLd } from "@/lib/json-ld";
 
 const BASE_URL = "https://bluejayportfolio.com";
 const OG_IMAGE = `${BASE_URL}/og-image.png`;
 
-// Metadata rewritten 2026-05-14 per ICP niche-down (memory:
-// recent_locked_decisions.md). Two verticals only — niche product
-// manufacturers + indie authors. Headline leads with vertical-specific
-// positioning per the Luis 1-yr-validated "Optimize for the Customer
-// You Already Have the Most Of" framework.
+// Homepage repositioned 2026-12-06 (Ben): business licensing + logo + website for
+// local small businesses, Ben in Quilcene, trades welcome. Replaces the 2026-05-14
+// "AI Marketing Systems for Product Makers + Indie Authors" homepage. The AI system
+// offer still lives at /agency and is linked from the footer.
+const display = Fraunces({ subsets: ["latin"], variable: "--font-display", display: "swap", axes: ["opsz"] });
+
+const TITLE = "BlueJays | Business Licensing, Logos + Websites | Olympic Peninsula, WA";
+const DESCRIPTION =
+  "Ben Freeman files your Washington business license, designs your logo and builds your website. $997 websites include domain registration and hosting setup. Free review. Trades welcome.";
+
 export const metadata: Metadata = {
-  title: "BlueJays | AI Marketing Systems for Product Makers + Indie Authors",
-  description:
-    "Custom AI marketing systems for niche product manufacturers and indie author series. Built by the team behind Tekky's full sales funnel and the Bloodlines author showcase. Free 60-second audit.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: BASE_URL },
   openGraph: {
     type: "website",
     siteName: "BlueJays",
-    title: "BlueJays | AI Marketing Systems for Product Makers + Indie Authors",
-    description:
-      "We build product brands (manufacturers + indie authors) a marketing system that owns the customer relationship. See yours free first.",
+    title: "Licensed, branded and online. Without the runaround.",
+    description: DESCRIPTION,
     url: BASE_URL,
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "BlueJays — AI marketing systems for product makers and indie authors" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "BlueJays: business licensing, logos and websites" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "BlueJays | AI Marketing Systems for Product Makers + Indie Authors",
-    description:
-      "Product brands (manufacturers + indie authors) get an AI marketing system that owns the customer relationship.",
+    title: "BlueJays | Business licensing, logos + websites",
+    description: DESCRIPTION,
     images: [OG_IMAGE],
+  },
+};
+
+const servicesLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "BlueJays",
+  url: BASE_URL,
+  founder: { "@type": "Person", name: "Ben Freeman" },
+  address: { "@type": "PostalAddress", addressLocality: "Quilcene", addressRegion: "WA", addressCountry: "US" },
+  areaServed: ["Olympic Peninsula", "Washington", "United States"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Business setup services",
+    itemListElement: [
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Washington business licensing and LLC setup" }, price: "197", priceCurrency: "USD" },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Logo and brand kit" }, price: "297", priceCurrency: "USD" },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom website, includes domain registration and hosting setup" }, price: "997", priceCurrency: "USD" },
+    ],
   },
 };
 
 export default function Home() {
   return (
-    <main>
-      {/* Organization JSON-LD — helps Google build the BlueJays
-          knowledge-panel card in search. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdString(organizationLd()) }}
-      />
-      {/* RetargetingPixels now mounted globally in src/app/layout.tsx so the
-          gtag library + Meta Pixel load on every route (including /audit form
-          submits, claim flow, etc.). */}
-      <Hero />
-      {/* Hormozi reorder 2026-05-14: proof BEFORE the pitch. AuditTestimonials
-          (real Luke/Erik/Michelle/Bonnie quotes) moves above AgencySection so
-          the $10K pitch lands on a believer, not a stranger. About.tsx was
-          deleted in the same pass — its 4 feature cards moved into AboutBen
-          as a "How it works" strip so the page has one founder section, not
-          two competing about blocks. */}
-      <AuditTestimonials />
-      <AgencySection />
-      <Stats />
-      <AboutBen />
-      <FAQ />
-      <Contact />
-      <Footer />
-    </main>
+    <div className={display.variable}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(organizationLd()) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesLd) }} />
+      <HomePage />
+    </div>
   );
 }
