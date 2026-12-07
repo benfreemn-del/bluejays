@@ -162,7 +162,8 @@ function esc(s: string): string {
 // USA for the physical address requirement plus a plain-text opt-out
 // link. The Unsubscribe header is where Gmail's native opt-out UI
 // pulls its data from, so the in-body link is belt-and-suspenders.
-export const EMAIL_FOOTER = `Quilcene, WA · Opt out: {{unsubUrl}}`;
+// CAN-SPAM needs a full valid postal address (a USPS PO Box counts). Ben, 2026-12-06.
+export const EMAIL_FOOTER = `PO Box 373, Quilcene, WA 98376 · Opt out: {{unsubUrl}}`;
 
 /**
  * Deterministic A/B variant assignment — same prospect always gets the same variant.
@@ -403,7 +404,7 @@ ${psBlock}${EMAIL_FOOTER.replace("{{unsubUrl}}", getShortUnsubUrl(prospect))}`;
     <p style="margin:0 0 16px;"><a href="mailto:bluejaycontactme@gmail.com" style="color:#6b7280;">bluejaycontactme@gmail.com</a></p>
     ${vertical.systemPsLine ? `<p style="margin:0 0 16px;color:#9ca3af;font-size:12px;">${esc(vertical.systemPsLine)}</p>` : ""}
     <p style="margin:0;color:#9ca3af;font-size:11px;line-height:1.4;">
-      Quilcene, WA · <a href="${esc(getShortUnsubUrl(prospect))}" style="color:#9ca3af;">Opt out</a>
+      PO Box 373, Quilcene, WA 98376 · <a href="${esc(getShortUnsubUrl(prospect))}" style="color:#9ca3af;">Opt out</a>
     </p>
     ${getTrackingPixel(prospect.id)}
   `)

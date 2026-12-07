@@ -121,4 +121,6 @@ export const BEN = {
   phone: process.env.BEN_PHONE || "",
   site: "bluejayportfolio.com",
   email: "ben@bluejayportfolio.com",
+  /** CAN-SPAM postal address (USPS PO Box), Ben 2026-12-06. */
+  mailingAddress: "PO Box 373, Quilcene, WA 98376",
 };

@@ -113,7 +113,9 @@ export function fillEmail(lead: LeadRow, base = "https://bluejayportfolio.com") 
   const body = (lead.email_body || "")
     .replace(/\{\{AUDIT_LINK\}\}/g, auditLink)
     .replace(/\{\{BEN_PHONE\}\}/g, BEN.phone || "(my cell)");
-  return { subject: lead.email_subject || `${lead.business_name}`, body };
+  // CAN-SPAM: every commercial email carries a postal address and a way to opt out.
+  const footer = `\n\n--\nBen Freeman, BlueJays · ${BEN.mailingAddress}\nIf you'd rather not hear from me, reply "stop" and I won't write again.`;
+  return { subject: lead.email_subject || `${lead.business_name}`, body: body.trimEnd() + footer };
 }
 
 export async function getReviewList() {
