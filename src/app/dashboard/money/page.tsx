@@ -63,7 +63,7 @@ export default async function MoneyPage() {
       <section className="mx-auto max-w-4xl px-4 sm:px-6 py-6 space-y-3">
         {stats.toReview > 0 ? (
           <Link
-            href="/dashboard/money/review"
+            href="/dashboard/review"
             className="block rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 font-semibold text-amber-100 hover:bg-amber-400/15"
           >
             {stats.toReview} new {stats.toReview === 1 ? "business is" : "businesses are"} waiting for your OK before anyone calls or emails them →

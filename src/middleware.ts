@@ -139,6 +139,7 @@ const PROTECTED_PATHS = [
   "/api/outbox",          // bj ai Day-4 outbox approval endpoints — admin-only
   "/api/money-maker/outcome", // Ben logs call outcomes from /dashboard/money — admin-only
   "/api/money-maker/review",  // Ben approves/vetoes leads before any outreach — admin-only
+  "/api/money-maker/decide",  // /dashboard/review approve/veto/hold for businesses + vehicle pitches — admin-only
   "/funnel-tracker",
 ];
 
