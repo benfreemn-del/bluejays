@@ -40,3 +40,7 @@ create table if not exists public.money_maker_leads (
 );
 create index if not exists money_maker_leads_queue_idx on public.money_maker_leads (stage, status, next_call_at, priority desc);
 alter table public.money_maker_leads enable row level security;
+
+-- Review gate (Ben 2026-12-06: "I want to see the list and veto any before we reach out").
+alter table public.money_maker_leads add column if not exists review text not null default 'pending';
+alter table public.money_maker_leads add column if not exists reviewed_at timestamptz;

@@ -61,6 +61,14 @@ export default async function MoneyPage() {
       </header>
 
       <section className="mx-auto max-w-4xl px-4 sm:px-6 py-6 space-y-3">
+        {stats.toReview > 0 ? (
+          <Link
+            href="/dashboard/money/review"
+            className="block rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 font-semibold text-amber-100 hover:bg-amber-400/15"
+          >
+            {stats.toReview} new {stats.toReview === 1 ? "business is" : "businesses are"} waiting for your OK before anyone calls or emails them →
+          </Link>
+        ) : null}
         <details className="rounded-xl border border-sky-400/20 bg-sky-400/5 p-4 text-sm text-slate-300">
           <summary className="cursor-pointer font-semibold text-sky-300">How to win these calls (read once)</summary>
           <ul className="mt-3 space-y-1.5 list-disc pl-5">
@@ -75,7 +83,7 @@ export default async function MoneyPage() {
 
         {leads.length === 0 ? (
           <div className="rounded-xl border border-white/10 bg-white/5 p-8 text-center text-slate-400">
-            Nothing due right now. New leads are built every morning.
+            Nothing due right now. New leads are built every weekday morning and wait on the review page for your OK.
           </div>
         ) : (
           leads.map((lead, i) => (

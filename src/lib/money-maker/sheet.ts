@@ -59,6 +59,8 @@ export async function getCallSheet(limit = DAILY.callSheetSize) {
     .from("money_maker_leads")
     .select("*")
     .eq("stage", "ready")
+    // Ben's gate: nobody is called or emailed until he approved them on /dashboard/money/review.
+    .eq("review", "approved")
     .in("status", ACTIVE)
     .or(`next_call_at.is.null,next_call_at.lte.${due}`)
     .order("priority", { ascending: false })
@@ -72,8 +74,8 @@ export async function getCallSheet(limit = DAILY.callSheetSize) {
 
 export async function getStats() {
   const since = startOfTodayPacific();
-  const { data } = await supabase.from("money_maker_leads").select("stage,status,last_called_at,call_log");
-  const rows = (data || []) as Pick<LeadRow, "stage" | "status" | "last_called_at" | "call_log">[];
+  const { data } = await supabase.from("money_maker_leads").select("stage,status,last_called_at,call_log,review");
+  const rows = (data || []) as (Pick<LeadRow, "stage" | "status" | "last_called_at" | "call_log"> & { review: string })[];
   let callsToday = 0;
   let talkedToday = 0;
   for (const r of rows) {
@@ -90,7 +92,8 @@ export async function getStats() {
     talkedToday,
     total: rows.length,
     building: count((r) => r.stage !== "ready"),
-    ready: count((r) => r.stage === "ready" && r.status === "new"),
+    ready: count((r) => r.stage === "ready" && r.status === "new" && r.review === "approved"),
+    toReview: count((r) => r.stage === "ready" && r.review === "pending"),
     interested: count((r) => r.status === "interested" || r.status === "callback"),
     booked: count((r) => r.status === "booked"),
     won: count((r) => r.status === "won"),
@@ -111,6 +114,31 @@ export function fillEmail(lead: LeadRow, base = "https://bluejayportfolio.com") 
     .replace(/\{\{AUDIT_LINK\}\}/g, auditLink)
     .replace(/\{\{BEN_PHONE\}\}/g, BEN.phone || "(my cell)");
   return { subject: lead.email_subject || `${lead.business_name}`, body };
+}
+
+export async function getReviewList() {
+  const { data } = await supabase
+    .from("money_maker_leads")
+    .select("*")
+    .eq("stage", "ready")
+    .order("priority", { ascending: false })
+    .limit(500);
+  const rows = (data || []) as (LeadRow & { review: string })[];
+  return {
+    pending: rows.filter((r) => r.review === "pending"),
+    approved: rows.filter((r) => r.review === "approved"),
+    vetoed: rows.filter((r) => r.review === "vetoed"),
+  };
+}
+
+export async function setReview(ids: string[], review: "approved" | "vetoed" | "pending") {
+  if (!ids.length) return 0;
+  const { error } = await supabase
+    .from("money_maker_leads")
+    .update({ review, reviewed_at: new Date().toISOString(), updated_at: new Date().toISOString() })
+    .in("id", ids);
+  if (error) throw error;
+  return ids.length;
 }
 
 export async function recordOutcome(input: { leadId: string; outcome: OutcomeKey; note?: string; callbackAt?: string }) {
@@ -190,6 +218,7 @@ export async function recordOutcome(input: { leadId: string; outcome: OutcomeKey
   let draftId: string | null = l.email_draft_id;
   if (
     !draftId &&
+    (l as LeadRow & { review?: string }).review === "approved" &&
     l.email &&
     l.email_body &&
     (input.outcome === "no_answer" || input.outcome === "left_voicemail") &&
