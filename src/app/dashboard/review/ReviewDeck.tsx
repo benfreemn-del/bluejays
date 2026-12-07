@@ -2,15 +2,16 @@
 
 /**
  * One card at a time, fastest possible decisions.
- * Keys: A or → approve · V or ← veto · H hold (vehicles) · S skip · U undo · 1/2 switch tabs.
+ * Keys: A or → approve · V or ← veto · H hold (vehicles, replies) · S skip · U undo · 1/2/3 switch tabs.
  * Decisions save instantly (optimistic) and revert with a message if the save fails.
  */
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { BusinessCard, ReviewCard, VehicleCard } from "@/lib/money-maker/review";
+import type { BusinessCard, ReplyCard, ReviewCard, VehicleCard } from "@/lib/money-maker/review";
 
-type Tab = "businesses" | "vehicles";
+type Tab = "businesses" | "vehicles" | "replies";
+const TAB_OF: Record<ReviewCard["kind"], Tab> = { business: "businesses", vehicle: "vehicles", reply: "replies" };
 type Decision = "approved" | "vetoed" | "held" | "pending";
 type HistoryItem = { card: ReviewCard; prev: string; next: Decision };
 
@@ -49,30 +50,38 @@ function drive(min: number | null) {
 export default function ReviewDeck({
   businesses,
   vehicles,
+  replies,
   initialTab,
 }: {
   businesses: BusinessCard[];
   vehicles: VehicleCard[];
+  replies: ReplyCard[];
   initialTab: Tab;
 }) {
   const [status, setStatus] = useState<Record<string, string>>(() => {
     const m: Record<string, string> = {};
-    for (const c of [...businesses, ...vehicles]) m[`${c.kind}:${c.id}`] = c.status;
+    for (const c of [...businesses, ...vehicles, ...replies]) m[`${c.kind}:${c.id}`] = c.status;
     return m;
   });
   const [pitches, setPitches] = useState<Record<string, string>>(() =>
-    Object.fromEntries(vehicles.map((v) => [v.id, v.pitch || ""])),
+    Object.fromEntries([
+      ...vehicles.map((v) => [`vehicle:${v.id}`, v.pitch || ""]),
+      ...replies.map((r) => [`reply:${r.id}`, r.draft || ""]),
+    ]),
   );
   const [skipped, setSkipped] = useState<string[]>([]);
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>(() => {
-    const pendB = businesses.some((b) => b.status === "pending");
-    const pendV = vehicles.some((v) => v.status === "pending");
-    if (initialTab === "businesses" && !pendB && pendV) return "vehicles";
-    if (initialTab === "vehicles" && !pendV && pendB) return "businesses";
-    return initialTab;
+    // Land on the asked-for tab, or the first one that has something waiting.
+    const has: Record<Tab, boolean> = {
+      businesses: businesses.some((b) => b.status === "pending"),
+      vehicles: vehicles.some((v) => v.status === "pending"),
+      replies: replies.some((r) => r.status === "pending"),
+    };
+    if (has[initialTab]) return initialTab;
+    return (["replies", "businesses", "vehicles"] as Tab[]).find((t) => has[t]) || initialTab;
   });
   const [showDecided, setShowDecided] = useState(false);
   const editing = useRef(false);
@@ -80,7 +89,7 @@ export default function ReviewDeck({
   const key = (c: ReviewCard) => `${c.kind}:${c.id}`;
   const statusOf = useCallback((c: ReviewCard) => status[key(c)] ?? c.status, [status]);
 
-  const list: ReviewCard[] = tab === "businesses" ? businesses : vehicles;
+  const list: ReviewCard[] = tab === "businesses" ? businesses : tab === "vehicles" ? vehicles : replies;
   const pending = useMemo(() => {
     const p = list.filter((c) => statusOf(c) === "pending");
     // Skipped cards go to the back of the line.
@@ -91,6 +100,7 @@ export default function ReviewDeck({
 
   const pendingB = businesses.filter((c) => statusOf(c) === "pending").length;
   const pendingV = vehicles.filter((c) => statusOf(c) === "pending").length;
+  const pendingR = replies.filter((c) => statusOf(c) === "pending").length;
   const total = list.length;
   const done = total - pending.length;
 
@@ -105,7 +115,7 @@ export default function ReviewDeck({
       setSkipped((s) => s.filter((x) => x !== k));
       setFlash(`${card.title}: ${LABEL[next]}`);
       try {
-        await save(card, next, card.kind === "vehicle" ? pitches[card.id] : undefined);
+        await save(card, next, card.kind === "business" ? undefined : pitches[k]);
       } catch (e) {
         setStatus((s) => ({ ...s, [k]: prev }));
         setError(`${card.title} did not save: ${(e as Error).message}. It's back in the queue.`);
@@ -118,9 +128,7 @@ export default function ReviewDeck({
     const last = history[history.length - 1];
     if (!last) return;
     setHistory((h) => h.slice(0, -1));
-    if (last.card.kind === "business" ? tab !== "businesses" : tab !== "vehicles") {
-      setTab(last.card.kind === "business" ? "businesses" : "vehicles");
-    }
+    if (TAB_OF[last.card.kind] !== tab) setTab(TAB_OF[last.card.kind]);
     void apply(last.card, last.prev as Decision, { record: false });
   }, [history, apply, tab]);
 
@@ -147,6 +155,7 @@ export default function ReviewDeck({
       const k = e.key.toLowerCase();
       if (k === "1") return setTab("businesses");
       if (k === "2") return setTab("vehicles");
+      if (k === "3") return setTab("replies");
       if (k === "u") return undo();
       if (!current) return;
       if (k === "a" || e.key === "ArrowRight") {
@@ -155,7 +164,7 @@ export default function ReviewDeck({
       } else if (k === "v" || e.key === "ArrowLeft") {
         e.preventDefault();
         void apply(current, "vetoed");
-      } else if (k === "h" && current.kind === "vehicle") {
+      } else if (k === "h" && current.kind !== "business") {
         void apply(current, "held");
       } else if (k === "s" || e.key === "ArrowDown") {
         e.preventDefault();
@@ -177,11 +186,12 @@ export default function ReviewDeck({
             </Link>
           </div>
           <p className="mt-0.5 text-xs text-slate-400">Nobody is called, emailed or messaged until you approve them here.</p>
-          <div className="mt-3 grid grid-cols-2 gap-2" role="tablist">
+          <div className="mt-3 grid grid-cols-3 gap-2" role="tablist">
             {(
               [
                 ["businesses", "Businesses", pendingB],
                 ["vehicles", "Vehicles", pendingV],
+                ["replies", "Replies", pendingR],
               ] as const
             ).map(([id, label, n]) => (
               <button
@@ -218,15 +228,27 @@ export default function ReviewDeck({
         {current ? (
           <>
             <div className="mb-2 text-xs text-slate-400">
-              {pending.length} waiting · {tab === "businesses" ? "a call from you, then an email only if you OK it" : "a trade message, sent only when you tell Claude"}
+              {pending.length} waiting ·{" "}
+              {tab === "businesses"
+                ? "a call from you, then an email only if you OK it"
+                : tab === "vehicles"
+                  ? "a trade message, sent only when you tell Claude"
+                  : "your next message in a conversation, sent only when you tell Claude"}
             </div>
             {current.kind === "business" ? (
               <BusinessView c={current} />
-            ) : (
+            ) : current.kind === "vehicle" ? (
               <VehicleView
                 c={current}
-                pitch={pitches[current.id] ?? ""}
-                onPitch={(v) => setPitches((p) => ({ ...p, [current.id]: v }))}
+                pitch={pitches[key(current)] ?? ""}
+                onPitch={(v) => setPitches((p) => ({ ...p, [key(current)]: v }))}
+                onFocus={(f) => (editing.current = f)}
+              />
+            ) : (
+              <ReplyView
+                c={current}
+                draft={pitches[key(current)] ?? ""}
+                onDraft={(v) => setPitches((p) => ({ ...p, [key(current)]: v }))}
                 onFocus={(f) => (editing.current = f)}
               />
             )}
@@ -250,6 +272,14 @@ export default function ReviewDeck({
                   </>
                 ) : null}
                 .
+              </p>
+            ) : tab === "replies" ? (
+              <p className="mt-2 text-sm text-slate-300">
+                When a seller answers with anything but a clear no, Claude drafts your next message here. Clear no&apos;s get your
+                thank-you automatically. Approved replies go out when you tell Claude &quot;send approved pitches&quot;.{" "}
+                <Link href="/dashboard/money" className="text-sky-300 underline">
+                  Next: today&apos;s calls
+                </Link>
               </p>
             ) : (
               <p className="mt-2 text-sm text-slate-300">
@@ -297,7 +327,7 @@ export default function ReviewDeck({
         ) : null}
 
         <p className="mt-8 hidden text-xs text-slate-500 sm:block">
-          Keys: A or → approve · V or ← veto · {tab === "vehicles" ? "H hold · " : ""}S skip · U undo · 1 / 2 switch tabs
+          Keys: A or → approve · V or ← veto · {tab !== "businesses" ? "H hold · " : ""}S skip · U undo · 1 / 2 / 3 switch tabs
         </p>
       </section>
 
@@ -305,7 +335,7 @@ export default function ReviewDeck({
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-white/10 bg-slate-950/95 backdrop-blur">
         <div className="mx-auto max-w-2xl px-4 py-3">
           {flash ? <div className="mb-2 text-center text-xs text-emerald-300">{flash}</div> : null}
-          <div className={`grid gap-2 ${tab === "vehicles" ? "grid-cols-3" : "grid-cols-2"}`}>
+          <div className={`grid gap-2 ${tab !== "businesses" ? "grid-cols-3" : "grid-cols-2"}`}>
             <button
               disabled={!current}
               onClick={() => current && void apply(current, "vetoed")}
@@ -313,7 +343,7 @@ export default function ReviewDeck({
             >
               Veto
             </button>
-            {tab === "vehicles" ? (
+            {tab !== "businesses" ? (
               <button
                 disabled={!current}
                 onClick={() => current && void apply(current, "held")}
@@ -446,6 +476,72 @@ function VehicleView({
           onFocus={() => onFocus(true)}
           onBlur={() => onFocus(false)}
           rows={6}
+          className="mt-1 w-full rounded-lg bg-slate-900 px-3 py-2 text-[15px] leading-relaxed outline-none ring-1 ring-white/10 focus:ring-sky-400"
+        />
+      </div>
+      {c.url ? (
+        <a href={c.url} target="_blank" rel="noopener" className="mt-3 inline-block rounded-lg bg-white/10 px-3 py-1.5 text-sm hover:bg-white/20">
+          Open the listing
+        </a>
+      ) : null}
+    </article>
+  );
+}
+
+function ReplyView({
+  c,
+  draft,
+  onDraft,
+  onFocus,
+}: {
+  c: ReplyCard;
+  draft: string;
+  onDraft: (v: string) => void;
+  onFocus: (f: boolean) => void;
+}) {
+  return (
+    <article className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+      <h2 className="text-2xl font-bold leading-tight">{c.title}</h2>
+      <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm text-slate-400">
+        {c.source ? <span className="capitalize">{c.source}</span> : null}
+        <span>
+          {c.thread.length} message{c.thread.length === 1 ? "" : "s"} so far
+        </span>
+      </div>
+      {c.note ? (
+        <div className="mt-4">
+          <div className="text-[11px] uppercase tracking-wide text-slate-400">Claude&apos;s read (only you see this)</div>
+          <p className="mt-1 whitespace-pre-line text-[15px] leading-relaxed">{c.note}</p>
+        </div>
+      ) : null}
+      <div className="mt-4">
+        <div className="text-[11px] uppercase tracking-wide text-slate-400">The conversation</div>
+        <ol className="mt-2 space-y-2">
+          {c.thread.map((m, i) => (
+            <li key={i} className={`flex ${m.from === "ben" ? "justify-end" : "justify-start"}`}>
+              <div
+                className={`max-w-[85%] whitespace-pre-line rounded-2xl px-3 py-2 text-[14px] leading-relaxed ${
+                  m.from === "ben" ? "bg-sky-500/25 text-sky-50" : "bg-white/10 text-slate-100"
+                }`}
+              >
+                <div className="mb-0.5 text-[10px] uppercase tracking-wide opacity-60">{m.from === "ben" ? "You" : "Seller"}</div>
+                {m.text}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="mt-4">
+        <label className="text-[11px] uppercase tracking-wide text-slate-400" htmlFor={`reply-${c.id}`}>
+          Your next message (edit before you approve)
+        </label>
+        <textarea
+          id={`reply-${c.id}`}
+          value={draft}
+          onChange={(e) => onDraft(e.target.value)}
+          onFocus={() => onFocus(true)}
+          onBlur={() => onFocus(false)}
+          rows={5}
           className="mt-1 w-full rounded-lg bg-slate-900 px-3 py-2 text-[15px] leading-relaxed outline-none ring-1 ring-white/10 focus:ring-sky-400"
         />
       </div>

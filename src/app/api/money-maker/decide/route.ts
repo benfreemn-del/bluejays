@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { decide } from "@/lib/money-maker/review";
 
 /**
- * POST /api/money-maker/decide  { kind: "business" | "vehicle", id, decision, pitch? }
+ * POST /api/money-maker/decide  { kind: "business" | "vehicle" | "reply", id, decision, pitch? }
  * Ben's approve / veto / hold from /dashboard/review. Admin-only (middleware).
  * Approving never contacts anyone by itself.
  */
@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json({ error: "Bad JSON" }, { status: 400 });
   }
-  if ((b.kind !== "business" && b.kind !== "vehicle") || !b.id || typeof b.decision !== "string" || b.id.length > 120) {
+  if ((b.kind !== "business" && b.kind !== "vehicle" && b.kind !== "reply") || !b.id || typeof b.decision !== "string" || b.id.length > 120) {
     return NextResponse.json({ error: "kind, id, decision required" }, { status: 400 });
   }
   try {

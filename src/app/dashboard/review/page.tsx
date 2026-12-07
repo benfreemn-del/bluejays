@@ -13,6 +13,11 @@ export const metadata = { title: "Daily review | BlueJays", robots: { index: fal
 
 export default async function DailyReviewPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   if (!isSupabaseConfigured()) return <main className="p-8 text-white">Supabase not configured.</main>;
-  const [{ businesses, vehicles }, sp] = await Promise.all([getReviewData(), searchParams]);
-  return <ReviewDeck businesses={businesses} vehicles={vehicles} initialTab={sp.tab === "vehicles" ? "vehicles" : "businesses"} />;
+  const [{ businesses, vehicles, replies }, sp] = await Promise.all([getReviewData(), searchParams]);
+  return <ReviewDeck
+      businesses={businesses}
+      vehicles={vehicles}
+      replies={replies}
+      initialTab={sp.tab === "vehicles" ? "vehicles" : sp.tab === "replies" ? "replies" : "businesses"}
+    />;
 }

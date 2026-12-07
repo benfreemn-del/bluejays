@@ -3,7 +3,7 @@
  * (money maker) and every vehicle trade pitch (Deal Hunt) before anyone is
  * contacted. Approving never sends anything by itself:
  *  - an approved business lands on Ben's call sheet (he dials),
- *  - an approved pitch is queued; Claude sends it only after Ben says so in chat.
+ *  - an approved pitch or reply is queued; Claude sends it only after Ben says so in chat.
  */
 
 import { supabase } from "@/lib/supabase";
@@ -42,7 +42,23 @@ export type VehicleCard = {
   decidedAt: string | null;
 };
 
-export type ReviewCard = BusinessCard | VehicleCard;
+export type ThreadMessage = { from: "ben" | "seller"; text: string; at?: string };
+
+export type ReplyCard = {
+  kind: "reply";
+  id: string;
+  pitchKey: string;
+  title: string;
+  source: string | null;
+  url: string | null;
+  thread: ThreadMessage[];
+  note: string | null;
+  draft: string | null;
+  status: string; // pending | approved | held | vetoed | sent
+  decidedAt: string | null;
+};
+
+export type ReviewCard = BusinessCard | VehicleCard | ReplyCard;
 
 const SITE: Record<string, string> = {
   none: "No website",
@@ -54,7 +70,7 @@ const SITE: Record<string, string> = {
 };
 
 export async function getReviewData() {
-  const [{ data: biz }, { data: veh }] = await Promise.all([
+  const [{ data: biz }, { data: veh }, { data: rep }] = await Promise.all([
     supabase
       .from("money_maker_leads")
       .select(
@@ -64,6 +80,7 @@ export async function getReviewData() {
       .order("priority", { ascending: false })
       .limit(500),
     supabase.from("deal_hunt_pitches").select("*").order("created_at", { ascending: false }).limit(300),
+    supabase.from("deal_hunt_replies").select("*").order("created_at", { ascending: true }).limit(300),
   ]);
 
   const businesses: BusinessCard[] = (biz || []).map((r) => {
@@ -106,13 +123,27 @@ export async function getReviewData() {
     decidedAt: r.decided_at as string | null,
   }));
 
-  return { businesses, vehicles };
+  const replies: ReplyCard[] = (rep || []).map((r) => ({
+    kind: "reply",
+    id: r.id as string,
+    pitchKey: r.pitch_key as string,
+    title: r.title as string,
+    source: r.source as string | null,
+    url: r.url as string | null,
+    thread: Array.isArray(r.thread) ? (r.thread as ThreadMessage[]) : [],
+    note: r.note as string | null,
+    draft: r.draft as string | null,
+    status: r.status as string,
+    decidedAt: r.decided_at as string | null,
+  }));
+
+  return { businesses, vehicles, replies };
 }
 
 export const BUSINESS_DECISIONS = ["approved", "vetoed", "pending"] as const;
 export const VEHICLE_DECISIONS = ["approved", "held", "vetoed", "pending"] as const;
 
-export async function decide(input: { kind: "business" | "vehicle"; id: string; decision: string; pitch?: string }) {
+export async function decide(input: { kind: "business" | "vehicle" | "reply"; id: string; decision: string; pitch?: string }) {
   const now = new Date().toISOString();
   if (input.kind === "business") {
     if (!(BUSINESS_DECISIONS as readonly string[]).includes(input.decision)) throw new Error("Bad decision");
@@ -124,6 +155,21 @@ export async function decide(input: { kind: "business" | "vehicle"; id: string; 
     return;
   }
   if (!(VEHICLE_DECISIONS as readonly string[]).includes(input.decision)) throw new Error("Bad decision");
+  if (input.kind === "reply") {
+    const rp: Record<string, unknown> = {
+      status: input.decision,
+      decided_at: input.decision === "pending" ? null : now,
+      updated_at: now,
+    };
+    if (typeof input.pitch === "string" && input.pitch.trim()) rp.draft = input.pitch.trim().slice(0, 1500);
+    const { error } = await supabase
+      .from("deal_hunt_replies")
+      .update(rp)
+      .eq("id", input.id)
+      .in("status", ["pending", "approved", "held", "vetoed"]);
+    if (error) throw error;
+    return;
+  }
   const patch: Record<string, unknown> = {
     status: input.decision,
     decided_at: input.decision === "pending" ? null : now,
