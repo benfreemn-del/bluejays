@@ -31,37 +31,32 @@ export type Objection = { they: string; you: string; why: string };
 export const SCRIPT_STEPS: ScriptStep[] = [
   {
     title: "1. Open (first 7 seconds)",
-    say: "Hey, is this {BIZ}? ... Hey, this is {ME}{INTRO} I'll be honest, this is a cold call. Want to hang up now, or give me 30 seconds and then hang up?",
-    how: "Smile while you say it, they can hear it. Slow down on your name. After the question, STOP talking. Let the silence work, even if it feels long. Most people laugh and say \"go ahead.\"",
+    say: "Hey, is this {BIZ}? ... This is {ME}{INTRO} websites for businesses around here, and I was just looking you up.",
+    how: "Sound like a neighbor, not a salesman. Smile, slow down on your name and your town. Then pause a beat. Don't ask \"how are you today\" and don't ask for 30 seconds. Just keep going like it's normal, because it is.",
   },
   {
     title: "2. The one thing you noticed",
-    say: "So I was looking you up, because I'm always checking out local businesses around here. And I noticed {NOTICED}",
-    how: "Use the yellow \"What we noticed\" box on each card, in your own words. Say it like you're telling a buddy, not reading a report. Then pause 2 seconds. Don't explain it yet. Let them react. If they say \"really?\" you've got them.",
+    say: "{NOTICED}",
+    how: "Use the yellow \"What we noticed\" box on each card, in your own words. Say it like you're telling a buddy, not reading a report. Then pause 2 seconds and let them react. If they say \"really?\" you've got them.",
   },
   {
-    title: "3. Why it matters (their loss, not our features)",
-    say: "And the reason I'm calling is, that's probably costing you calls. Somebody pulls you up on their phone, doesn't see what they need in 5 seconds, and calls the next guy on Google.",
-    how: "Lower your voice a little here, this is the serious part. Never say \"SEO\", \"optimize\" or \"digital presence\". Say calls, jobs, customers.",
+    title: "3. The offer (do the work first)",
+    say: "So here's what I'd like to do. {BUILD} you a site and just send it over. If you like it, great, we'll talk. If not, delete it, no hard feelings.",
+    how: "This is the whole pitch. Nobody else offers to do the work first. Say \"no hard feelings\" easy and slow, then stop talking and let them answer.",
   },
   {
-    title: "4. Give it away free",
-    say: "So I wrote up a short audit on your site. It's yours, free, no strings, whether we ever talk again or not. Want me to send it over?",
-    how: "This is the only ask on a first call. A small yes. Then shut up and wait for the answer. Get the email or a cell to text it to.",
+    title: "4. The close (with a little fun)",
+    say: "Fair warning, it'll be good enough that every homeowner on the Peninsula starts calling you first. Want me to go ahead and put one together?",
+    how: "Grin on the joke. If they laugh, ask the question right after. On a yes, tap YES and get their email and what they'd want on it (services, photos, service area).",
   },
   {
-    title: "5. If they're warm, the zero-risk offer",
-    say: "And if you ever want it fixed, here's how I work. I build the new site first. You see the whole thing finished before you pay a dime. If you don't love it, you don't owe me anything. Honestly, the worst case is you get a free look at what your site could be.",
-    how: "Only go here if they're asking questions or sound interested. Say \"you don't owe me anything\" slowly and clearly. That line does the selling.",
+    title: "5. If they're on the fence",
+    say: "Totally fair. How about this, I wrote up a short free review of what I'd change. It's yours either way. Want me to send that over instead?",
+    how: "Shrink the ask. A small yes now turns into a big yes later. Get an email or a cell to text it to.",
   },
   {
-    title: "6. The light close (with a little fun)",
-    say: "I'll make you something so good the homeowners around here will be fighting over your phone number. Want me to put one together for you this week?",
-    how: "Grin on the joke. If they laugh, ask the question right after. If they say yes, tap YES on the page and get their email and what they want on it.",
-  },
-  {
-    title: "7. Always end friendly",
-    say: "Either way, really appreciate you giving me a minute. I'll send that audit over today. Have a good one!",
+    title: "6. Always end friendly",
+    say: "Either way, really appreciate you giving me a minute. Have a good one!",
     how: "End warm even on a no. They'll remember you were the nice one, and \"not now\" comes back around in three months.",
   },
 ];
@@ -69,7 +64,7 @@ export const SCRIPT_STEPS: ScriptStep[] = [
 export const OBJECTIONS: Objection[] = [
   {
     they: "\"We're not interested.\"",
-    you: "Totally fair, most people aren't on a cold call. Can I still send you the free audit? Takes 2 minutes to read and you keep it either way.",
+    you: "Totally fair. Can I still send you the free review I wrote up? Takes 2 minutes to read and you keep it either way.",
     why: "Don't fight the no. Shrink the ask back down to the free thing.",
   },
   {
@@ -149,7 +144,8 @@ export function fillScript(
   const short = noticed.split(/(?<=[.!?])\s/)[0] || noticed;
   return text
     .replace(/{ME}/g, v.me)
-    .replace(/{INTRO}/g, v.partner ? ". I work with Ben Freeman at BlueJays, a local web shop over in Quilcene." : ", a local web guy over in Quilcene.")
+    .replace(/{INTRO}/g, v.partner ? ". I work with Ben Freeman at BlueJays, over in Quilcene. We build" : ", I live over in Quilcene. I build")
+    .replace(/{BUILD}/g, v.partner ? "We'll build" : "I'll build")
     .replace(/{BIZ}/g, v.biz || "[business name]")
     .replace(/{NOTICED_SHORT}/g, short || "There's one thing on it that's probably costing you calls.")
     .replace(/{NOTICED}/g, noticed || "one thing that's probably costing you calls.")
