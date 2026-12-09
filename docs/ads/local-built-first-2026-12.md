@@ -63,3 +63,12 @@ Caption: No contract, no monthly trap, $997 one time, and you see it finished be
 - Ben's own face and voice beat stock everything. Static images were "boring" last round.
 - Higgsfield: use only for backgrounds or a mockup of the site on a phone, never a fake Ben or fake clients.
 - Rotate one new creative every 7 to 10 days; kill any ad under 1% CTR after 1,000 impressions.
+
+## BUILT 2026-12-08 (paused, nothing spends until Ben says go)
+
+- Campaign `BlueJays Local - Built First (Dec 2026)` id 120248090899800741, objective Leads, **spend cap $315 lifetime**.
+- Ad set `Peninsula local businesses 25-65` id 120248090899940741: $15/day, optimize for pixel Lead, FB + IG feeds/stories/reels.
+  Radius pins: Quilcene 35 mi, Port Angeles 20 mi, Bremerton 15 mi, Shelton 15 mi. Living there or recently there.
+- 4 ads (paused): local-elite, local-meyer, local-rainshadow, local-grid. Images in `creative-2026-12/` (feed 4:5 used; story 9:16 saved for later).
+- To launch: set campaign, ad set and ads to ACTIVE (Ads Manager or tell Claude "launch the local ads").
+- Still to add when Ben has them: a solo photo or the 20-sec phone video (best performer expected).
