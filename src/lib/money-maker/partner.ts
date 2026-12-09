@@ -14,6 +14,7 @@ import type { Partner } from "@/lib/partners";
 import type { LeadRow } from "./pipeline";
 import { BEN } from "./config";
 import { recordOutcome, type OutcomeKey } from "./sheet";
+import { reportPurchase } from "./inbound";
 
 export type SplitPartner = Partner & {
   split_pct?: number | null;
@@ -400,6 +401,9 @@ export async function updateDeal(
 
   if (patch.status === "paid" && d.lead_id) {
     await supabase.from("money_maker_leads").update({ status: "won", updated_at: now }).eq("id", d.lead_id);
+    // If it came from an ad, tell Meta a real buyer converted.
+    const price = upd.price_cents as number | undefined;
+    await reportPurchase(d.lead_id, price ? price / 100 : d.price_cents ? d.price_cents / 100 : undefined).catch(() => false);
   }
   return true;
 }

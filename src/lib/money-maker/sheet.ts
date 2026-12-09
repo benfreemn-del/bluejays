@@ -69,7 +69,10 @@ export async function getCallSheet(limit = DAILY.callSheetSize) {
     .limit(300);
   const rows = (data || []) as LeadRow[];
   // Promised callbacks and warm leads first, then never-called by priority, then retries.
-  const rank = (r: LeadRow) => (r.status === "callback" || r.status === "interested" ? 0 : r.status === "new" ? 1 : 2);
+  // Ad leads who just asked for a site go above everything (call within 5 minutes).
+  const hot = (r: LeadRow) => r.facts?.source === "ad" && r.attempts === 0;
+  const rank = (r: LeadRow) =>
+    hot(r) ? -1 : r.status === "callback" || r.status === "interested" ? 0 : r.status === "new" ? 1 : 2;
   rows.sort((a, b) => rank(a) - rank(b) || b.priority - a.priority);
   return rows.slice(0, limit).map(fillScripts);
 }
@@ -199,6 +202,12 @@ export async function recordOutcome(input: {
       updated_at: now,
     })
     .eq("id", l.id);
+
+  if (input.outcome === "won") {
+    // Ad leads report the sale back to Meta (no-op for everyone else).
+    const { reportPurchase } = await import("./inbound");
+    await reportPurchase(l.id).catch(() => false);
+  }
 
   const touchOutcome: Record<OutcomeKey, TouchOutcome> = {
     no_answer: "no_answer",

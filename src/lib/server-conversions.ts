@@ -26,7 +26,8 @@
  */
 
 const META_PIXEL_ID = process.env.META_PIXEL_ID || process.env.NEXT_PUBLIC_META_PIXEL_ID;
-const META_CAPI_ACCESS_TOKEN = process.env.META_CAPI_ACCESS_TOKEN;
+// Falls back to the Meta Ads system-user token (already in prod) so CAPI works without a second secret.
+const META_CAPI_ACCESS_TOKEN = process.env.META_CAPI_ACCESS_TOKEN || process.env.META_ADS_SYSTEM_TOKEN;
 
 type MetaEventName =
   | "Purchase"
