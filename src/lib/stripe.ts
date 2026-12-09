@@ -6,7 +6,7 @@
  * If STRIPE_PRICE_SETUP_ID is configured, uses that; otherwise creates
  * a dynamic one-time price inline.
  *
- * Optionally supports a $100/year management subscription if
+ * Optionally supports a $29/month management subscription if
  * STRIPE_PRICE_MGMT_ID is configured.
  *
  * Environment variables required:
@@ -16,7 +16,7 @@
  * Optional environment variables:
  *   STRIPE_PUBLISHABLE_KEY  - Stripe publishable key (for client-side)
  *   STRIPE_PRICE_SETUP_ID   - Price ID for the $997 one-time setup
- *   STRIPE_PRICE_MGMT_ID    - Price ID for the $100/year management subscription
+ *   STRIPE_PRICE_MGMT_ID    - Price ID for the $29/month management subscription
  */
 
 import Stripe from "stripe";
@@ -201,13 +201,13 @@ export async function createCheckoutSession(
     }
   }
 
-  // --- $100/year management subscription is ALWAYS deferred to year-1 ---
+  // --- $29/month management subscription is ALWAYS deferred to year-1 ---
   // We intentionally do NOT attach the mgmt line item to the checkout session,
   // because a Stripe subscription item charges immediately — which would hit
   // the customer for $997 + $100 on day 0. Instead, the webhook handler
   // (checkout.session.completed for full-pay, customer.subscription.deleted
   // for installment) calls createDeferredManagementSubscription() after
-  // payment, which creates the $100/yr sub with a 1-year trial so the first
+  // payment, which creates the $29/mo sub with a 1-year trial so the first
   // charge lands exactly at their year-1 anniversary.
   //
   // Keep the `mgmtPriceId` env var readable so createDeferredManagementSubscription
@@ -243,7 +243,7 @@ export async function createCheckoutSession(
   // webhook handler can (a) patch the subscription with `cancel_at` right
   // after creation — Stripe's checkout.sessions.create doesn't accept
   // subscription_data.cancel_at directly — and (b) later spin up the
-  // deferred $100/yr mgmt subscription after payment 3.
+  // deferred $29/mo care plan subscription after payment 3.
   if (isInstallment) {
     sessionParams.subscription_data = {
       metadata: {

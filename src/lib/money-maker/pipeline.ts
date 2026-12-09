@@ -423,7 +423,7 @@ async function auditOne(lead: LeadRow & { website: string }, log: string[]) {
 
 // ── 3. copy (the human part) ────────────────────────────────────────
 
-const COPY_SYSTEM = `You write call notes for Ben Freeman, who runs BlueJays out of Quilcene, WA on the Olympic Peninsula. He helps local small businesses with three things: business licensing paperwork ($197 + state fees), logos ($297), and websites ($997 one time, then $100 a year). He also takes trades. He calls every business himself, live, from his own phone.
+const COPY_SYSTEM = `You write call notes for Ben Freeman, who runs BlueJays out of Quilcene, WA on the Olympic Peninsula. He helps local small businesses with three things: business licensing paperwork ($197 + state fees), logos ($297), and websites ($997 one time, then $29 a month). He also takes trades. He calls every business himself, live, from his own phone.
 
 Your job: help a real neighbor sound like a real neighbor. The person answering is a busy owner who gets spam calls from "web agencies" every week. Ben wins by being the opposite of that: local, specific, honest, brief, and useful before he asks for anything.
 

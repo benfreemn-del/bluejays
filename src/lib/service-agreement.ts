@@ -32,8 +32,8 @@ export const SERVICE_AGREEMENT_VERSION = "1.2.0";
 export const SERVICE_AGREEMENT_EFFECTIVE_DATE = "2026-05-18";
 
 export type ServiceAgreementPlan =
-  | "standard"     // $997 one-time + $100/yr starting year 2
-  | "installment"  // $349 × 3 + $100/yr starting year 2
+  | "standard"     // $997 one-time + $29/mo starting year 2
+  | "installment"  // $349 × 3 + $29/mo starting year 2
   | "custom"       // bespoke pricing
   | "agency";      // $9,700 (or 3 × $3,500) AI Marketing System + $497/mo retainer
 

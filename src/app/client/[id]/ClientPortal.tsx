@@ -754,8 +754,8 @@ function RenewalTab({
     pricingTier === "custom"
       ? "$100/year (custom site)"
       : pricingTier === "free"
-      ? "$100/year (after first year)"
-      : "$100/year (after first year)";
+      ? "$29/month (after first year)"
+      : "$29/month (after first year)";
 
   return (
     <div className="space-y-6">
@@ -806,7 +806,7 @@ function RenewalTab({
         </div>
         {renewal.recentInvoices.length === 0 ? (
           <div className="px-5 py-6 text-sm text-slate-500">
-            No payment history yet. Your first $100/year charge happens on the
+            No payment history yet. Your first $29/month charge happens on the
             renewal date above.
           </div>
         ) : (
@@ -844,7 +844,7 @@ function RenewalTab({
       {/* Pricing breakdown — wording per CLAUDE.md "Pricing Wording Consistency Rule" */}
       <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
         <h3 className="text-sm font-semibold text-slate-900">
-          What your $100/yr covers
+          What your $29/mo covers
         </h3>
         <ul className="mt-2 text-sm text-slate-700 space-y-1.5">
           <li>• Domain renewal</li>

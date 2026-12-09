@@ -1437,7 +1437,7 @@ function Step3({
           Before I start building, I need you to read + accept the
           BlueJays Service Agreement. Plain English — covers what you
           get, what I&apos;m responsible for, the 100% money-back
-          guarantee, and the $100/year maintenance terms.
+          guarantee, and the $29/month care plan.
         </p>
         <a
           href="/legal/service-agreement"

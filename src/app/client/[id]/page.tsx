@@ -12,7 +12,7 @@
  *   - Header: site URL + "Need help? Email Ben" link
  *   - Tab 1: Leads — contact form submissions + missed-call entries
  *   - Tab 2: Reviews — every review submitted via the funnel
- *   - Tab 3: Renewal — next $100/yr charge date + recent invoices
+ *   - Tab 3: Renewal — next $29/mo charge date + recent invoices
  *
  * Mock-mode safe: when Supabase isn't configured the metrics helpers return
  * empty arrays, which the empty-state UI handles gracefully.

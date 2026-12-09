@@ -627,7 +627,7 @@ function getMockResponse(prompt: string): string {
       lower.includes("pricey") || lower.includes("$997")) {
     return JSON.stringify({
       shouldReply: true,
-      reply: `I hear you, ${name} — $997 is real money, and I'd never want you to feel pressured into something that doesn't make sense for you.\n\nHere's how I think about it though: that one-time fee includes the custom website design, domain registration, and hosting setup, so you're not piecing together a bunch of extras. Most ${category || "local"} businesses tell me they get their first new customer from their website within the first month, which usually covers it.\n\nWe also offer a payment plan — 3 payments of $349 if that's easier.\n\nAfter year one, maintenance is just $100/year for domain renewal, hosting, ongoing maintenance, and support.${personalTouch}\n\nThe preview is still live whenever you want to take another look. Zero pressure from me.`,
+      reply: `I hear you, ${name} — $997 is real money, and I'd never want you to feel pressured into something that doesn't make sense for you.\n\nHere's how I think about it though: that one-time fee includes the custom website design, domain registration, and hosting setup, so you're not piecing together a bunch of extras. Most ${category || "local"} businesses tell me they get their first new customer from their website within the first month, which usually covers it.\n\nWe also offer a payment plan — 3 payments of $349 if that's easier.\n\nAfter year one, maintenance is just $29/month for domain renewal, hosting, ongoing maintenance, and support.${personalTouch}\n\nThe preview is still live whenever you want to take another look. Zero pressure from me.`,
       escalate: false,
       sentiment: "neutral",
       intent: "objection",
@@ -1183,7 +1183,7 @@ export async function processIncomingMessage(
 
     switch (objectionType) {
       case "too expensive":
-        reply = `${getWarmOpener(name, "empathetic")} $997 is real money, and I'd never want you to feel pressured.\n\nThat one-time fee includes the custom website design, domain registration, and hosting setup. Most ${CATEGORY_CONFIG[prospect.category]?.label || ""} businesses tell me they get their first new customer from their website within the first month, and that usually more than covers it.\n\nWe also offer a payment plan — 3 payments of $349 if that's easier.\n\nAfter year one, maintenance is just $100/year for domain renewal, hosting, ongoing maintenance, and support.\n\n${personalHook}\n\nThe preview is still live whenever you want to take another look. Zero pressure from me. ${getWarmSignoff(name)}`;
+        reply = `${getWarmOpener(name, "empathetic")} $997 is real money, and I'd never want you to feel pressured.\n\nThat one-time fee includes the custom website design, domain registration, and hosting setup. Most ${CATEGORY_CONFIG[prospect.category]?.label || ""} businesses tell me they get their first new customer from their website within the first month, and that usually more than covers it.\n\nWe also offer a payment plan — 3 payments of $349 if that's easier.\n\nAfter year one, maintenance is just $29/month for domain renewal, hosting, ongoing maintenance, and support.\n\n${personalHook}\n\nThe preview is still live whenever you want to take another look. Zero pressure from me. ${getWarmSignoff(name)}`;
         break;
 
       case "already have a website": {
@@ -1201,7 +1201,7 @@ export async function processIncomingMessage(
         break;
 
       case "can you do it cheaper":
-        reply = `I wish I could, ${name} — but $997 is our standard rate and we keep it firm because we don't cut corners. That one-time fee includes the custom website design, domain registration, and hosting setup. After year one, maintenance is just $100/year for domain renewal, hosting, ongoing maintenance, and support.\n\nThat said, we do offer a payment plan — 3 payments of $349 if that's easier on the budget.\n\nFor context, most agencies charge $3K-$10K for this level of work. We just found a way to do it efficiently without sacrificing quality.\n\n${personalHook}`;
+        reply = `I wish I could, ${name} — but $997 is our standard rate and we keep it firm because we don't cut corners. That one-time fee includes the custom website design, domain registration, and hosting setup. After year one, maintenance is just $29/month for domain renewal, hosting, ongoing maintenance, and support.\n\nThat said, we do offer a payment plan — 3 payments of $349 if that's easier on the budget.\n\nFor context, most agencies charge $3K-$10K for this level of work. We just found a way to do it efficiently without sacrificing quality.\n\n${personalHook}`;
         break;
 
       case "what's included":

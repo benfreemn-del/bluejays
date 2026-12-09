@@ -12,7 +12,7 @@
  * Differentiation: Every other marketing message they get is generic spam.
  * We ALREADY DID THE WORK. That's our unfair advantage. Lead with the proof.
  *
- * Pricing: $997 one-time for custom website design, domain registration, and hosting setup. $100/year maintenance covers domain renewal, hosting, ongoing maintenance, and support. FIRM. No negotiation. But reframe the value when pushed back on.
+ * Pricing: $997 one-time for custom website design, domain registration, and hosting setup. $29/month care plan covers domain renewal, hosting, ongoing maintenance, and support. FIRM. No negotiation. But reframe the value when pushed back on.
  */
 
 export const AGENT_VOICE = {
@@ -39,13 +39,13 @@ export const PRICING_FRAMEWORK = {
   price: 997,
   yearlyManagement: 100,
   paymentPlan: { installments: 3, amount: 349 },
-  positioning: "$997 one-time, done — design, domain, and hosting included. Then $100/year for maintenance after year one.",
+  positioning: "$997 one-time, done — design, domain, and hosting included. Then $29/month for maintenance after year one.",
   comparisonPoints: [
     "Traditional agencies charge $3,000-$10,000 for this",
     "That's less than $3/day for the first year",
     "Most businesses make this back in their first new customer",
     "$997 one-time includes custom website design, domain registration, and hosting setup",
-    "$100/year maintenance covers domain renewal, hosting, ongoing maintenance, and support",
+    "$29/month care plan covers domain renewal, hosting, ongoing maintenance, and support",
     "Payment plan available: 3 payments of $349",
   ],
   neverNegotiate: true,
@@ -94,7 +94,7 @@ export const OBJECTION_RESPONSES: Record<string, { response: string; followUp: s
     followUp: "Would the payment plan make it easier to move forward? Most businesses recoup the cost from their first new customer.",
   },
   "what's included": {
-    response: "The $997 one-time fee covers custom website design, domain registration, and hosting setup. After year one, $100/year handles domain renewal, hosting, maintenance, and support — and what you're seeing now is just version one. We customize everything to your preferences after purchase.",
+    response: "The $997 one-time fee covers custom website design, domain registration, and hosting setup. After year one, $29/month handles domain renewal, hosting, maintenance, and support — and what you're seeing now is just version one. We customize everything to your preferences after purchase.",
     followUp: "Any specific features you're looking for? Everything on the preview is fully customizable.",
   },
   "show me your work": {
@@ -106,7 +106,7 @@ export const OBJECTION_RESPONSES: Record<string, { response: string; followUp: s
     followUp: "Want me to send over a few examples of other {category} businesses we've built for? Happy to show the work.",
   },
   "can i pay monthly": {
-    response: "We offer 3 payments of $349 — that gets you the full site with design, domain, and hosting included. After year one, maintenance is just $100/year.",
+    response: "We offer 3 payments of $349 — that gets you the full site with design, domain, and hosting included. After year one, maintenance is just $29/month.",
     followUp: "Would the 3-payment option work for you? I can send the checkout link set up that way.",
   },
   "need to talk to partner": {
@@ -304,7 +304,7 @@ Let them react. Silence is fine. Most owners just need a moment to process someo
 (Write down what they say — their answer means they're mentally making it theirs.)`,
 
   objections: {
-    price: `"$997 one-time — that covers design, domain registration, and hosting setup. After year one it's $100/year maintenance. We also do 3 payments of $349 if you'd rather spread it out."`,
+    price: `"$997 one-time — that covers design, domain registration, and hosting setup. After year one it's $29/month care plan. We also do 3 payments of $349 if you'd rather spread it out."`,
     alreadyHaveWebsite: `"I know — I looked at it before I built this. This is designed as an upgrade, not a replacement. Same branding, just more modern. Take a look at both side by side — which one would you rather send a customer to?"`,
     needToThink: `"Totally fair. What's the main thing you're weighing? I'd rather answer it now while we're both here than have you guess at it later."`,
     tooExpensive: `"$997 is firm — design, domain, and hosting is a real cost. But the 3-payment option makes it $349 today. Most businesses make that back off their first new customer."`,

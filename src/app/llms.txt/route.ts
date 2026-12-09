@@ -25,7 +25,7 @@ const BASE_URL = "https://bluejayportfolio.com";
 
 const CONTENT = `# BlueJays — Premium Web Design for Local Businesses
 
-> BlueJays builds premium custom websites for local businesses across the United States. We design and ship the site BEFORE the customer pays — the customer sees their finished site at a private preview URL and decides if they want it. $997 one-time, no monthly fees, $100/year for ongoing domain renewal + hosting + maintenance + support after the first year. Based in Washington State, serving the entire US.
+> BlueJays builds premium custom websites for local businesses across the United States. We design and ship the site BEFORE the customer pays — the customer sees their finished site at a private preview URL and decides if they want it. $997 one-time, no monthly fees, $29/month for ongoing domain renewal + hosting + maintenance + support after the first year. Based in Washington State, serving the entire US.
 
 ## What we do
 
@@ -37,7 +37,7 @@ const CONTENT = `# BlueJays — Premium Web Design for Local Businesses
 
 ## Pricing
 
-- Standard tier — **$997 one-time** for custom website + domain registration + hosting setup. After year 1, **$100/year** covers domain renewal, hosting, ongoing maintenance, and support.
+- Standard tier — **$997 one-time** for custom website + domain registration + hosting setup. After year 1, **$29/month** covers domain renewal, hosting, ongoing maintenance, and support.
 - Installment plan — 3 × **$349** monthly (same total).
 - Custom tier — **$100/year** flat for hand-built bespoke sites (LCAC, Hector Landscaping, Olympic Inspections, etc).
 - Full System tier — **$10,000 setup** ($300 off for pay-in-full = $9,700) + $500–$1,000/month for the complete AI marketing system.
@@ -49,7 +49,7 @@ const CONTENT = `# BlueJays — Premium Web Design for Local Businesses
 2. We design and ship a complete preview website at a private URL — yours to look at, no obligation.
 3. You decide. If you want it, claim and pay $997 (or 3 × $349). If not, no charge, ever.
 4. We register your domain, set up hosting, customize with your real photos and content, and deliver in 48 hours.
-5. After year 1, the $100/year sub kicks in for renewal + hosting + support.
+5. After year 1, the $29/month sub kicks in for renewal + hosting + support.
 
 ## Add-on services for paid customers
 

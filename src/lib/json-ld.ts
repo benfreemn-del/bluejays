@@ -28,7 +28,7 @@ export function organizationLd(): LdProps {
     url: BASE_URL,
     logo: `${BASE_URL}/logo.png`,
     description:
-      "BlueJays sets up local small businesses: Washington business licensing, logos and custom websites. Websites are $997 one-time, including domain registration and hosting setup, + $100/year.",
+      "BlueJays sets up local small businesses: Washington business licensing, logos and custom websites. Websites are $997 one-time, including domain registration and hosting setup, + $29/month.",
     founder: {
       "@type": "Person",
       name: "Ben Freeman",

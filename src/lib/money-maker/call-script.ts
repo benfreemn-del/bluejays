@@ -8,7 +8,7 @@
  *   2. Specific. We already looked at THEIR site and found one real thing.
  *   3. Free first. The audit is theirs whether they hire us or not.
  *   4. Zero risk. We build it first. They see it finished before they pay.
- *   5. No monthly trap. One price, they own it. Care plan is optional.
+ *   5. No monthly trap. One price, first year included, then $29/mo cancel anytime.
  *   6. We take trades, and we can do the license + logo too.
  *
  * Psychology used, on purpose:
@@ -74,7 +74,7 @@ export const OBJECTIONS: Objection[] = [
   },
   {
     they: "\"How much does it cost?\"",
-    you: "One price, $997, and that includes your domain registration and hosting setup. No monthly contract unless you want one. And you see it finished before you pay a dime.",
+    you: "One price, $997, and that includes your domain, hosting and your first full year of care. After that it's $29 a month, cancel anytime, and you keep the site either way. And you see it finished before you pay a dime.",
     why: "Answer straight, never dodge price. Then repeat the risk reversal right behind it.",
   },
   {

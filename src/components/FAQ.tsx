@@ -43,8 +43,8 @@ const FAQS: { q: string; a: string }[] = [
     a: "Stays live until the new one's ready. You keep your existing domain (or we register a new one in your name if you want a fresh start). When the new site's approved, we switch the DNS over — zero downtime, zero downtime spike. Your customers never see a broken site. Your old site disappears the instant the new one goes live.",
   },
   {
-    q: "What's the catch on the $100/year?",
-    a: "There isn't one. Year 1 is included in the $997. Year 2 onward, $100/year covers domain renewal, hosting, security updates, and small content changes (new hours, new photo, new service line). Cancel anytime — you keep the site, the domain transfers to you, and you walk. No contracts, no \"early termination,\" no lock-in.",
+    q: "What's the catch on the $29/month?",
+    a: "There isn't one. Year 1 is included in the $997. Year 2 onward, $29/month covers domain renewal, hosting, security updates, and small content changes (new hours, new photo, new service line). Cancel anytime — you keep the site, the domain transfers to you, and you walk. No contracts, no \"early termination,\" no lock-in.",
   },
   {
     q: "Can I add things later — booking, payments, a blog?",

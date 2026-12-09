@@ -19,21 +19,21 @@ const CONTENT = `# BlueJays — Premium Web Design for Local Businesses
 
 ## The offer in one sentence
 
-A custom $997 website, designed and shipped before you pay anything, with a 100% money-back guarantee — domain registration and hosting setup included, $100/year after year 1 for renewal + hosting + maintenance + support.
+A custom $997 website, designed and shipped before you pay anything, with a 100% money-back guarantee — domain registration and hosting setup included, $29/month after year 1 for renewal + hosting + maintenance + support.
 
 ## Pricing — full breakdown
 
 ### Standard tier ($997)
 - One-time payment for custom website + domain registration + hosting setup
 - 48-hour customization with your real photos, content, brand colors
-- After year 1: $100/year for domain renewal, hosting, ongoing maintenance, and support
+- After year 1: $29/month for domain renewal, hosting, ongoing maintenance, and support
 - Installment plan available: 3 × $349/month (same total)
 - 100% money-back satisfaction guarantee
 
 ### Free tier ($30)
 - Friends and family rate, manually tagged by Ben only
 - Includes everything Standard does
-- Same $100/year after year 1
+- Same $29/month after year 1
 
 ### Custom tier ($100/year)
 - Hand-built bespoke websites for nonprofits, complex businesses, established relationships
@@ -104,7 +104,7 @@ We design yours as an upgrade — keep your branding, modernize the experience, 
 Three payments of $349/month is available. ROI: how much is one new customer worth to your business? At $997, you need just a few new clients to pay for the entire site. Plus 100% money-back guarantee.
 
 **"Why not Wix or Squarespace?"**
-We build it for you — they don't. 48-hour turnaround vs weeks of DIY. No monthly $16–$45 fees forever — just $100/year after year 1 for everything. Real custom design vs template wizardry.
+We build it for you — they don't. 48-hour turnaround vs weeks of DIY. No monthly $16–$45 fees forever — just $29/month after year 1 for everything. Real custom design vs template wizardry.
 
 **"Who are you?"**
 BlueJays is a Washington-State-based web design studio. Founder Ben builds sites for 30+ industries. Portfolio at bluejayportfolio.com — every preview shown is the actual quality of work delivered.

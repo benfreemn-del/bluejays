@@ -7,7 +7,7 @@ import { createCheckoutSession } from "@/lib/stripe";
  * POST /api/checkout/create
  *
  * Creates a Stripe Checkout Session for a prospect who has claimed their site.
- * Includes the $997 one-time fee for custom website design, domain registration, and hosting setup, plus the deferred $100/year maintenance subscription for domain renewal, hosting, ongoing maintenance, and support.
+ * Includes the $997 one-time fee for custom website design, domain registration, and hosting setup, plus the deferred $29/month care plan for domain renewal, hosting, ongoing maintenance, and support.
  *
  * Request body: { prospectId: string, plan?: string, utm?: { utm_source, utm_medium, utm_campaign, utm_content } }
  * Response: { url: string } — redirect the client to this Stripe Checkout URL

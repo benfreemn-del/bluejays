@@ -406,7 +406,7 @@ export default function ComparePage() {
             </svg>
           </a>
           <p className="text-white/30 text-xs sm:text-sm mt-4 max-w-xl mx-auto px-2">
-            $997 one-time includes custom website design, domain registration, and hosting setup. After year one, $100/year covers domain renewal, hosting, and ongoing support.
+            $997 one-time includes custom website design, domain registration, and hosting setup. After year one, $29/month covers domain renewal, hosting, and ongoing support.
           </p>
 
           <div className="mt-6 pt-6 border-t border-white/10 max-w-md mx-auto">

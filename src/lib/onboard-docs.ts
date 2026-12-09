@@ -144,7 +144,7 @@ const REGISTRY: OnboardDoc[] = [
         {
           title: "Hosting, maintenance, updates — year 1 included",
           detail:
-            "Hosting on Vercel, maintenance, and standard content updates included for the first year. After year 1, $100/yr standard renewal keeps the site live + maintained.",
+            "Hosting on Vercel, maintenance, and standard content updates included for the first year. After year 1, $29/mo standard renewal keeps the site live + maintained.",
         },
         {
           title: "Phase 2 path stays open",

@@ -102,7 +102,7 @@ If a site doesn't do those six things, the price doesn't matter — it's the wro
 
 ## What we charge
 
-Full disclosure: BlueJays builds these sites for $997 one-time + $100/year for hosting and support starting year 2. We work fast (live in 48 hours), we don't charge for revisions, and we let you see the finished site before you pay anything.
+Full disclosure: BlueJays builds these sites for $997 one-time + $29/month for hosting and support starting year 2. We work fast (live in 48 hours), we don't charge for revisions, and we let you see the finished site before you pay anything.
 
 That's not the cheapest option (the DIY route is cheaper if you have 25 hours), but it's the only option in the under-$2,500 range that gets you a custom site that doesn't look like everyone else's. We'd rather show you than tell you.
 

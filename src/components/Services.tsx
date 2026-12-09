@@ -66,7 +66,7 @@ const services = [
   {
     title: "Site Management",
     description:
-      "After year one, we keep your site updated, secure, and running smoothly for $100/year. Includes hosting, SSL, updates, and minor content changes whenever you need them.",
+      "After year one, we keep your site updated, secure, and running smoothly for $29/month. Includes hosting, SSL, updates, and minor content changes whenever you need them.",
     price: "$100",
     tag: "/year",
     icon: <ShieldCheckIcon />,
@@ -139,7 +139,7 @@ export default function Services() {
             className="text-white/50 mt-4 max-w-2xl text-lg leading-relaxed mx-auto"
           >
             No hidden fees. No monthly subscriptions you don&apos;t need. Just a
-            stunning website for $997 one-time, then $100/year starting year 2 for domain, hosting, and support. Cancel anytime.
+            stunning website for $997 one-time, then $29/month starting year 2 for domain, hosting, and support. Cancel anytime.
           </p>
         </div>
 
@@ -225,7 +225,7 @@ export default function Services() {
               <span className="text-sm text-white/55">one-time</span>
             </div>
             <p className="text-white/50 text-sm mt-3 max-w-md mx-auto leading-relaxed">
-              Then $100/yr for hosting + support starting year 2. Cancel anytime.
+              Then $29/mo for hosting + support starting year 2. Cancel anytime.
             </p>
             <p className="mt-5 inline-block rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm md:text-base font-semibold text-emerald-200">
               And you don&apos;t pay a cent until you see it and love it.

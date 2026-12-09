@@ -62,7 +62,7 @@ const TIERS: Tier[] = [
     name: "Standard Website",
     tagline: "Get online fast with a category-tuned template.",
     price: "$997",
-    priceNote: "one-time setup · then $100/yr maintenance",
+    priceNote: "one-time setup · then $29/mo care plan",
     outcome:
       "Launch a premium-looking site in 14 days that ranks on Google and turns inbound clicks into bookings.",
     highlights: [
@@ -71,7 +71,7 @@ const TIERS: Tier[] = [
       "Lead-capture form wired to your email",
       "Mobile-first, animations, real photos",
       "Google Business + SEO basics",
-      "$100/yr keeps it live + maintained",
+      "$29/mo keeps it live + maintained",
     ],
     cta: { label: "Get the audit first →", href: "/audit" },
     riskBadges: [
@@ -94,7 +94,7 @@ const TIERS: Tier[] = [
       "Audience-segmented funnels (buyer / pro / shop)",
       "AI inbound responder + AI postcards",
       "Owner portal (9 tabs, your business in 60 seconds)",
-      "$100/yr site maintenance included",
+      "$29/mo site maintenance included",
       "Pay in full · 3 payments · or quarterly",
     ],
     cta: { label: "Apply for the system →", href: "/agency/apply" },

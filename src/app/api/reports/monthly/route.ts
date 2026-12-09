@@ -21,7 +21,7 @@ import { logHeartbeat } from "@/lib/cron-heartbeat";
  * If a customer has zero activity that month, the email template
  * automatically renders the "encouragement" version instead.
  *
- * Also serves as a renewal reminder 30 days before the $100/yr charge.
+ * Also serves as a renewal reminder 30 days before the $29/mo charge.
  */
 
 // Hardcoded per CLAUDE.md Rule 16 — Vercel had stale NEXT_PUBLIC_BASE_URL.

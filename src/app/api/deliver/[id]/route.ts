@@ -15,7 +15,7 @@ import { sendOwnerAlert } from "@/lib/alerts";
  *
  * The handoff email covers:
  *   - Live URL
- *   - What's included in the $100/year plan (domain, hosting, support, maintenance)
+ *   - What's included in the $29/month plan (domain, hosting, support, maintenance)
  *   - How to request changes (email with "CHANGE REQUEST")
  *   - How to send new materials (logo, photos, bio)
  *   - Contact info

@@ -35,7 +35,7 @@ import { createCheckoutSession } from "@/lib/stripe";
  * inline price_data when unset (mock-mode safe).
  *
  * Webhook handles the post-payment side: marks status=paid,
- * pricing_tier=free, paidAt=now, creates the deferred $100/yr mgmt sub
+ * pricing_tier=free, paidAt=now, creates the deferred $29/mo care plan sub
  * with trial_end=+365d (same path as full-pay $997).
  */
 export async function POST(

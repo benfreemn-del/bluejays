@@ -244,7 +244,7 @@ export default function PartnersPage() {
               businesses — landscapers, electricians, plumbers, salons,
               dentists. Sites go live in 48 hours. They cost{" "}
               <span className="text-white font-semibold">$997</span>{" "}
-              one-time + $100/yr for hosting and support.
+              one-time + $29/mo for hosting and support.
             </p>
             <p>
               Comparable sites elsewhere run{" "}

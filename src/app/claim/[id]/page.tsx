@@ -304,8 +304,8 @@ export default function ClaimPage() {
   const isFreeTier = info?.pricingTier === "free";
   const isCustomTier = info?.pricingTier === "custom";
   // Custom tier: $100/year subscription starting day 0 (the sub IS the mgmt sub).
-  // Free tier: $30 setup + $100/yr after year 1.
-  // Standard tier: $997 setup + $100/yr after year 1.
+  // Free tier: $30 setup + $29/mo after year 1.
+  // Standard tier: $997 setup + $29/mo after year 1.
   const displayPrice = isCustomTier ? "$100/yr" : isFreeTier ? "$30" : "$997";
 
   // Value items for the "what you get" breakdown
@@ -458,7 +458,7 @@ export default function ClaimPage() {
                   className="w-full h-full min-h-[80px] px-6 py-4 rounded-2xl border border-white/20 text-white font-bold hover:border-white/40 hover:bg-white/5 transition-all flex flex-col items-center justify-center gap-0.5 disabled:opacity-50"
                 >
                   <span className="text-xl">{isRedirecting ? "..." : "Claim — $997"}</span>
-                  <span className="text-xs text-white/60 font-normal">100% money-back · $100/yr after year one</span>
+                  <span className="text-xs text-white/60 font-normal">100% money-back · $29/mo after year one</span>
                 </button>
               </div>
             </div>
@@ -561,7 +561,7 @@ export default function ClaimPage() {
             <TrustBadge
               icon={<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>}
               title="One-Time Payment"
-              subtitle={isFreeTier ? "$30 setup + $100/yr after year one" : "$997 one-time + $100/yr after year one"}
+              subtitle={isFreeTier ? "$30 setup + $29/mo after year one" : "$997 one-time + $29/mo after year one"}
             />
             <TrustBadge
               icon={<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>}
@@ -615,7 +615,7 @@ export default function ClaimPage() {
                 <span className="text-lg font-bold text-green-400">Your price today</span>
                 <span className="text-3xl font-extrabold text-green-400">{displayPrice}</span>
               </div>
-              <p className="text-xs text-white/30 mt-1">$997 one-time includes custom website design, domain registration, and hosting setup. After year one, $100/year maintenance covers domain renewal, hosting, ongoing maintenance, and support.</p>
+              <p className="text-xs text-white/30 mt-1">$997 one-time includes custom website design, domain registration, and hosting setup. After year one, the $29/month care plan covers domain renewal, hosting, ongoing maintenance, and support.</p>
             </div>
           </div>
 
@@ -961,7 +961,7 @@ export default function ClaimPage() {
             />
             <FaqItem
               question="Do I own the website?"
-              answer="Yes, 100%. Once you pay, the website is yours. The $997 one-time fee includes custom website design, domain registration, and hosting setup, and after year one the $100/year maintenance plan keeps your domain renewed, hosting active, and support available. You still own the content and design."
+              answer="Yes, 100%. Once you pay, the website is yours. The $997 one-time fee includes custom website design, domain registration, and hosting setup, and after year one the $29/month care plan keeps your domain renewed, hosting active, and support available. You still own the content and design."
             />
             <FaqItem
               question="What if I already have a website?"
@@ -969,7 +969,7 @@ export default function ClaimPage() {
             />
             <FaqItem
               question="Is there a monthly fee?"
-              answer="There is no monthly fee. The website is $997 one-time, which includes custom website design, domain registration, and hosting setup. After year one, it's $100/year for maintenance, which covers domain renewal, hosting, ongoing maintenance, and support. That's it — no hidden costs."
+              answer="Nothing monthly in year one. The website is $997 one-time, which includes custom website design, domain registration, and hosting setup. After year one, it's $29/month for maintenance, which covers domain renewal, hosting, ongoing maintenance, and support. That's it — no hidden costs."
             />
             <FaqItem
               question="What if I'm not satisfied?"
@@ -1155,7 +1155,7 @@ export default function ClaimPage() {
         <div className="max-w-6xl mx-auto text-center text-xs text-white/20">
           <p>BlueJays Web Design — Custom websites for local businesses</p>
           <p className="mt-1">Questions? Email us at bluejaycontactme@gmail.com</p>
-          <p className="mt-2 text-white/15">{isFreeTier ? "$30" : "$997"} {isFreeTier ? "covers domain registration and server setup costs." : "one-time includes custom website design, domain registration, and hosting setup."} After the first year, a $100/year maintenance fee covers domain renewal, hosting, ongoing maintenance, and support. You may cancel anytime.</p>
+          <p className="mt-2 text-white/15">{isFreeTier ? "$30" : "$997"} {isFreeTier ? "covers domain registration and server setup costs." : "one-time includes custom website design, domain registration, and hosting setup."} After the first year, a $29/month care plan covers domain renewal, hosting, ongoing maintenance, and support. You may cancel anytime.</p>
         </div>
       </footer>
     </div>
@@ -1244,10 +1244,10 @@ function getNextResponse(step: number, userMessage: string, businessName: string
     return {
       responses: [
         `Awesome, so glad you like it! The site is fully custom — built specifically for ${businessName}.`,
-        `Here's what's included: the $997 one-time fee covers custom website design, domain registration, and hosting setup. After year one, maintenance is $100/year for domain renewal, hosting, ongoing maintenance, and support.`,
+        `Here's what's included: the $997 one-time fee covers custom website design, domain registration, and hosting setup. After year one, maintenance is $29/month for domain renewal, hosting, ongoing maintenance, and support.`,
         isFreeTier
-          ? `The total is just $30 one-time to cover setup costs. After year one, maintenance is $100/year. Ready to claim it? Just click the green button!`
-          : `The total is $997 one-time, and that includes custom website design, domain registration, and hosting setup. After year one, maintenance is just $100/year for domain renewal, hosting, ongoing maintenance, and support. Ready to claim it? Just click the green button!`,
+          ? `The total is just $30 one-time to cover setup costs. After year one, maintenance is $29/month. Ready to claim it? Just click the green button!`
+          : `The total is $997 one-time, and that includes custom website design, domain registration, and hosting setup. After year one, maintenance is just $29/month for domain renewal, hosting, ongoing maintenance, and support. Ready to claim it? Just click the green button!`,
       ],
       triggerCheckout: false,
     };
@@ -1259,7 +1259,7 @@ function getNextResponse(step: number, userMessage: string, businessName: string
         isFreeTier
           ? `Great question! It's just $30 one-time — that covers domain registration and server setup costs.`
           : `Great question! It's $997 one-time — that includes custom website design, domain registration, and hosting setup.`,
-        `After year one, there's a $100/year maintenance fee for domain renewal, hosting, ongoing maintenance, and support. You can cancel anytime — no contracts.`,
+        `After year one, there's a $29/month care plan for domain renewal, hosting, ongoing maintenance, and support. You can cancel anytime — no contracts.`,
         ...(isFreeTier ? [] : [`For context, agencies charge $3,000-$10,000+ for this. And you've already seen the actual site we built — no guesswork. Would you like to move forward?`]),
       ],
       triggerCheckout: false,
@@ -1299,7 +1299,7 @@ function getNextResponse(step: number, userMessage: string, businessName: string
     return {
       responses: [
         `We handle all the technical stuff! The $997 one-time fee includes domain registration if you need one, plus hosting setup. If you already have a domain, we'll connect it for you.`,
-        `Hosting is included in the setup, and after year one the $100/year maintenance plan keeps your hosting active, your domain renewed, and your support covered.`,
+        `Hosting is included in the setup, and after year one the $29/month care plan keeps your hosting active, your domain renewed, and your support covered.`,
       ],
       triggerCheckout: false,
     };

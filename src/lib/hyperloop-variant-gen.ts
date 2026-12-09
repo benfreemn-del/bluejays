@@ -138,7 +138,7 @@ function buildPrompt(args: {
         .join("\n")
     : "(no losers identified yet)";
 
-  return `You are improving ad/copy variants for BlueJays — an agency selling $997 custom websites + $100/yr to local small businesses (dental, electrician, plumber, etc.).
+  return `You are improving ad/copy variants for BlueJays — an agency selling $997 custom websites + $29/mo to local small businesses (dental, electrician, plumber, etc.).
 
 KIND: ${args.kind}
 WHAT THIS IS: ${schema.description}

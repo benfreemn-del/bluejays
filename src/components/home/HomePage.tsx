@@ -33,7 +33,7 @@ const STEPS = [
 const FAQS = [
   { q: "Are you a lawyer or an accountant?", a: "No. I handle the filing and paperwork for standard Washington setups (LLC, UBI, state license, city endorsements, EIN). If your situation needs legal or tax advice, I will tell you and point you to someone who does that." },
   { q: "Do I own my website, domain and logo?", a: "Yes. The domain is registered in your name, the logo files are yours, and the site is built so it can move anywhere. No hostage situations." },
-  { q: "What does it cost after launch?", a: "The website is $997 one-time, which includes domain registration and hosting setup, then $100 a year after year one for hosting and small updates. Licensing and logos are one-time. State fees are passed through at cost." },
+  { q: "What does it cost after launch?", a: "The website is $997 one-time, which includes domain registration and hosting setup, then $29 a month after year one for hosting and small updates. Licensing and logos are one-time. State fees are passed through at cost." },
   { q: "How fast is it?", a: "Most websites go live in 1 to 2 weeks. A full Open for Business setup takes about two weeks, depending on how fast the state processes your filing." },
   { q: "Do you really take trades?", a: "Yes. Vehicles, trailers, equipment, tools, even services. Part trade, part cash is common. Tell me what you have and I will give you a straight answer." },
   { q: "I'm not on the Olympic Peninsula. Can you still help?", a: "Websites and logos, anywhere in the US. Licensing, I focus on Washington." },

@@ -518,7 +518,7 @@ export default function ProspectTable({
                 ? "Manufacturer ICP — 6 mfg-* slugs on the $10K AI System ladder"
                 : g === "author"
                 ? "Indie-author ICP — bespoke Bloodlines-pattern showcases"
-                : "Service businesses — 46 V2 templates, $997 + $100/yr tier"
+                : "Service businesses — 46 V2 templates, $997 + $29/mo tier"
             }
           >
             <span className="mr-1">{CATEGORY_GROUP_EMOJI[g]}</span>
@@ -889,7 +889,7 @@ export default function ProspectTable({
                       {/* Pricing-tier indicator: $ green = free ($30 upfront,
                           friends/family/manual prospects), $$ amber = custom
                           ($100/yr immediate), $$$ sky = standard ($997 + deferred
-                          $100/yr — the default for cold-outreach prospects).
+                          $29/mo — the default for cold-outreach prospects).
                           Ties directly to prospect.pricingTier so the visual
                           updates automatically when Ben re-tags a prospect.
                           See CLAUDE.md "Approval & Pricing Rules" + "Custom
@@ -908,7 +908,7 @@ export default function ProspectTable({
                       ) : prospect.pricingTier === "free" ? (
                         <span
                           className="text-xs px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 font-extrabold tracking-tight border border-emerald-500/40 shadow-[0_0_6px_rgba(16,185,129,0.25)]"
-                          title="Free tier — $30 upfront, $100/yr starting Day 365"
+                          title="Free tier — $30 upfront, $29/mo starting Day 365"
                         >
                           $
                         </span>
@@ -922,7 +922,7 @@ export default function ProspectTable({
                       ) : (
                         <span
                           className="text-xs px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-300/70 font-extrabold tracking-tight border border-sky-500/25"
-                          title="Standard tier — $997 setup + $100/yr starting Day 365"
+                          title="Standard tier — $997 setup + $29/mo starting Day 365"
                         >
                           $$$
                         </span>

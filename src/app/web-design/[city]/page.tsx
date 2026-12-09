@@ -267,7 +267,7 @@ export default async function CityPage({
             Same price everywhere we work
           </p>
           <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-3">
-            $997 one-time. $100/yr starting year 2.
+            $997 one-time. $29/mo starting year 2.
           </h2>
           <p className="text-slate-300 mb-2 leading-relaxed">
             Custom design, professional copy, mobile-first build, local

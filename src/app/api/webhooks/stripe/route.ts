@@ -34,7 +34,7 @@ import { blockEmailIfPaused } from "@/lib/email-guard";
  *
  * Handles:
  * - checkout.session.completed — marks prospect as 'paid', notifies Ben via email,
- *   and creates a deferred $100/year maintenance subscription (1-year trial)
+ *   and creates a deferred $29/month care plan (1-year trial)
  * - customer.subscription.updated — tracks subscription status changes
  * - customer.subscription.deleted — marks subscription as cancelled
  */
@@ -253,7 +253,7 @@ export async function POST(request: NextRequest) {
           // ─── Referral credit ───
           // If this prospect was referred by an existing client, increment that
           // client's referralCount. Each successful referral earns them $50 off
-          // their next $100/yr renewal.
+          // their next $29/mo renewal.
           if (prospect.referredBy) {
             try {
               const { getAllProspects: _getAllProspects } = await import("@/lib/store");
@@ -318,7 +318,7 @@ export async function POST(request: NextRequest) {
             }
           }
 
-          // ─── Create deferred $100/year maintenance subscription ───
+          // ─── Create deferred $29/month care plan ───
           // For both standard ($997) and free ($30) one-time setup payments.
           // We create a subscription with a 1-year trial so the first
           // $100 charge happens exactly 1 year after the initial purchase and covers domain renewal, hosting, ongoing maintenance, and support.
@@ -405,7 +405,7 @@ export async function POST(request: NextRequest) {
 
           // Installment-plan graduation: when the $349x3 sub hits its
           // scheduled cancel_at (after 3 payments), stand up the deferred
-          // $100/yr mgmt subscription just like we do for full-pay customers.
+          // $29/mo care plan subscription just like we do for full-pay customers.
           // Guard against double-billing by checking that the prospect
           // doesn't already have a mgmtSubscriptionId.
           const isInstallment = subscription.metadata?.paymentPlan === "installment-3x349";
@@ -575,14 +575,19 @@ const BASE_URL = "https://bluejayportfolio.com";
 // ═══════════════════════════════════════════════════════════════
 
 /**
- * Create a $100/year maintenance subscription with a 1-year free trial.
+ * Create the $29/month care plan subscription with a 1-year free trial
+ * (Ben, 2026-12-08: "first year included then $29/mo"; was $100/year).
  *
- * This means the customer pays nothing extra at checkout, and the first
- * $100 charge happens automatically 1 year after their initial purchase.
+ * The customer pays nothing extra at checkout; the first $29 charge happens
+ * automatically 1 year after purchase, then monthly, cancel anytime.
  *
- * Uses STRIPE_PRICE_MGMT_ID if configured; otherwise creates an inline
- * recurring price via price_data.
+ * Uses STRIPE_PRICE_CARE_ID if set, else the live $29/mo price created
+ * 2026-12-08, else an inline $29/mo price_data. Existing $100/yr subs are
+ * untouched (grandfathered).
  */
+/** Live Stripe price: "Website Care Plan — Monthly", $29/mo (created 2026-12-08). Not a secret. */
+const CARE_PLAN_PRICE_ID = "price_1UkdLoRuVfGvONwtm0r2ubik";
+
 async function createDeferredManagementSubscription(
   customerId: string,
   prospectId: string,
@@ -593,7 +598,7 @@ async function createDeferredManagementSubscription(
   // Calculate trial_end: exactly 1 year from now (Unix timestamp)
   const oneYearFromNow = Math.floor(Date.now() / 1000) + 365 * 24 * 60 * 60;
 
-  const mgmtPriceId = process.env.STRIPE_PRICE_MGMT_ID;
+  const mgmtPriceId = process.env.STRIPE_PRICE_CARE_ID || CARE_PLAN_PRICE_ID;
 
   // Build subscription params
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -615,19 +620,19 @@ async function createDeferredManagementSubscription(
     // Use the pre-created price from Stripe Dashboard
     subscriptionParams.items = [{ price: mgmtPriceId }];
   } else {
-    // Create inline recurring price — $100/year
+    // Create inline recurring price — $29/month
     subscriptionParams.items = [
       {
         price_data: {
           currency: "usd",
           product_data: {
-            name: `Website Management — ${businessName}`,
-              description:
-              "Annual domain renewal, hosting, ongoing maintenance, and support for the website",
+            name: `Website Care Plan — ${businessName}`,
+            description:
+              "Hosting, domain renewal, security and small updates for the website",
           },
-          unit_amount: 10000, // $100.00
+          unit_amount: 2900, // $29.00
           recurring: {
-            interval: "year",
+            interval: "month",
           },
         },
       },
@@ -840,7 +845,7 @@ async function notifyOwnerPayment(
                 <tr><td style="padding:4px 12px;font-weight:bold;">Time:</td><td style="padding:4px 12px;">${new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" })}</td></tr>
               </table>
               <p style="margin-top:16px;">The prospect has been moved to <strong>paid</strong> status and their automated funnel has been paused.</p>
-              <p>A <strong>$100/year maintenance subscription</strong> has been created with a 1-year free trial (first charge in 12 months). It covers domain renewal, hosting, ongoing maintenance, and support.</p>
+              <p>A <strong>$29/month care plan</strong> has been created with a 1-year free trial (first charge in 12 months). It covers domain renewal, hosting, ongoing maintenance, and support.</p>
               <p>Check the dashboard to begin onboarding.</p>
             `,
           },

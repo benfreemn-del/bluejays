@@ -109,7 +109,7 @@ I'll keep this short. I built a custom website for ${biz} a while back, and I've
 But I wanted to ask honestly: is there something specific holding you back? I hear a lot of things from business owners:
 
 - "I already have a website" → Totally fair. The one I built is a modern upgrade, and you can compare them side by side.
-- "$997 is too much" → I get it. But that one-time fee includes custom website design, domain registration, and hosting setup. After year one, maintenance is just $100/year for domain renewal, hosting, ongoing maintenance, and support.
+- "$997 is too much" → I get it. But that one-time fee includes custom website design, domain registration, and hosting setup. After year one, maintenance is just $29/month for domain renewal, hosting, ongoing maintenance, and support.
 - "I don't have time for this" → That's the best part — we handle the setup and ongoing maintenance. You just say "go."
 
 If none of those apply and you're just not interested, I respect that 100%. Just reply "pass" and I won't bother you again.
@@ -150,7 +150,7 @@ A few things worth knowing:
 - Everything you saw is just the STARTING POINT. Once you're on board, we customize colors, photos, content, layout — whatever you want.
 - It's already mobile-optimized and SEO-ready.
 - We handle the custom website design, domain registration, and hosting setup.
-- After year one, maintenance is $100/year for domain renewal, hosting, ongoing maintenance, and support.
+- After year one, maintenance is $29/month for domain renewal, hosting, ongoing maintenance, and support.
 - 3 other ${category.toLowerCase()} businesses in your area upgraded their sites with us recently — it's becoming the standard for getting found online.
 
 If you liked what you saw but have questions, I'm right here. Or if you'd rather chat with a real person, here's a link to book a quick call: ${bookingUrl}
@@ -174,7 +174,7 @@ Industry data says it's probably 500-2,000+ searches. The businesses that show u
 
 The site I built for ${biz} is designed to capture those searches and turn them into phone calls. Here's how it stacks up against what you have now: ${compareUrl}
 
-At $997 one-time, you get the custom website design, domain registration, and hosting setup — or 3 payments of $349 if that's easier. After year one, maintenance is just $100/year for domain renewal, hosting, ongoing maintenance, and support. Most ${category.toLowerCase()} businesses make that back quickly from new customers who found them online.
+At $997 one-time, you get the custom website design, domain registration, and hosting setup — or 3 payments of $349 if that's easier. After year one, maintenance is just $29/month for domain renewal, hosting, ongoing maintenance, and support. Most ${category.toLowerCase()} businesses make that back quickly from new customers who found them online.
 
 Your preview stays live for 30 days — after that I'll need to free up the slot: ${claimUrl}
 
@@ -191,7 +191,7 @@ ${footer(prospect)}`,
 
 I'll keep this one short. I know you checked out the site, and I hope you liked what you saw.
 
-Here's my honest pitch: for $997 one-time (or 3 payments of $349), you get a professional website that would cost $3,000-$10,000 anywhere else. That fee includes custom website design, domain registration, and hosting setup. After year one, maintenance is just $100/year for domain renewal, hosting, ongoing maintenance, and support. You focus on running your business.
+Here's my honest pitch: for $997 one-time (or 3 payments of $349), you get a professional website that would cost $3,000-$10,000 anywhere else. That fee includes custom website design, domain registration, and hosting setup. After year one, maintenance is just $29/month for domain renewal, hosting, ongoing maintenance, and support. You focus on running your business.
 
 A handful of other ${category.toLowerCase()} businesses have already claimed theirs this month — I just want to make sure you don't miss the window on yours.
 

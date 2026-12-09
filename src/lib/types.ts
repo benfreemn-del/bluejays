@@ -137,7 +137,7 @@ export interface Prospect {
    *   - "cancelled" = sub deleted / fully unrecoverable
    */
   subscriptionStatus?: "none" | "active" | "past_due" | "at_risk" | "cancelled";
-  /** Stripe subscription ID for the $100/year management fee (deferred 1 year) */
+  /** Stripe subscription ID for the $29/month management fee (deferred 1 year) */
   mgmtSubscriptionId?: string;
   instagramHandle?: string;
   funnelPaused?: boolean;
@@ -171,8 +171,8 @@ export interface Prospect {
    *  | "manual" — used to defend the consent record if challenged. */
   smsConsentSource?: "get_started_form" | "opt_in_page" | "manual";
   /** Pricing tier:
-   *   "standard" = $997 one-time + $100/yr mgmt sub (1-year trial)
-   *   "free"     = $30 one-time + $100/yr mgmt sub (1-year trial, friends/family)
+   *   "standard" = $997 one-time + $29/mo care plan sub (1-year trial)
+   *   "free"     = $30 one-time + $29/mo care plan sub (1-year trial, friends/family)
    *   "custom"   = $100/yr subscription starting immediately (bespoke-built sites;
    *                the custom sub IS the mgmt sub — no separate setup fee, no trial).
    *                See src/app/p/[code]/page.tsx for the short-URL redirect behaviour
@@ -360,7 +360,7 @@ export interface Prospect {
   /** Hosted-domain fields — populated when Ben registers a domain
    *  on behalf of the client and flips their preview to go live at
    *  that domain. The domain lives on Ben's servers; Ben manages
-   *  DNS + renewal. Cost is deducted from the $100/yr mgmt sub so
+   *  DNS + renewal. Cost is deducted from the $29/mo care plan sub so
    *  net profit stays accurate (see `/api/prospects/[id]/domain`). */
   assignedDomain?: string;           // e.g. "meyerelectric.com"
   domainCostUsd?: number;            // annual cost Ben paid, e.g. 12.98

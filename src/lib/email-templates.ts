@@ -506,7 +506,7 @@ The faster you fill out the onboarding form, the faster your site goes live. Mos
 Start onboarding: ${onboardingUrl}
 
 About your billing — clear and simple:
-Today's $997 covers your custom website design, domain registration, and hosting setup. Starting year 2, $100/year covers domain renewal, hosting, ongoing maintenance, and support. Cancel anytime — you keep the site and the domain transfers to you. No surprises.
+Today's $997 covers your custom website design, domain registration, and hosting setup. Starting year 2, $29/month covers domain renewal, hosting, ongoing maintenance, and support. Cancel anytime — you keep the site and the domain transfers to you. No surprises.
 
 If you have any questions along the way, just reply to this email — it comes straight to me.
 
@@ -1000,7 +1000,7 @@ Your website is live. Bookmark this email — it's your complete reference going
 Your site: ${liveUrl}${verticalSystemLine}
 
 
-What's covered at $100/year (first charge year 2, cancel anytime)
+What's covered at $29/month (first charge year 2, cancel anytime)
 ---
   - Domain renewal
   - Hosting (your site stays up, always)
@@ -1046,7 +1046,7 @@ export function getBillingPortalUrl(): string {
 }
 
 /**
- * 30-day pre-renewal email. Friendly heads-up before the $100/yr mgmt
+ * 30-day pre-renewal email. Friendly heads-up before the $29/mo care plan
  * subscription auto-charges. Locked CLAUDE.md outreach rules: ≤80 words
  * body, exactly 1 link (Stripe portal OR fallback mailto), zero pricing
  * objection language in the body.

@@ -157,7 +157,7 @@ export default function WelcomePage() {
           <h3 className="text-sm font-bold mb-2">Your billing — clear and simple</h3>
           <p className="text-muted text-xs leading-relaxed">
             Today&apos;s payment covers your custom website design, domain
-            registration, and hosting setup. Starting year 2, $100/year covers
+            registration, and hosting setup. Starting year 2, $29/month covers
             domain renewal, hosting, ongoing maintenance, and support. Cancel
             anytime — you keep the site and the domain transfers to you.
           </p>

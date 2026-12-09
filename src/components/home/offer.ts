@@ -63,7 +63,7 @@ export const SERVICES: Service[] = [
       "Domain registration and hosting setup included",
       "Built to rank on Google in your service area",
       "Quote and contact forms that text you leads",
-      "$100/year after year one for hosting and updates",
+      "$29/month after year one for hosting and updates",
     ],
   },
 ];

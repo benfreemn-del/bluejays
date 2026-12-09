@@ -171,7 +171,7 @@ export default function ProspectDetail({
             </div>
             {prospect.pricingTier === "free" && (
               <p className="text-xs text-emerald-400/70 mt-2">
-                Friends/family pricing — $30 covers domain + server costs. $100/yr management after 1 year.
+                Friends/family pricing — $30 covers domain + server costs. $29/mo care plan after 1 year.
               </p>
             )}
           </section>
