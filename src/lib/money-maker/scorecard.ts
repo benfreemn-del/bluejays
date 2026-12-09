@@ -110,6 +110,28 @@ export async function buildScorecard() {
   if (owed > 0) flags.push(`You owe partners ${money(owed)}. Pay it and mark it on /dashboard/money/partners.`);
   if (booked) wins.push(`${booked} YES${booked > 1 ? "es" : ""} this week.`);
 
+  // Which ad actually brings leads and clients (utm_content = ad name minus "local-").
+  const { data: allAd } = await supabase.from("money_maker_leads").select("status,facts").eq("facts->>source", "ad");
+  const byAd = new Map<string, { leads: number; yes: number; won: number }>();
+  for (const l of (allAd || []) as Array<{ status: string; facts: { utm?: Record<string, string> } }>) {
+    const k = l.facts?.utm?.utm_content || "unknown";
+    const v = byAd.get(k) || { leads: 0, yes: 0, won: 0 };
+    v.leads++;
+    if (l.status === "booked" || l.status === "won") v.yes++;
+    if (l.status === "won") v.won++;
+    byAd.set(k, v);
+  }
+  const adLines: string[] = [];
+  for (const a of (ads?.data || []) as Insight[]) {
+    const k = String(a.ad_name || "").replace(/^local-/, "");
+    const v = byAd.get(k) || { leads: 0, yes: 0, won: 0 };
+    adLines.push(`  ${a.ad_name}: ${money(n(a.spend))} · ${n(a.clicks)} clicks · ${n(a.ctr).toFixed(1)}% · leads (all time) ${v.leads} · YES ${v.yes} · paid ${v.won}`);
+  }
+  if (adLines.length > 1) {
+    const ranked = ((ads?.data || []) as Insight[]).filter((a) => n(a.impressions) >= 500).sort((a, b) => n(b.ctr) - n(a.ctr));
+    if (ranked.length > 1) wins.push(`Best ad by clicks: ${ranked[0].ad_name} (${n(ranked[0].ctr).toFixed(1)}%). Make the next creative like it.`);
+  }
+
   const topFix = flags[0] || "Nothing slipping. Keep the same plan and add one new ad creative.";
   const lines = [
     `TOP FIX THIS WEEK: ${topFix}`,
@@ -118,6 +140,7 @@ export async function buildScorecard() {
     `  Spend ${money(spend)} · ${impressions} views · ${clicks} clicks${clicks ? ` (${money(spend / clicks)}/click, ${(clicks / Math.max(impressions, 1) * 100).toFixed(1)}%)` : ""}`,
     `  Form fills ${adLeads.length}${adLeads.length && spend ? ` (${money(spend / adLeads.length)} each)` : ""} · called ${adLeads.length - uncalled} · within 5 min ${speeds.length ? pct(within5, speeds.length) : "n/a"} · talked ${talked} · YES ${adYes}`,
     `  Paid clients from ads, all time: ${adWonAll ?? 0}`,
+    adLines.length ? `  BY AD (last 7 days spend):\n${adLines.join("\n")}` : null,
     ``,
     `CALLING (you + partners)`,
     `  ${calls} calls (${benCalls} yours) · ${convos} conversations (${pct(convos, calls)}) · ${booked} YES`,
