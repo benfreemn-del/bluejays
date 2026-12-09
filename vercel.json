@@ -183,6 +183,10 @@
     {
       "path": "/api/money-maker/run",
       "schedule": "5 13,14,15 * * 1-5"
+    },
+    {
+      "path": "/api/money-maker/scorecard",
+      "schedule": "0 15 * * 1"
     }
   ],
   "functions": {
