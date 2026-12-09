@@ -61,6 +61,8 @@ export async function getCallSheet(limit = DAILY.callSheetSize) {
     .eq("stage", "ready")
     // Ben's gate: nobody is called or emailed until he approved them on /dashboard/money/review.
     .eq("review", "approved")
+    // Leads handed to a partner (David etc.) live on their sheet, not Ben's.
+    .is("assigned_partner_id", null)
     .in("status", ACTIVE)
     .or(`next_call_at.is.null,next_call_at.lte.${due}`)
     .order("priority", { ascending: false })
@@ -143,7 +145,14 @@ export async function setReview(ids: string[], review: "approved" | "vetoed" | "
   return ids.length;
 }
 
-export async function recordOutcome(input: { leadId: string; outcome: OutcomeKey; note?: string; callbackAt?: string }) {
+export async function recordOutcome(input: {
+  leadId: string;
+  outcome: OutcomeKey;
+  note?: string;
+  callbackAt?: string;
+  /** Who made the call. Defaults to Ben; partner calls pass their code. */
+  by?: string;
+}) {
   const { data: lead } = await supabase.from("money_maker_leads").select("*").eq("id", input.leadId).maybeSingle();
   if (!lead) throw new Error("Lead not found");
   const l = lead as LeadRow;
@@ -177,7 +186,7 @@ export async function recordOutcome(input: { leadId: string; outcome: OutcomeKey
   }
   if (status === "retry" && attempts >= DAILY.maxAttempts) status = "no_answer_out";
 
-  const entry = { at: now, outcome: input.outcome, note: input.note?.slice(0, 500) || null };
+  const entry = { at: now, outcome: input.outcome, note: input.note?.slice(0, 500) || null, by: input.by || "ben" };
   await supabase
     .from("money_maker_leads")
     .update({
@@ -207,7 +216,7 @@ export async function recordOutcome(input: { leadId: string; outcome: OutcomeKey
     kind: input.outcome === "left_voicemail" ? "voicemail" : "call",
     outcome: touchOutcome[input.outcome],
     notes: [o.label, input.note].filter(Boolean).join(": "),
-    by_user: "ben",
+    by_user: input.by || "ben",
     next_touch_kind: next ? "call" : undefined,
     next_touch_at: next || undefined,
   }).catch(() => null);
@@ -220,6 +229,8 @@ export async function recordOutcome(input: { leadId: string; outcome: OutcomeKey
   let draftId: string | null = l.email_draft_id;
   if (
     !draftId &&
+    // Follow-up emails go out in Ben's name, so only for Ben's own calls.
+    !input.by &&
     (l as LeadRow & { review?: string }).review === "approved" &&
     l.email &&
     l.email_body &&

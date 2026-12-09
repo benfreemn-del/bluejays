@@ -12,6 +12,7 @@ import { isSupabaseConfigured } from "@/lib/supabase";
 import { getCallSheet, getStats, fillEmail } from "@/lib/money-maker/sheet";
 import { BEN } from "@/lib/money-maker/config";
 import CallCard from "./CallCard";
+import ScriptPanel from "./ScriptPanel";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -40,7 +41,10 @@ export default async function MoneyPage() {
           </Link>
           <h1 className="mt-2 text-2xl font-bold">Today&apos;s calls</h1>
           <p className="text-sm text-slate-400">
-            {today} · {leads.length} on the sheet · you dial, it remembers
+            {today} · {leads.length} on the sheet · you dial, it remembers{" "}·{" "}
+            <Link href="/dashboard/money/partners" className="underline hover:text-white">
+              Partners
+            </Link>
           </p>
           <div className="mt-4 grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
             {[
@@ -69,6 +73,7 @@ export default async function MoneyPage() {
             {stats.toReview} new {stats.toReview === 1 ? "business is" : "businesses are"} waiting for your OK before anyone calls or emails them →
           </Link>
         ) : null}
+        <ScriptPanel me="Ben" partner={false} phone={BEN.phone || undefined} />
         <details className="rounded-xl border border-sky-400/20 bg-sky-400/5 p-4 text-sm text-slate-300">
           <summary className="cursor-pointer font-semibold text-sky-300">How to win these calls (read once)</summary>
           <ul className="mt-3 space-y-1.5 list-disc pl-5">

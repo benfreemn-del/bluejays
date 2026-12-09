@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getCurrentPartner } from "@/lib/partner-auth";
+import { isSplitPartner } from "@/lib/money-maker/partner";
 import {
   getNextProspectForPartner,
   countCallsThisSessionForPartner,
@@ -48,6 +49,8 @@ const SITE_ORIGIN =
 export default async function PartnerWorkPage() {
   const partner = await getCurrentPartner();
   if (!partner) redirect("/partners/login");
+  // Split partners (David) call Ben's approved money-maker leads instead.
+  if (isSplitPartner(partner)) redirect("/partners/calls");
 
   // Session counter resets on each login. Goal is /100 per session
   // (per Ben spec) — long enough for real flow state, achievable in

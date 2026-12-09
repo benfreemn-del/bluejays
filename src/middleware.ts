@@ -140,6 +140,7 @@ const PROTECTED_PATHS = [
   "/api/money-maker/outcome", // Ben logs call outcomes from /dashboard/money — admin-only
   "/api/money-maker/review",  // Ben approves/vetoes leads before any outreach — admin-only
   "/api/money-maker/decide",  // /dashboard/review approve/veto/hold for businesses + vehicle pitches — admin-only
+  "/api/money-maker/partners", // assign leads to split partners + deal ledger — admin-only
   "/funnel-tracker",
 ];
 
