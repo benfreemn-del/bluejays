@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getProspect } from "@/lib/store";
+import { CONTACT } from "@/lib/contact";
 
 export default async function ExpiredPreviewPage({
   params,
@@ -51,10 +52,10 @@ export default async function ExpiredPreviewPage({
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="mailto:bluejaycontactme@gmail.com?subject=Interested in my website preview"
+              href={`mailto:${CONTACT.email}?subject=Interested in my website preview`}
               className="flex-1 inline-flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-400 text-white font-semibold px-5 py-3 rounded-xl transition-colors text-sm"
             >
-              Email Ben
+              Email {CONTACT.name}
             </a>
             <a
               href="https://calendly.com/bluejaycontactme/website-walkthrough"

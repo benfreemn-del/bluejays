@@ -6,6 +6,7 @@ import RetargetingPixels from "@/components/RetargetingPixels";
 import PartnerRefCapture from "@/components/PartnerRefCapture";
 import ProductAuditVideoBlock from "./ProductAuditVideoBlock";
 import AuditFaqVideos from "./AuditFaqVideos";
+import { CONTACT } from "@/lib/contact";
 import AuditCTAHub from "./AuditCTAHub";
 import StickyBookCallPill from "./StickyBookCallPill";
 import PrintPdfButton from "./PrintPdfButton";
@@ -473,7 +474,7 @@ export default async function ProductAuditResultsPage({
               bluejayportfolio.com/audit
             </p>
             <p className="text-xs text-slate-600 mt-1">
-              Questions? ben@bluejayportfolio.com
+              Questions? {CONTACT.email}
             </p>
           </div>
         </section>
@@ -482,9 +483,9 @@ export default async function ProductAuditResultsPage({
       <footer className="border-t border-white/5">
         <div className="mx-auto max-w-4xl px-6 py-8 text-center text-xs text-slate-500 space-y-2">
           <p className="text-slate-400 text-sm">
-            — Ben, BlueJays ·{" "}
-            <a href="mailto:ben@bluejayportfolio.com" className="text-sky-400 hover:underline">
-              ben@bluejayportfolio.com
+            — {CONTACT.name}, BlueJays ·{" "}
+            <a href={`mailto:${CONTACT.email}`} className="text-sky-400 hover:underline">
+              {CONTACT.email}
             </a>
           </p>
           <p>

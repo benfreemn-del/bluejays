@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
+import { CONTACT } from "@/lib/contact";
 
 interface WelcomeData {
   businessName: string;
@@ -104,13 +105,13 @@ export default function WelcomePage() {
         <Step
           number={4}
           title="Final Review"
-          description="We'll send you a preview of the customized site. You can request unlimited tweaks until you're 100% happy. Just reply to your welcome email or text Ben directly."
+          description={`We'll send you a preview of the customized site. You can request unlimited tweaks until you're 100% happy. Just reply to your welcome email or text ${CONTACT.name} directly.`}
           action={
             <a
               href="mailto:bluejaycontactme@gmail.com?subject=Request%20changes%20to%20my%20site"
               className="inline-flex h-11 px-6 rounded-xl bg-surface border border-border text-foreground text-sm font-medium items-center hover:border-blue-electric/40 transition-colors"
             >
-              Email Changes to Ben
+              Email Your Changes
             </a>
           }
         />
@@ -172,7 +173,7 @@ export default function WelcomePage() {
             We&apos;re here for you every step of the way.
           </p>
           <a
-            href="mailto:bluejaycontactme@gmail.com"
+            href={`mailto:${CONTACT.email}`}
             className="inline-flex h-11 px-6 rounded-xl bg-blue-electric text-white text-sm font-medium items-center"
           >
             Email Us: bluejaycontactme@gmail.com

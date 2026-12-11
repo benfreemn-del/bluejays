@@ -186,7 +186,7 @@ export default function OnboardingPage({
           <div className="text-6xl mb-4">🚀</div>
           <h1 className="text-3xl font-bold mb-2">You&apos;re launched.</h1>
           <p className="text-slate-400 max-w-lg mx-auto mb-8">
-            BlueJays has everything we need. Ben&apos;s team is standing up your
+            BlueJays has everything we need. The BlueJays team is standing up your
             Twilio number, Google Business, ads, and direct-mail accounts
             now. You&apos;ll get a launch confirmation email in the next few hours.
           </p>
@@ -210,7 +210,7 @@ export default function OnboardingPage({
           </p>
           <h1 className="text-3xl font-bold mb-2">Let&apos;s stand up your system.</h1>
           <p className="text-slate-400 text-sm max-w-2xl">
-            Six steps. Saved as you go. Once you finish, Ben gets your TODO
+            Six steps. Saved as you go. Once you finish, the BlueJays team gets your TODO
             list automatically and starts wiring everything up.
           </p>
           <div className="mt-5">
@@ -593,7 +593,7 @@ function AccountsForm({ initial, onSubmit, saving }: { initial: Partial<Accounts
             Ads, Meta Ads, Calendly, SendGrid, etc.). Everything stays in
             <span className="font-semibold text-slate-200"> your name</span> —
             we just do the verification heavy-lifting. Password is encrypted
-            (AES-256-GCM) and only Ben can decrypt it.
+            (AES-256-GCM) and only the BlueJays team can decrypt it.
           </p>
         </div>
         <Input
@@ -727,7 +727,7 @@ function PaymentForm({
         </summary>
         <div className="mt-3 space-y-3">
           <p className="text-slate-400">
-            Skip the Stripe redirect and Ben will email you a one-time secure
+            Skip the Stripe redirect and BlueJays will email you a one-time secure
             payment link.
           </p>
           <Check

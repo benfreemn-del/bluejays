@@ -87,6 +87,8 @@ export async function POST(request: NextRequest) {
             paymentPlan?: string;
             sku?: string;
             upsell?: string;
+            source?: string;
+            pay_key?: string;
           };
           customer?: string;
           customer_email?: string;
@@ -127,6 +129,26 @@ export async function POST(request: NextRequest) {
               capErr
             );
           }
+        }
+
+        // ─── /pay Payment Links (2026-12-10) ───
+        // Links on /pay carry metadata.source === "pay-page" and no prospect.
+        // Alert Ben with the amount, what was bought, the business name and
+        // who the client worked with (custom fields) so it lands in the
+        // BlueJays ledger and David's statement, then stop here.
+        if (session.metadata?.source === "pay-page") {
+          const cf =
+            (session as { custom_fields?: Array<{ key: string; text?: { value?: string | null }; dropdown?: { value?: string | null } }> })
+              .custom_fields || [];
+          const field = (k: string) => cf.find((f) => f.key === k);
+          const biz = field("business_name")?.text?.value || "(no business name)";
+          const who = field("contact")?.dropdown?.value || "unknown";
+          const amount = typeof session.amount_total === "number" ? `$${(session.amount_total / 100).toFixed(2)}` : "?";
+          const what = session.metadata?.pay_key || "?";
+          await sendOwnerAlert(
+            `💵 /pay payment: ${amount} for ${what} from ${biz} (${session.customer_email || "no email"}). Worked with: ${who}. Log it in the BlueJays ledger.`
+          ).catch((err) => console.error("[Stripe Webhook] /pay owner alert failed:", err));
+          break;
         }
 
         const prospectId = session.metadata?.prospectId;

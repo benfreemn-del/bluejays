@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
+import { CONTACT } from "@/lib/contact";
 
 interface ProspectInfo {
   id: string;
@@ -96,7 +97,7 @@ export default function BookCallPage() {
       if (!res.ok) {
         setStatus(data.error || "Unable to book that time.");
       } else {
-        setStatus(`Booked successfully for ${selectedLabel}. Ben will follow up at ${form.email}.`);
+        setStatus(`Booked successfully for ${selectedLabel}. ${CONTACT.name} will follow up at ${form.email}.`);
       }
     } catch {
       setStatus("Something went wrong while booking. Please try another slot.");
@@ -116,7 +117,7 @@ export default function BookCallPage() {
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-surface border border-border text-xs text-muted mb-6">
             Schedule a quick sales walkthrough
           </div>
-          <h1 className="text-4xl font-bold mb-4">Book a call with Ben</h1>
+          <h1 className="text-4xl font-bold mb-4">Book a call with {CONTACT.name}</h1>
           <p className="text-lg text-muted leading-7">
             Choose a time that works for you and we will walk through the website for {prospect?.businessName || "your business"}, answer questions, and map out the next step.
           </p>
