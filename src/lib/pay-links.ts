@@ -1,7 +1,8 @@
 // Stripe Payment Links for /pay (created 2026-12-10 on the live BlueJays
 // Stripe account via the API). Each link carries metadata.source = "pay-page"
-// and metadata.pay_key, asks for the business name and who the client worked
-// with (David / someone else), and the Stripe webhook alerts Ben on payment.
+// and metadata.pay_key, asks for the business name only (the "who you worked
+// with" dropdown was removed 2026-12-11 per Ben), and the Stripe webhook
+// alerts Ben on payment.
 // Prices match src/components/home/offer.ts. Public URLs, not secrets.
 export type PayLink = { key: string; name: string; price: string; note: string; url: string };
 
