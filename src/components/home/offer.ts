@@ -1,5 +1,5 @@
 // Single source of truth for the homepage offer (repositioned 2026-12-06:
-// business licensing + logo + website for local small businesses, with trades accepted).
+// business licensing + logo + website for local small businesses).
 // Prices approved by Ben 2026-12-06 ($197 licensing, $297 logo, $1,297 bundle). Change them here only.
 // CLAUDE.md rule: every price mention of the website must say it includes
 // domain registration AND hosting setup.
@@ -79,7 +79,7 @@ export const BUNDLE = {
 // The person who answers the phone (added 2026-12-10, Ben: "I don't even use the
 // website, let's be honest"). David is BlueJays' sales partner and the
 // homepage is his to hand out: the business card URL is simply bluejayportfolio.com.
-// David is the one you call; the build crew is never named on the page (Ben 2026-12-10).
+// David is the one you call; the designer is never named on the page (Ben 2026-12-10).
 export const REP = {
   name: "David",
   fullName: "David Overbaugh",

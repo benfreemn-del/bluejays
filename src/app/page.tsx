@@ -8,7 +8,7 @@ const BASE_URL = "https://bluejayportfolio.com";
 const OG_IMAGE = `${BASE_URL}/og-image.png`;
 
 // Homepage repositioned 2026-12-06 (Ben): business licensing + logo + website for
-// local small businesses, Ben in Quilcene, trades welcome. Replaces the 2026-05-14
+// local small businesses, David fronts it. Replaces the 2026-05-14
 // "AI Marketing Systems for Product Makers + Indie Authors" homepage. The AI system
 // offer still lives at /agency and is linked from the footer.
 const display = Fraunces({ subsets: ["latin"], variable: "--font-display", display: "swap", axes: ["opsz"] });

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ValueCalculator from "./ValueCalculator";
 import Link from "next/link";
 import { BluejayLogoCircle } from "@/components/BluejayLogo";
 import { TESTIMONIALS } from "@/app/audit/testimonials-data";
@@ -6,8 +7,8 @@ import { clientSiteFor } from "@/lib/client-site-urls";
 import { BUNDLE, REP, REP_EMAIL, REVIEW_HREF, SERVICES, smsHref, telHref } from "./offer";
 
 /* Homepage, repositioned 2026-12-06: licensing + logo + website for local
-   small businesses, trades welcome. Redesigned 2026-12-10 around David, the sales
-   partner who hands this URL out: David is the person you call. The build crew stays
+   small businesses. Redesigned 2026-12-10 around David, the sales
+   partner who hands this URL out: David is the person you call. The designer stays
    behind the curtain and Ben is not named anywhere on this page (Ben 2026-12-10).
    Websites lead (Ben 2026-12-10: digital presence is the #1 thing).
    Server-rendered, no client JS. Styles scoped under .bj-home (see home.css). */
@@ -22,9 +23,18 @@ const WORK = [
 ];
 
 const LOGOS = [
+  { img: "bluejay", name: "BlueJay" },
+  { img: "jet-plumbing", name: "Jet Plumbing & Heating" },
+  { img: "hector", name: "Hector Landscaping" },
   { img: "pest-police", name: "Pest Police" },
   { img: "olympic-inspections", name: "Olympic Inspections" },
   { img: "peninsula-paving", name: "Peninsula Paving" },
+  { img: "elite", name: "Elite Hardscapes" },
+  { img: "mt-view", name: "Mountain View Landscaping" },
+  { img: "family-care", name: "Family Care Cleaning" },
+  { img: "lcac", name: "Lewis County Autism Coalition" },
+  { img: "kr-ranches", name: "KR Ranches" },
+  { img: "furline", name: "Furline" },
 ];
 
 const STEPS = [
@@ -38,8 +48,7 @@ const FAQS = [
   { q: "Do I own my website, domain and logo?", a: "Yes. The domain is registered in your name, the logo files are yours, and the site is built so it can move anywhere. No hostage situations." },
   { q: "What does it cost after launch?", a: "The website is $997 one-time, which includes domain registration and hosting setup, then $29 a month after year one for hosting and small updates. Licensing and logos are one-time. State fees are passed through at cost." },
   { q: "How fast is it?", a: "Most websites go live in 1 to 2 weeks. A full Open for Business setup takes about two weeks, depending on how fast the state processes your filing." },
-  { q: "Do you really take trades?", a: "Yes. Vehicles, trailers, equipment, tools, even services. Part trade, part cash is common. Tell David what you have and you will get a straight answer." },
-  { q: "Who actually does the work?", a: "David is the person you talk to, start to finish. Behind him is a small build crew that files the paperwork, draws the logos and builds every site. No account managers, no call centers, no handoffs." },
+  { q: "Who actually does the work?", a: "We are a two man team. David is the person you talk to, start to finish, and he works with our designer on every license, logo and site. No account managers, no call centers, no handoffs." },
   { q: "Do you only work in one state?", a: "No. Websites, logos and business licensing, anywhere in the USA. We work by text, phone and email." },
 ];
 
@@ -81,7 +90,6 @@ export default function HomePage() {
           <nav className="bj-nav-links" aria-label="Main">
             <a href="#services">Services</a>
             <a href="#work">Examples</a>
-            <a href="#trade">Trades</a>
             <a href="#about">About</a>
           </nav>
           {REP.phone ? (
@@ -119,7 +127,7 @@ export default function HomePage() {
               <ul className="bj-proof" aria-label="Why people trust BlueJays">
                 <li><strong>10+</strong> live client sites</li>
                 <li><strong>Any state</strong>, start to finish</li>
-                <li><strong>Trades</strong> welcome</li>
+                <li><strong>Two man team</strong>, no handoffs</li>
               </ul>
             </div>
 
@@ -270,27 +278,28 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── Trades ── */}
-        <section id="trade" className="bj-trade">
-          <div className="bj-wrap bj-trade-grid">
+        {/* ── Value: real stats + calculator (2026-12-11) ── */}
+        <section id="value" className="bj-value">
+          <div className="bj-wrap bj-value-grid">
             <div>
-              <p className="bj-kicker bj-kicker-light">Yes, really</p>
-              <h2 className="bj-h2 bj-h2-light">We take trades.</h2>
-              <p className="bj-trade-lede">
-                Got a dirt bike, a quad, a side by side, a trailer or some equipment you are not using?
-                We will trade our work for it. Licensing, a logo, a website, or all three, for you, your spouse,
-                your kid&apos;s side hustle or a friend who keeps saying they will make it official.
+              <p className="bj-kicker bj-kicker-light">Do the math</p>
+              <h2 className="bj-h2 bj-h2-light">What is one new customer worth to you?</h2>
+              <p className="bj-value-lede">
+                People look you up before they call you. If they cannot find you, or what they find looks old,
+                they call the next name. A site that gets found and gets the phone to ring is not a cost, it is
+                the cheapest employee you will ever have.
               </p>
-              <p className="bj-trade-small">Part trade, part cash works too. Worst case you get a straight answer.</p>
-              <a href={`mailto:${REP_EMAIL}?subject=Trade%20offer`} className="bj-btn bj-btn-light">
-                Make us an offer <Arrow />
-              </a>
+              <ul className="bj-stats" aria-label="How customers find businesses">
+                <li><strong>84%</strong><span>of US consumers searched online for a local business in the last three months</span></li>
+                <li><strong>6 in 10</strong><span>Google searches happen on a phone</span></li>
+                <li><strong>76%</strong><span>of people who search for something nearby on their phone visit a business within a day</span></li>
+                <li><strong>70%</strong><span>of mobile searchers have called a business straight from the search results</span></li>
+              </ul>
+              <p className="bj-stats-src">
+                Sources: BrightLocal Consumer Search Behavior survey 2026 · Semrush and StatCounter 2025 · Google and Ipsos mobile search research.
+              </p>
             </div>
-            <ul className="bj-trade-list" aria-label="Things we trade for">
-              {["Dirt bikes", "ATVs + quads", "Side by sides", "Go-karts", "Utility trailers", "Tools + shop gear"].map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
+            <ValueCalculator />
           </div>
         </section>
 
@@ -303,7 +312,7 @@ export default function HomePage() {
               <div className="bj-about-copy">
                 <p>I live with my wife and our little girl. I spend my week around working people, and I keep meeting great small business owners with no website, an old logo, or paperwork they have been meaning to file for two years.</p>
                 <p>That is what BlueJays fixes. You talk to me. I come look at what you have, tell you what you need and what you can skip, and give you a price on the spot. No account managers, no runaround.</p>
-                <p>Behind me is a small build crew that files the paperwork, draws the logos and builds every site. They have formed and licensed businesses of their own, so we know exactly where the paperwork gets stuck. You never have to chase them. You talk to me.</p>
+                <p>We are a two man team. I will work with our designer to bring your vision to life while prioritizing what gets you business. You never have to chase anyone. You talk to me.</p>
               </div>
               <a href={text} className="bj-btn">Text {REP.name} <Arrow /></a>
             </div>
