@@ -59,8 +59,8 @@ export const SERVICES: Service[] = [
     pitch:
       "The paperwork most people put off for a year. I file it, track it and hand you a folder with everything in it.",
     includes: [
-      "Washington LLC formation (or sole prop setup)",
-      "UBI number + state business license",
+      "LLC formation in your state (or sole prop setup)",
+      "State business license and tax registration",
       "City and county endorsements you need",
       "Federal EIN for banking and taxes",
       "A one-page checklist of your renewal dates",
@@ -77,7 +77,7 @@ export const BUNDLE = {
 };
 
 // The person who answers the phone (added 2026-12-10, Ben: "I don't even use the
-// website, let's be honest"). David is BlueJays' sales partner on the Peninsula and the
+// website, let's be honest"). David is BlueJays' sales partner and the
 // homepage is his to hand out: the business card URL is simply bluejayportfolio.com.
 // Ben builds everything; David is the one you call.
 export const REP = {
@@ -85,7 +85,7 @@ export const REP = {
   fullName: "David",
   phone: "(406) 203-6414", // blank hides the phone links
   email: "david@bluejayportfolio.com", // ImprovMX catch-all on the domain; blank falls back to CONTACT_EMAIL
-  home: "Olympic Peninsula, WA",
+  home: "", // Ben 12/10: David is not from the Peninsula; blank hides the place
 };
 export const REP_EMAIL = REP.email || CONTACT_EMAIL;
 export const telHref = (p: string) => `tel:+1${p.replace(/\D/g, "")}`;

@@ -33,13 +33,13 @@ const STEPS = [
 ];
 
 const FAQS = [
-  { q: "Are you a lawyer or an accountant?", a: "No. We handle the filing and paperwork for standard Washington setups (LLC, UBI, state license, city endorsements, EIN). If your situation needs legal or tax advice, we will tell you and point you to someone who does that." },
+  { q: "Are you a lawyer or an accountant?", a: "No. We handle the filing and paperwork for standard small-business setups in any state (LLC, state license, city endorsements, EIN). If your situation needs legal or tax advice, we will tell you and point you to someone who does that." },
   { q: "Do I own my website, domain and logo?", a: "Yes. The domain is registered in your name, the logo files are yours, and the site is built so it can move anywhere. No hostage situations." },
   { q: "What does it cost after launch?", a: "The website is $997 one-time, which includes domain registration and hosting setup, then $29 a month after year one for hosting and small updates. Licensing and logos are one-time. State fees are passed through at cost." },
   { q: "How fast is it?", a: "Most websites go live in 1 to 2 weeks. A full Open for Business setup takes about two weeks, depending on how fast the state processes your filing." },
   { q: "Do you really take trades?", a: "Yes. Vehicles, trailers, equipment, tools, even services. Part trade, part cash is common. Tell David what you have and you will get a straight answer." },
   { q: "Who actually does the work?", a: "David is the person you talk to. Ben Freeman, who started BlueJays, files the paperwork, draws the logos and builds every site himself. Two people, no account managers." },
-  { q: "I'm not on the Olympic Peninsula. Can you still help?", a: "Websites and logos, anywhere in the US. Licensing, we focus on Washington." },
+  { q: "I'm not in Washington. Can you still help?", a: "Yes. Websites, logos and business licensing, in any state." },
 ];
 
 const workHref = (w: (typeof WORK)[number]) => {
@@ -95,7 +95,7 @@ export default function HomePage() {
           <div className="bj-wrap bj-hero-grid">
             <div className="bj-hero-copy">
               <p className="bj-eyebrow">
-                <span className="bj-dot" /> {REP.name} · BlueJays · {REP.home}
+                <span className="bj-dot" /> {REP.name} · BlueJays{REP.home ? ` · ${REP.home}` : ""}
               </p>
               <h1 className="bj-display">
                 Does your business stand out online?
@@ -318,7 +318,7 @@ export default function HomePage() {
               <p className="bj-kicker">Who you are working with</p>
               <h2 className="bj-h2">Hi, I&apos;m {REP.name}.</h2>
               <div className="bj-about-copy">
-                <p>I live here on the Peninsula with my wife and our little girl. I spend my week around working people, and I keep meeting great local business owners with no website, an old logo, or paperwork they have been meaning to file for two years.</p>
+                <p>I live with my wife and our little girl, and I spend my week around working people, and I keep meeting great local business owners with no website, an old logo, or paperwork they have been meaning to file for two years.</p>
                 <p>That is what BlueJays fixes. You talk to me. I come look at what you have, tell you what you need and what you can skip, and give you a price on the spot. No account managers, no runaround.</p>
                 <p>Ben Freeman started BlueJays and builds every site, draws every logo and files every license himself. He has formed and licensed his own businesses here in Washington, so he knows exactly where the paperwork gets stuck.</p>
               </div>
@@ -375,7 +375,7 @@ export default function HomePage() {
             <BluejayLogoCircle size={28} />
             <span>BlueJays</span>
           </Link>
-          <p>Websites, logos and business licensing. {REP.name} sells it, Ben Freeman builds it. Olympic Peninsula, Washington.</p>
+          <p>Websites, logos and business licensing. {REP.name} sells it, Ben Freeman builds it. Any state.</p>
           <nav aria-label="Footer">
             <Link href="/agency">AI marketing systems</Link>
             <Link href="/partners/apply">Partners</Link>
