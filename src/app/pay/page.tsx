@@ -57,6 +57,7 @@ export default function PayPage() {
               </ul>
 
               <p className="bj-pay-fine">
+                Prices are before sales tax. If sales tax applies where you are, {REP.name} tells you the total before you pay.
                 Not sure which one? Text {REP.name} first
                 {REP.phone ? <>: <a href={telHref(REP.phone)}>{REP.phone}</a></> : null}. Nothing is charged until you check out.
               </p>
