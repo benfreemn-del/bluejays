@@ -13,12 +13,12 @@ import { BUNDLE, REP, REP_EMAIL, REVIEW_HREF, SERVICES, smsHref, telHref } from 
    Server-rendered, no client JS. Styles scoped under .bj-home (see home.css). */
 
 const WORK = [
-  { slug: "meyer-electric", img: "meyer-electric", name: "Meyer Electric", town: "Sequim", what: "Website + Tesla Powerwall pages" },
-  { slug: "elite-hardscapes-and-landscapes", img: "elite", name: "Elite Hardscapes", town: "Port Angeles", what: "Website + own domain + Google setup", href: "https://www.elitehardscapesnw.com" },
-  { slug: "thrive-church-sequim", img: "thrive", name: "Thrive Church", town: "Sequim", what: "Website + connect card + prayer forms" },
-  { slug: "mt-view-landscaping", img: "mtview", name: "Mountain View Landscaping", town: "Auburn", what: "Website + owner portal" },
-  { slug: "olympic-inspections", img: "olympic", name: "Olympic Inspections", town: "Statewide", what: "New name, logo, website + booking" },
-  { slug: "hector-landscaping", img: "hector", name: "Hector Landscaping", town: "Renton", what: "Website that filled the schedule" },
+  { slug: "meyer-electric", img: "meyer-electric", name: "Meyer Electric", what: "Website + Tesla Powerwall pages" },
+  { slug: "elite-hardscapes-and-landscapes", img: "elite", name: "Elite Hardscapes", what: "Website + own domain + Google setup", href: "https://www.elitehardscapesnw.com" },
+  { slug: "thrive-church-sequim", img: "thrive", name: "Thrive Church", what: "Website + connect card + prayer forms" },
+  { slug: "mt-view-landscaping", img: "mtview", name: "Mountain View Landscaping", what: "Website + owner portal" },
+  { slug: "olympic-inspections", img: "olympic", name: "Olympic Inspections", what: "New name, logo, website + booking" },
+  { slug: "hector-landscaping", img: "hector", name: "Hector Landscaping", what: "Website that filled the schedule" },
 ];
 
 const LOGOS = [
@@ -40,7 +40,7 @@ const FAQS = [
   { q: "How fast is it?", a: "Most websites go live in 1 to 2 weeks. A full Open for Business setup takes about two weeks, depending on how fast the state processes your filing." },
   { q: "Do you really take trades?", a: "Yes. Vehicles, trailers, equipment, tools, even services. Part trade, part cash is common. Tell David what you have and you will get a straight answer." },
   { q: "Who actually does the work?", a: "David is the person you talk to, start to finish. Behind him is a small build crew that files the paperwork, draws the logos and builds every site. No account managers, no call centers, no handoffs." },
-  { q: "I'm not in Washington. Can you still help?", a: "Yes. Websites, logos and business licensing, in any state." },
+  { q: "Do you only work in one state?", a: "No. Websites, logos and business licensing, anywhere in the USA. We work by text, phone and email." },
 ];
 
 const workHref = (w: (typeof WORK)[number]) => {
@@ -80,7 +80,7 @@ export default function HomePage() {
           </Link>
           <nav className="bj-nav-links" aria-label="Main">
             <a href="#services">Services</a>
-            <a href="#work">Work</a>
+            <a href="#work">Examples</a>
             <a href="#trade">Trades</a>
             <a href="#about">About</a>
           </nav>
@@ -186,8 +186,8 @@ export default function HomePage() {
         <section id="work" className="bj-section bj-section-tint">
           <div className="bj-wrap">
             <div className="bj-head">
-              <p className="bj-kicker">Real businesses, live right now</p>
-              <h2 className="bj-h2">Click any of these. They are real.</h2>
+              <p className="bj-kicker">Examples</p>
+              <h2 className="bj-h2">Sites we have built. Click any of them, they are live.</h2>
             </div>
             <div className="bj-work">
               {WORK.map((w) => {
@@ -200,7 +200,7 @@ export default function HomePage() {
                     </div>
                     <div className="bj-work-meta">
                       <h3>{w.name}</h3>
-                      <p>{w.town} · {w.what}</p>
+                      <p>{w.what}</p>
                     </div>
                   </>
                 );
@@ -301,7 +301,7 @@ export default function HomePage() {
               <p className="bj-kicker">Who you are working with</p>
               <h2 className="bj-h2">Hi, I&apos;m {REP.name}.</h2>
               <div className="bj-about-copy">
-                <p>I live with my wife and our little girl. I spend my week around working people, and I keep meeting great local business owners with no website, an old logo, or paperwork they have been meaning to file for two years.</p>
+                <p>I live with my wife and our little girl. I spend my week around working people, and I keep meeting great small business owners with no website, an old logo, or paperwork they have been meaning to file for two years.</p>
                 <p>That is what BlueJays fixes. You talk to me. I come look at what you have, tell you what you need and what you can skip, and give you a price on the spot. No account managers, no runaround.</p>
                 <p>Behind me is a small build crew that files the paperwork, draws the logos and builds every site. They have formed and licensed businesses of their own, so we know exactly where the paperwork gets stuck. You never have to chase them. You talk to me.</p>
               </div>

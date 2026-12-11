@@ -43,13 +43,13 @@ const servicesLd = {
   name: "BlueJays",
   url: BASE_URL,
   contactPoint: { "@type": "ContactPoint", contactType: "sales", name: "David Overbaugh", telephone: "+1-406-203-6414", email: "david@bluejayportfolio.com" },
-  address: { "@type": "PostalAddress", addressRegion: "WA", addressCountry: "US" },
-  areaServed: ["Washington", "United States"],
+  address: { "@type": "PostalAddress", addressCountry: "US" },
+  areaServed: "United States",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Business setup services",
     itemListElement: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Washington business licensing and LLC setup" }, price: "197", priceCurrency: "USD" },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Business licensing and LLC setup, any state" }, price: "197", priceCurrency: "USD" },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Logo and brand kit" }, price: "297", priceCurrency: "USD" },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom website, includes domain registration and hosting setup" }, price: "997", priceCurrency: "USD" },
     ],

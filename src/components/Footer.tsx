@@ -33,7 +33,7 @@ export default function Footer() {
             <ul className="space-y-3">
               {[
                 { label: "Home", href: "/" },
-                { label: "Our work", href: "/case-studies" },
+                { label: "Examples", href: "/case-studies" },
                 { label: "Privacy Policy", href: "/privacy" },
                 { label: "Terms of Service", href: "/terms" },
                 { label: "Contact", href: "mailto:david@bluejayportfolio.com" },

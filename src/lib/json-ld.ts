@@ -28,12 +28,10 @@ export function organizationLd(): LdProps {
     url: BASE_URL,
     logo: `${BASE_URL}/logo.png`,
     description:
-      "BlueJays sets up local small businesses: Washington business licensing, logos and custom websites. Websites are $997 one-time, including domain registration and hosting setup, + $29/month.",
+      "BlueJays sets up small businesses anywhere in the USA: business licensing, logos and custom websites. Websites are $997 one-time, including domain registration and hosting setup, + $29/month.",
     // founder removed 2026-12-10: the public site is David's, Ben stays behind the curtain
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Quilcene",
-      addressRegion: "WA",
       addressCountry: "US",
     },
     sameAs: [BASE_URL],
