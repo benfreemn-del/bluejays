@@ -34,7 +34,7 @@ const sections = [
   {
     title: "Acceptance of These Terms",
     content: [
-      "These Terms of Service govern your access to and use of the website, previews, communications, and services offered by BlueJays Business Solutions LLC, including through bluejayportfolio.com. By accessing our website, viewing a preview, responding to our outreach, or purchasing services from us, you agree to be bound by these Terms to the extent permitted by applicable law.",
+      "These Terms of Service govern your access to and use of the website, previews, communications, and services offered by BlueJay Business Solutions LLC, including through bluejayportfolio.com. By accessing our website, viewing a preview, responding to our outreach, or purchasing services from us, you agree to be bound by these Terms to the extent permitted by applicable law.",
       "If you are acting on behalf of a business, you represent that you have authority to bind that business to these Terms.",
     ],
   },
@@ -109,14 +109,14 @@ const sections = [
   {
     title: "Limitation of Liability",
     content: [
-      "To the fullest extent permitted by law, BlueJays Business Solutions LLC and its owners, affiliates, contractors, and service providers will not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or for any loss of profits, revenue, goodwill, data, business opportunity, or anticipated savings arising out of or related to your use of our website, previews, communications, or services.",
+      "To the fullest extent permitted by law, BlueJay Business Solutions LLC and its owners, affiliates, contractors, and service providers will not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or for any loss of profits, revenue, goodwill, data, business opportunity, or anticipated savings arising out of or related to your use of our website, previews, communications, or services.",
       "To the fullest extent permitted by law, our total aggregate liability for any claim arising out of or related to the services or these Terms will not exceed the total amount you paid to BlueJays for the specific services giving rise to the claim during the twelve months preceding the event giving rise to liability.",
     ],
   },
   {
     title: "Indemnification",
     content: [
-      "You agree to defend, indemnify, and hold harmless BlueJays Business Solutions LLC and its affiliates, officers, owners, employees, and contractors from and against claims, liabilities, damages, judgments, losses, and expenses arising out of or related to your content, your misuse of our services, your breach of these Terms, or your violation of applicable law or third-party rights.",
+      "You agree to defend, indemnify, and hold harmless BlueJay Business Solutions LLC and its affiliates, officers, owners, employees, and contractors from and against claims, liabilities, damages, judgments, losses, and expenses arising out of or related to your content, your misuse of our services, your breach of these Terms, or your violation of applicable law or third-party rights.",
     ],
   },
   {
@@ -134,7 +134,7 @@ const sections = [
   {
     title: "Contact Information",
     content: [
-      "Questions about these Terms may be sent to BlueJays Business Solutions LLC at bluejaycontactme@gmail.com.",
+      "Questions about these Terms may be sent to BlueJay Business Solutions LLC at bluejaycontactme@gmail.com.",
     ],
   },
 ];
@@ -181,7 +181,7 @@ export default function TermsPage() {
             </h1>
             <p className="mt-5 text-base leading-8 text-white/70 sm:text-lg">
               These Terms of Service explain the rules that apply when you access the BlueJays
-              website, view a free custom preview, or purchase services from <strong>BlueJays
+              website, view a free custom preview, or purchase services from <strong>BlueJay
               Business Solutions LLC</strong>.
             </p>
           </div>
@@ -210,7 +210,7 @@ export default function TermsPage() {
                 <tbody className="divide-y divide-white/10 bg-[#081120]">
                   <tr>
                     <th className="w-1/3 px-4 py-4 font-medium text-white">Provider</th>
-                    <td className="px-4 py-4">BlueJays Business Solutions LLC</td>
+                    <td className="px-4 py-4">BlueJay Business Solutions LLC</td>
                   </tr>
                   <tr>
                     <th className="px-4 py-4 font-medium text-white">Primary offer</th>

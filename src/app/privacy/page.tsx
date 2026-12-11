@@ -10,7 +10,7 @@ const LAST_UPDATED = "April 10, 2026";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Read the BlueJays Privacy Policy to understand how BlueJays Business Solutions LLC collects, uses, stores, and protects prospect and client information.",
+    "Read the BlueJays Privacy Policy to understand how BlueJay Business Solutions LLC collects, uses, stores, and protects prospect and client information.",
   alternates: {
     canonical: PAGE_URL,
   },
@@ -19,14 +19,14 @@ export const metadata: Metadata = {
     siteName: "BlueJays",
     title: "Privacy Policy | BlueJays",
     description:
-      "How BlueJays Business Solutions LLC collects, uses, stores, and protects prospect and client information.",
+      "How BlueJay Business Solutions LLC collects, uses, stores, and protects prospect and client information.",
     url: PAGE_URL,
   },
   twitter: {
     card: "summary",
     title: "Privacy Policy | BlueJays",
     description:
-      "How BlueJays Business Solutions LLC collects, uses, stores, and protects prospect and client information.",
+      "How BlueJay Business Solutions LLC collects, uses, stores, and protects prospect and client information.",
   },
 };
 
@@ -34,7 +34,7 @@ const sections = [
   {
     title: "Information We Collect",
     content: [
-      "BlueJays Business Solutions LLC may collect information from publicly available sources and directly from business owners or representatives. Publicly available information may include business names, business addresses, phone numbers, website URLs, publicly visible Google reviews, social profiles, and other information that a business has made available online for marketing or informational purposes.",
+      "BlueJay Business Solutions LLC may collect information from publicly available sources and directly from business owners or representatives. Publicly available information may include business names, business addresses, phone numbers, website URLs, publicly visible Google reviews, social profiles, and other information that a business has made available online for marketing or informational purposes.",
       "We may also collect information that you voluntarily provide to us, including your name, business name, phone number, email address, mailing address, website information, project details, and any content you submit through forms, email, text message, or other communications with us.",
     ],
   },
@@ -119,7 +119,7 @@ const sections = [
   {
     title: "Contact Information",
     content: [
-      "If you have questions about this Privacy Policy or our data practices, you may contact BlueJays Business Solutions LLC at bluejaycontactme@gmail.com or by using the contact methods available at bluejayportfolio.com.",
+      "If you have questions about this Privacy Policy or our data practices, you may contact BlueJay Business Solutions LLC at bluejaycontactme@gmail.com or by using the contact methods available at bluejayportfolio.com.",
     ],
   },
 ];
@@ -165,7 +165,7 @@ export default function PrivacyPolicyPage() {
               How BlueJays collects, uses, and protects business information.
             </h1>
             <p className="mt-5 text-base leading-8 text-white/70 sm:text-lg">
-              This Privacy Policy describes how <strong>BlueJays Business Solutions LLC</strong>
+              This Privacy Policy describes how <strong>BlueJay Business Solutions LLC</strong>
               collects and uses information in connection with its website, outreach, free website
               previews, and web design services.
             </p>
@@ -195,7 +195,7 @@ export default function PrivacyPolicyPage() {
                 <tbody className="divide-y divide-white/10 bg-[#081120]">
                   <tr>
                     <th className="w-1/3 px-4 py-4 font-medium text-white">Company</th>
-                    <td className="px-4 py-4">BlueJays Business Solutions LLC</td>
+                    <td className="px-4 py-4">BlueJay Business Solutions LLC</td>
                   </tr>
                   <tr>
                     <th className="px-4 py-4 font-medium text-white">Services</th>
