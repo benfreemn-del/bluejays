@@ -318,7 +318,7 @@ export default function HomePage() {
               <p className="bj-kicker">Who you are working with</p>
               <h2 className="bj-h2">Hi, I&apos;m {REP.name}.</h2>
               <div className="bj-about-copy">
-                <p>I live with my wife and our little girl, and I spend my week around working people, and I keep meeting great local business owners with no website, an old logo, or paperwork they have been meaning to file for two years.</p>
+                <p>I live with my wife and our little girl. I spend my week around working people, and I keep meeting great local business owners with no website, an old logo, or paperwork they have been meaning to file for two years.</p>
                 <p>That is what BlueJays fixes. You talk to me. I come look at what you have, tell you what you need and what you can skip, and give you a price on the spot. No account managers, no runaround.</p>
                 <p>Ben Freeman started BlueJays and builds every site, draws every logo and files every license himself. He has formed and licensed his own businesses here in Washington, so he knows exactly where the paperwork gets stuck.</p>
               </div>
