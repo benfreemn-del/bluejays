@@ -13,16 +13,16 @@ import { BUNDLE, REP, REP_EMAIL, REVIEW_HREF, SERVICES, smsHref, telHref } from 
    Websites lead (Ben 2026-12-10: digital presence is the #1 thing).
    Server-rendered, no client JS. Styles scoped under .bj-home (see home.css). */
 
+// Seven examples, ordered by cover image (most visually pleasing first), per
+// Ben 2026-12-11 email. Mountain View + Hector removed the same day (too many on mobile).
 const WORK = [
+  { slug: "rain-shadow-pest", img: "rain-shadow", name: "Rain Shadow Pest Control", what: "Website + pest library + quote form", href: "https://rainshadowpest.com" },
   { slug: "meyer-electric", img: "meyer-electric", name: "Meyer Electric", what: "Website + Tesla Powerwall pages" },
   { slug: "elite-hardscapes-and-landscapes", img: "elite", name: "Elite Hardscapes", what: "Website + own domain + Google setup", href: "https://www.elitehardscapesnw.com" },
-  { slug: "thrive-church-sequim", img: "thrive", name: "Thrive Church", what: "Website + connect card + prayer forms" },
-  { slug: "mt-view-landscaping", img: "mtview", name: "Mountain View Landscaping", what: "Website + owner portal" },
   { slug: "olympic-inspections", img: "olympic", name: "Olympic Inspections", what: "New name, logo, website + booking" },
-  { slug: "hector-landscaping", img: "hector", name: "Hector Landscaping", what: "Website that filled the schedule" },
-  { slug: "zenith-sports", img: "tekky", name: "Tekky", what: "Website + online store for the TEKKY ball" },
   { slug: "family-care-cleaning", img: "family-care", name: "Family Care Cleaning", what: "Website + quote form" },
-  { slug: "rain-shadow-pest", img: "rain-shadow", name: "Rain Shadow Pest Control", what: "Website + pest library + quote form", href: "https://rainshadowpest.com" },
+  { slug: "thrive-church-sequim", img: "thrive", name: "Thrive Church", what: "Website + connect card + prayer forms" },
+  { slug: "zenith-sports", img: "tekky", name: "Tekky", what: "Website + online store for the TEKKY ball" },
 ];
 
 const LOGOS = [
@@ -187,6 +187,10 @@ export default function HomePage() {
                 </article>
               ))}
             </div>
+
+            <p className="bj-price-fine">
+              Prices are before sales tax. If sales tax applies where you are, {REP.name} tells you the total up front, so there are no surprises.
+            </p>
 
             <div className="bj-bundle">
               <div>
