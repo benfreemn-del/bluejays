@@ -39,10 +39,10 @@ const ITEMS: ChecklistItem[] = [
   // filings, or partner-payment-without-paperwork.
 
   {
-    id: "annual-report-2026",
-    title: "File 2026 WA Annual Report — due June 4 (29 days)",
+    id: "annual-report-2027",
+    title: "File 2027 WA Annual Report — due before May 31, 2027",
     detail:
-      "LLC anniversary June 4. Report is $71. Late = +$25 penalty. >2 yrs late = LLC dissolved. While in CCFS, also verify the 2025 report was filed — if missed, file with the $25 penalty NOW. Set a 30-day reminder for May 5 every future year.",
+      "Verified on CCFS 2026-12-10: BLUEJAY BUSINESS SOLUTIONS LLC (UBI 605 553 644) is ACTIVE, expiration 05/31/2027, Ben Freeman sole governor + registered agent, 293 Blueberry Hill Dr. The 2025 report was missed (dissolved 10/03/2025) and the LLC was reinstated 05/06/2026 for $300. Next report: file in April 2027 at ccfs.sos.wa.gov (~$70). Calendar reminder exists: 01 Legal & Tax/BlueJays-2027-WA-Annual-Report-Reminder.ics.",
     tier: "blocker",
     time: "15 min",
     cost: "$71–$96",
