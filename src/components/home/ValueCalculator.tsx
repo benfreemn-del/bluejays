@@ -5,7 +5,7 @@ import { useState } from "react";
 /* Value calculator (Ben 2026-12-11): two sliders, new customers a month and
    what one customer is worth, so a prospect sees what a site that gets found
    and called is worth to them. Year-one cost is the $997 website alone; the
-   $29/month care plan starts after year one. The 5-a-month default is what
+   $29/month care plan starts after year one. The 2-a-month default (Ben, 2026-12-11 email) is what
    BlueJays clients average after their first year. Presets are rough starting
    points, not industry statistics. */
 
@@ -20,7 +20,7 @@ const PRESETS = [
 const money = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
 export default function ValueCalculator() {
-  const [customers, setCustomers] = useState(5);
+  const [customers, setCustomers] = useState(2);
   const [value, setValue] = useState(500);
   const yearly = customers * 12 * value;
   const breakEven = Math.max(1, Math.ceil(WEBSITE_PRICE / value));
@@ -33,7 +33,7 @@ export default function ValueCalculator() {
           New customers a month <strong>{customers}</strong>
         </span>
         <input type="range" min={1} max={20} step={1} value={customers} onChange={(e) => setCustomers(Number(e.target.value))} aria-label="New customers a month" />
-        <small>Our clients average about 5 a month after their first year.</small>
+        <small>Our clients average about 2 a month after their first year.</small>
       </label>
 
       <label className="bj-calc-field">
