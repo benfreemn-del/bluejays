@@ -1250,7 +1250,7 @@ function OverviewTab({
         <section>
           <div className="flex items-center justify-between mb-2.5">
             <h2 className="text-[10px] tracking-[0.22em] uppercase font-bold text-blue-300 flex items-center gap-2">
-              ✅ Action items from Ben · {tasksSummary.pending + tasksSummary.in_progress + tasksSummary.blocked}
+              ✅ Action items from BlueJays · {tasksSummary.pending + tasksSummary.in_progress + tasksSummary.blocked}
             </h2>
             <button
               onClick={() => onSetTab("todo")}
@@ -2982,8 +2982,8 @@ function TodoTab({
           <p className="text-[12px] text-slate-500 leading-relaxed">
             Things to do to get the AI system fully turned on. Tap a task to
             expand, check the box for bulk-actions. Add your own + assign it
-            to anyone on the team — Ben gets an email when a task lands on
-            BlueJays.
+            to anyone on the team. BlueJays gets an email when a task lands on
+            us.
           </p>
         </div>
         <button
@@ -3072,7 +3072,7 @@ function TodoTab({
               {addBusy ? "Saving…" : "Save task"}
             </button>
             <span className="text-[11px] text-slate-500">
-              Assigning to a BlueJays teammate emails Ben automatically.
+              Assigning to a BlueJays teammate notifies BlueJays automatically.
             </span>
           </div>
         </form>
@@ -3143,10 +3143,10 @@ function TodoTab({
           />
           <span className="text-slate-600 mx-1">|</span>
           <BulkBtn
-            label="↩ Send back to Ben"
+            label="↩ Send back to BlueJays"
             disabled={bulkBusy}
             tone="amber"
-            onClick={() => bulkApply({ owner: "ben" }, "Hand back to Ben for")}
+            onClick={() => bulkApply({ owner: "ben" }, "Hand back to BlueJays for")}
           />
           <button
             onClick={clearSelection}
@@ -3250,7 +3250,7 @@ function TaskCard({
     const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string };
     setSavingNotes(false);
     if (j.ok) {
-      setMsg("Saved — Ben will see it.");
+      setMsg("Saved — BlueJays will see it.");
       onMutate();
       setTimeout(() => setMsg(null), 2200);
     } else {
@@ -3357,7 +3357,7 @@ function TaskCard({
               ))}
               <button
                 onClick={async () => {
-                  if (!confirm("Hand this task back to Ben? It'll disappear from your to-do.")) return;
+                  if (!confirm("Hand this task back to BlueJays? It'll disappear from your to-do.")) return;
                   setSavingStatus("ben");
                   await fetch(`/api/client-portal/tasks/${task.id}`, {
                     method: "PATCH",
@@ -3369,9 +3369,9 @@ function TaskCard({
                 }}
                 disabled={savingStatus !== null}
                 className="ml-auto text-[10px] tracking-wider uppercase font-bold px-2.5 py-1 rounded border border-amber-500/40 text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 transition disabled:opacity-50"
-                title="If you can't do this, send it back to Ben."
+                title="If you can't do this, send it back to BlueJays."
               >
-                ↩ Send back to Ben
+                ↩ Send back to BlueJays
               </button>
             </div>
           </div>
@@ -3390,7 +3390,7 @@ function TaskCard({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows={3}
-              placeholder="Paste in the Clarity Project ID, Pixel ID, or any reply you want Ben to see."
+              placeholder="Paste in the Clarity Project ID, Pixel ID, or any reply you want BlueJays to see."
               className="w-full bg-slate-900 border border-slate-800 rounded-md px-3 py-2 text-sm placeholder:text-slate-600 focus:border-slate-600 outline-none"
             />
             <button
@@ -3398,7 +3398,7 @@ function TaskCard({
               disabled={savingNotes || notes === (task.notes ?? "")}
               className="mt-2 text-[11px] font-bold bg-blue-500 hover:bg-blue-400 text-white px-3 py-1.5 rounded disabled:opacity-50"
             >
-              {savingNotes ? "Saving…" : "Send to Ben"}
+              {savingNotes ? "Saving…" : "Send to BlueJays"}
             </button>
           </div>
 
@@ -3718,7 +3718,7 @@ function LeadCard({
     } else {
       setDraftErr(
         j.upgrade_required
-          ? "AI replies need a Claude subscription. Email Ben to enable."
+          ? "AI replies need a Claude subscription. Email BlueJays to enable."
           : j.error || "Draft failed.",
       );
     }
@@ -4391,7 +4391,7 @@ function AccountTab({
               <a href="mailto:bluejaycontactme@gmail.com" className="underline">
                 bluejaycontactme@gmail.com
               </a>{" "}
-              and Ben will turn this on for you.
+              and BlueJays will turn this on for you.
             </div>
           </div>
         )}
@@ -4640,7 +4640,7 @@ function ShopifyStrip({ shopify }: { shopify: ShopifyState | null }) {
           <div className="text-sm font-bold">Connect Shopify for live revenue</div>
           <div className="text-[11px] text-slate-500">
             See revenue, AOV, top product, and repeat-rate alongside your leads.
-            Email Ben to flip it on.
+            Email BlueJays to flip it on.
           </div>
         </div>
         <span className="text-[10px] tracking-wider uppercase font-bold text-slate-500">

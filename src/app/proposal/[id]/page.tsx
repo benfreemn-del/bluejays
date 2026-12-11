@@ -6,6 +6,7 @@ import {
   getStoredProposal,
 } from "@/lib/proposal-generator";
 import ProposalClientExtras from "./ProposalClientExtras";
+import { CONTACT } from "@/lib/contact";
 
 export default async function ProposalPage(
   { params }: { params: Promise<{ id: string }> }
@@ -201,7 +202,7 @@ export default async function ProposalPage(
           <section className="rounded-3xl border border-border bg-surface p-6 sticky top-6">
             <h2 className="text-xl font-bold mb-2">Ready to move forward?</h2>
             <p className="text-sm text-muted leading-6 mb-6">
-              Claim the website now or book a free 15-minute walkthrough with Ben — he&apos;ll
+              Claim the website now or book a free 15-minute walkthrough with {CONTACT.name}, who will
               show you the full site live and answer any questions.
             </p>
 

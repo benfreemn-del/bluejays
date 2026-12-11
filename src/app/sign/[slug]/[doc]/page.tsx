@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import BluejayLogo from "@/components/BluejayLogo";
 import { getOnboardDoc } from "@/lib/onboard-docs";
 import SignForm from "./SignForm";
+import { CONTACT } from "@/lib/contact";
 
 /**
  * Public shareable acknowledgment page.
@@ -152,7 +153,7 @@ export default async function SignPage({
             Confirm receipt
           </h2>
           <p className="text-sm text-slate-200 mb-6">
-            Fill in below to acknowledge. Ben gets notified via text + email the
+            Fill in below to acknowledge. BlueJays gets notified via text + email the
             moment you submit.
           </p>
           <SignForm
@@ -221,7 +222,7 @@ export default async function SignPage({
                     )}
                     {!hasUrl && (
                       <p className="mt-3 text-xs font-semibold text-amber-300">
-                        Stripe Payment Link not yet wired — Ben will text you
+                        Stripe Payment Link not yet wired — {CONTACT.name} will text you
                         the link directly during the call.
                       </p>
                     )}

@@ -220,3 +220,15 @@ a.bj-work-card:hover .bj-work-shot { transform: translateY(-4px); box-shadow: 0 
   .bj-mobile-bar .bj-btn-light { border: 1px solid var(--line); }
   .bj-foot { padding-bottom: 110px; }
 }
+
+/* /pay (2026-12-10): one row per thing we sell */
+.bj-pay-wrap { max-width: 860px; }
+.bj-pay .bj-head { margin-bottom: 36px; }
+.bj-pay-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.bj-pay-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 26px; box-shadow: var(--shadow); }
+.bj-pay-text h2 { font-family: var(--font-display), Georgia, serif; font-size: 1.35rem; font-weight: 600; margin: 0 0 4px; }
+.bj-pay-text p { margin: 0; color: var(--ink-2); font-size: 0.97rem; }
+.bj-pay-text strong { color: var(--ink); }
+.bj-pay-fine { margin: 28px 0 0; color: var(--muted); font-size: 0.95rem; }
+.bj-pay-fine a { text-decoration: underline; }
+@media (max-width: 640px) { .bj-pay-row { flex-direction: column; align-items: stretch; } .bj-pay-row .bj-btn { justify-content: center; } }

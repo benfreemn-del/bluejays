@@ -121,7 +121,7 @@ export default async function NpsThanksPage(props: {
         <div className="max-w-md text-center">
           <h1 className="text-3xl font-bold mb-4">Thanks for the feedback</h1>
           <p className="text-slate-600">
-            I appreciate you taking the time. — Ben
+            I appreciate you taking the time. — David at BlueJays
           </p>
         </div>
       </main>

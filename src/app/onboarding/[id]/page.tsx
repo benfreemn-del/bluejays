@@ -1105,8 +1105,8 @@ function Step2({
             className="w-full px-4 py-3 rounded-xl bg-surface border border-border text-foreground placeholder:text-muted/60 placeholder:text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition font-mono text-sm"
           />
           <p className="text-[11px] text-muted">
-            Optional — paste whatever you have, in any format. Ben will read it
-            personally during the build kickoff. The more context you give, the
+            Optional — paste whatever you have, in any format. The BlueJays team reads it
+            during the build kickoff. The more context you give, the
             less back-and-forth before launch.
           </p>
         </div>
@@ -1177,7 +1177,7 @@ function Step3({
           {[
             { v: "light" as const, label: "Light" },
             { v: "dark" as const, label: "Dark" },
-            { v: "let-ben-decide" as const, label: "Let Ben decide" },
+            { v: "let-ben-decide" as const, label: "Let BlueJays decide" },
           ].map((opt) => (
             <button
               key={opt.v}

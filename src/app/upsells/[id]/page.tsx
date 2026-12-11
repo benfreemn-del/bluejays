@@ -20,6 +20,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { UPSELL_CATALOG, UPSELL_SKUS, type UpsellSku } from "@/lib/upsells";
+import { CONTACT } from "@/lib/contact";
 
 interface ProspectInfo {
   businessName: string;
@@ -104,8 +105,8 @@ export default function UpsellsPage() {
         <div className="max-w-md text-center">
           <h1 className="text-2xl font-semibold mb-2">Page not found</h1>
           <p className="text-slate-600">
-            This add-ons link is no longer valid. Reply to your last email from Ben and he&apos;ll
-            send you a fresh one.
+            This add-ons link is no longer valid. Reply to your last email from {CONTACT.name} and
+            we&apos;ll send you a fresh one.
           </p>
         </div>
       </main>
@@ -164,7 +165,7 @@ export default function UpsellsPage() {
 
         {!isPaid && (
           <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-            Add-ons unlock after your initial website purchase. Reply to your last email from Ben
+            Add-ons unlock after your initial website purchase. Reply to your last email from {CONTACT.name}
             if you&apos;d like to talk through options.
           </div>
         )}
@@ -229,7 +230,7 @@ export default function UpsellsPage() {
 
         <div className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-600">
           <p className="mb-1">
-            Questions? Reply to your last email from Ben — every add-on is fulfilled personally,
+            Questions? Reply to your last email from {CONTACT.name}. Every add-on is fulfilled by {CONTACT.team},
             not by a service desk.
           </p>
           <p className="text-xs text-slate-500">

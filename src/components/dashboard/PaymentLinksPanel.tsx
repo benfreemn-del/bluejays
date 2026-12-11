@@ -25,6 +25,13 @@ type LinkRow = {
 };
 
 const PAYMENT_LINKS: LinkRow[] = [
+  // ── /pay links (2026-12-10): what David sells. Same five live at /pay. ──
+  { id: "pay-website", emoji: "🌐", title: "Custom website", subtitle: "$997 · one-time · domain + hosting setup included", url: "https://buy.stripe.com/9B6aEZ2Sfdt09Blgyc04804", accent: "emerald" },
+  { id: "pay-logo", emoji: "🎨", title: "Logo + brand kit", subtitle: "$297 · one-time", url: "https://buy.stripe.com/fZu14peAXbkS8xheq404805", accent: "emerald" },
+  { id: "pay-licensing", emoji: "📄", title: "Business licensing", subtitle: "$197 · one-time · state fees billed at cost", url: "https://buy.stripe.com/8x26oJgJ51KicNx0ze04806", accent: "emerald" },
+  { id: "pay-bundle", emoji: "🚀", title: "Open for Business bundle", subtitle: "$1,297 · one-time · license + logo + website", url: "https://buy.stripe.com/00w8wR8cz0GebJtfu804807", accent: "emerald" },
+  { id: "pay-care", emoji: "🛠️", title: "Website care plan", subtitle: "$29 / month · hosting, domain, updates, support", url: "https://buy.stripe.com/bJe14p3WjcoWbJt0ze04809", accent: "emerald" },
+  // ── Legacy AI Marketing System links (kept for existing clients) ──
   {
     id: "ai-system-full",
     emoji: "💎",
