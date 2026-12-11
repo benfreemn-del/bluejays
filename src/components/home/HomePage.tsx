@@ -97,17 +97,14 @@ export default function HomePage() {
         <section className="bj-hero">
           <div className="bj-wrap bj-hero-grid">
             <div className="bj-hero-copy">
-              <p className="bj-eyebrow">
-                <span className="bj-dot" /> {REP.name} · BlueJays{REP.home ? ` · ${REP.home}` : ""}
-              </p>
+              <p className="bj-kicker">{REP.fullName} · BlueJays</p>
               <h1 className="bj-display">
                 Does your business stand out online?
-                <em> We make sure it does.</em>
+                <em>We make sure it does.</em>
               </h1>
               <p className="bj-lede">
-                We build the website that gets you found and called, design the logo that goes on it,
-                and file your business license so it is all official. Local people, fair prices, and you see
-                your site finished before you pay.
+                A website that gets you found and called, the logo that goes on it, and your business license
+                filed. One person to talk to, fair prices, and you see the finished site before you pay.
               </p>
               <div className="bj-cta-row">
                 <a href={text} className="bj-btn">
@@ -119,37 +116,20 @@ export default function HomePage() {
                   <a href="#services" className="bj-btn-ghost">See prices</a>
                 )}
               </div>
-              <ul className="bj-proof-pills" aria-label="Why people trust BlueJays">
+              <ul className="bj-proof" aria-label="Why people trust BlueJays">
                 <li><strong>10+</strong> live client sites</li>
                 <li><strong>Any state</strong>, start to finish</li>
                 <li><strong>Trades</strong> welcome</li>
               </ul>
             </div>
 
-            <div className="bj-hero-art">
-              <div className="bj-rep-card">
-                <Image src="/home/dave.webp" alt={`${REP.name} with his wife`} width={900} height={1125} sizes="(max-width: 900px) 60vw, 30vw" priority />
-                <div className="bj-rep-meta">
-                  <strong>{REP.name}</strong>
-                  <span>Upgrade your business today</span>
-                </div>
-              </div>
-              <div className="bj-frame bj-frame-back" aria-hidden="true">
-                <span className="bj-frame-bar"><i /><i /><i /></span>
-                <Image src="/home/work/thrive.webp" alt="" width={1200} height={750} />
-              </div>
-              <div className="bj-frame bj-frame-front">
-                <span className="bj-frame-bar"><i /><i /><i /></span>
-                <Image src="/home/work/meyer-electric.webp" alt="" width={1200} height={750} />
-              </div>
-              <div className="bj-logo-chip" aria-hidden="true">
-                <Image src="/home/logos/pest-police.webp" alt="" width={120} height={120} />
-              </div>
-              <div className="bj-license-chip" aria-hidden="true">
-                <span className="bj-license-k">WA business license</span>
-                <span className="bj-license-v">Filed <Check /></span>
-              </div>
-            </div>
+            <figure className="bj-hero-photo">
+              <Image src="/home/dave.webp" alt={`${REP.fullName} with his wife`} width={1200} height={1500} sizes="(max-width: 900px) 92vw, 40vw" priority />
+              <figcaption>
+                <strong>{REP.fullName}</strong>
+                <span>Your BlueJays contact</span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -317,9 +297,6 @@ export default function HomePage() {
         {/* ── About ── */}
         <section id="about" className="bj-section">
           <div className="bj-wrap bj-about">
-            <div className="bj-about-photo">
-              <Image src="/home/dave.webp" alt={`${REP.name} with his wife`} width={900} height={1125} sizes="(max-width: 760px) 100vw, 40vw" />
-            </div>
             <div>
               <p className="bj-kicker">Who you are working with</p>
               <h2 className="bj-h2">Hi, I&apos;m {REP.name}.</h2>
@@ -328,12 +305,19 @@ export default function HomePage() {
                 <p>That is what BlueJays fixes. You talk to me. I come look at what you have, tell you what you need and what you can skip, and give you a price on the spot. No account managers, no runaround.</p>
                 <p>Behind me is a small build crew that files the paperwork, draws the logos and builds every site. They have formed and licensed businesses of their own, so we know exactly where the paperwork gets stuck. You never have to chase them. You talk to me.</p>
               </div>
-              <div className="bj-cta-row">
-                <a href={text} className="bj-btn">Text {REP.name} <Arrow /></a>
-                {REP.phone && <a href={telHref(REP.phone)} className="bj-btn-ghost">Call {REP.phone}</a>}
-                <a href={`mailto:${REP_EMAIL}`} className="bj-btn-ghost">{REP_EMAIL}</a>
-              </div>
+              <a href={text} className="bj-btn">Text {REP.name} <Arrow /></a>
             </div>
+            <aside className="bj-contact-card" aria-label="How to reach David">
+              <p className="bj-contact-k">Reach {REP.name}</p>
+              <dl>
+                {REP.phone && (
+                  <div><dt>Text or call</dt><dd><a href={telHref(REP.phone)}>{REP.phone}</a></dd></div>
+                )}
+                <div><dt>Email</dt><dd><a href={`mailto:${REP_EMAIL}`}>{REP_EMAIL}</a></dd></div>
+                <div><dt>What to send</dt><dd>Your business name and what you do. A photo of your truck, shop or old card helps.</dd></div>
+                <div><dt>Where</dt><dd>Any state. We work by text, phone and email.</dd></div>
+              </dl>
+            </aside>
           </div>
         </section>
 
