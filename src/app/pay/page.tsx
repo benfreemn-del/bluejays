@@ -57,7 +57,7 @@ export default function PayPage() {
               </ul>
 
               <p className="bj-pay-fine">
-                Not sure which one, or paying part cash and part trade? Text {REP.name} first
+                Not sure which one? Text {REP.name} first
                 {REP.phone ? <>: <a href={telHref(REP.phone)}>{REP.phone}</a></> : null}. Nothing is charged until you check out.
               </p>
             </div>
