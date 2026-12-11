@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BluejayLogoCircle } from "@/components/BluejayLogo";
 import { TESTIMONIALS } from "@/app/audit/testimonials-data";
 import { clientSiteFor } from "@/lib/client-site-urls";
-import { BUNDLE, REP, REP_EMAIL, REVIEW_HREF, SERVICES, telHref } from "./offer";
+import { BUNDLE, REP, REP_EMAIL, REVIEW_HREF, SERVICES, smsHref, telHref } from "./offer";
 
 /* Homepage, repositioned 2026-12-06: licensing + logo + website for local
    small businesses, trades welcome. Redesigned 2026-12-10 around David, the sales
@@ -66,7 +66,9 @@ function Check() {
 }
 
 export default function HomePage() {
-  const quotes = TESTIMONIALS.slice(0, 4);
+  // Only quotes that do not name the builder (the site is David's; Ben stays behind the curtain).
+  const quotes = TESTIMONIALS.filter((t) => !/\bBen\b/.test(t.quote)).slice(0, 4);
+  const text = REP.phone ? smsHref(REP.phone) : REVIEW_HREF;
   return (
     <div className="bj-home">
       {/* ── Nav ── */}
@@ -83,7 +85,7 @@ export default function HomePage() {
             <a href="#about">About</a>
           </nav>
           {REP.phone ? (
-            <a href={telHref(REP.phone)} className="bj-btn bj-btn-sm">Text {REP.name}</a>
+            <a href={smsHref(REP.phone)} className="bj-btn bj-btn-sm">Text {REP.name}</a>
           ) : (
             <a href={REVIEW_HREF} className="bj-btn bj-btn-sm">Free review</a>
           )}
@@ -108,18 +110,18 @@ export default function HomePage() {
                 your site finished before you pay.
               </p>
               <div className="bj-cta-row">
-                <a href={REVIEW_HREF} className="bj-btn">
-                  Get a free review of your business <Arrow />
+                <a href={text} className="bj-btn">
+                  Text {REP.name} about your business <Arrow />
                 </a>
                 {REP.phone ? (
-                  <a href={telHref(REP.phone)} className="bj-btn-ghost">Call or text {REP.name}: {REP.phone}</a>
+                  <a href={telHref(REP.phone)} className="bj-btn-ghost">Or call {REP.phone}</a>
                 ) : (
                   <a href="#services" className="bj-btn-ghost">See prices</a>
                 )}
               </div>
               <ul className="bj-proof-pills" aria-label="Why people trust BlueJays">
                 <li><strong>10+</strong> live client sites</li>
-                <li><strong>Sequim to Auburn</strong> and beyond</li>
+                <li><strong>Any state</strong>, start to finish</li>
                 <li><strong>Trades</strong> welcome</li>
               </ul>
             </div>
@@ -195,7 +197,7 @@ export default function HomePage() {
                 <h3 className="bj-bundle-title">{BUNDLE.name}: {BUNDLE.price} <span>{BUNDLE.priceNote}</span></h3>
                 <p className="bj-bundle-line">{BUNDLE.line} <s>{BUNDLE.separately} separately.</s></p>
               </div>
-              <a href={REVIEW_HREF} className="bj-btn bj-btn-light">Start with a free review <Arrow /></a>
+              <a href={text} className="bj-btn bj-btn-light">Text {REP.name} to start <Arrow /></a>
             </div>
           </div>
         </section>
@@ -231,7 +233,7 @@ export default function HomePage() {
             </div>
 
             <div className="bj-logos">
-              <p className="bj-kicker">Logos I have drawn</p>
+              <p className="bj-kicker">Logos we have drawn</p>
               <div className="bj-logos-row">
                 {LOGOS.map((l) => (
                   <figure key={l.img} className="bj-logo-tile">
@@ -273,6 +275,9 @@ export default function HomePage() {
             <div className="bj-quotes">
               {quotes.map((t) => (
                 <figure key={t.name} className="bj-quote">
+                  {t.videoUrl && t.posterUrl && t.videoUrl.endsWith(".mp4") && (
+                    <video controls preload="none" playsInline poster={t.posterUrl} src={t.videoUrl} aria-label={`${t.name} on video`} />
+                  )}
                   <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
                   <figcaption>
                     <strong>{t.name}</strong>
@@ -324,11 +329,8 @@ export default function HomePage() {
                 <p>Behind me is a small build crew that files the paperwork, draws the logos and builds every site. They have formed and licensed businesses of their own, so we know exactly where the paperwork gets stuck. You never have to chase them. You talk to me.</p>
               </div>
               <div className="bj-cta-row">
-                {REP.phone ? (
-                  <a href={telHref(REP.phone)} className="bj-btn">Call or text {REP.name} <Arrow /></a>
-                ) : (
-                  <a href={REVIEW_HREF} className="bj-btn">Get your free review <Arrow /></a>
-                )}
+                <a href={text} className="bj-btn">Text {REP.name} <Arrow /></a>
+                {REP.phone && <a href={telHref(REP.phone)} className="bj-btn-ghost">Call {REP.phone}</a>}
                 <a href={`mailto:${REP_EMAIL}`} className="bj-btn-ghost">{REP_EMAIL}</a>
               </div>
             </div>
@@ -359,9 +361,9 @@ export default function HomePage() {
             <h2 className="bj-display bj-display-sm">Let&apos;s get you open for business.</h2>
             <p className="bj-lede">Tell {REP.name} what you have. You will hear what you need, what it costs, and what you can skip.</p>
             <div className="bj-cta-row bj-center">
-              <a href={REVIEW_HREF} className="bj-btn">Get a free review <Arrow /></a>
+              <a href={text} className="bj-btn">Text {REP.name} <Arrow /></a>
               {REP.phone ? (
-                <a href={telHref(REP.phone)} className="bj-btn-ghost">Call or text {REP.name}: {REP.phone}</a>
+                <a href={telHref(REP.phone)} className="bj-btn-ghost">Or call {REP.phone}</a>
               ) : (
                 <a href={`mailto:${REP_EMAIL}`} className="bj-btn-ghost">Email {REP.name}</a>
               )}
@@ -369,6 +371,13 @@ export default function HomePage() {
           </div>
         </section>
       </main>
+
+      {REP.phone && (
+        <div className="bj-mobile-bar" aria-label="Contact David">
+          <a href={smsHref(REP.phone)} className="bj-btn">Text {REP.name}</a>
+          <a href={telHref(REP.phone)} className="bj-btn bj-btn-light">Call</a>
+        </div>
+      )}
 
       <footer className="bj-foot">
         <div className="bj-wrap bj-foot-inner">

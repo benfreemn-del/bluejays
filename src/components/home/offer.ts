@@ -57,7 +57,7 @@ export const SERVICES: Service[] = [
     price: "$197",
     priceNote: "+ state filing fees, paid at cost",
     pitch:
-      "The paperwork most people put off for a year. I file it, track it and hand you a folder with everything in it.",
+      "The paperwork most people put off for a year. We file it, track it and hand you a folder with everything in it.",
     includes: [
       "LLC formation in your state (or sole prop setup)",
       "State business license and tax registration",
@@ -89,3 +89,6 @@ export const REP = {
 };
 export const REP_EMAIL = REP.email || CONTACT_EMAIL;
 export const telHref = (p: string) => `tel:+1${p.replace(/\D/g, "")}`;
+// Prefilled text to David. `?&body=` opens with the message on both iOS and Android.
+export const TEXT_BODY = "Hi David, I'd like to talk about my business.";
+export const smsHref = (p: string, body = TEXT_BODY) => `sms:+1${p.replace(/\D/g, "")}?&body=${encodeURIComponent(body)}`;
