@@ -13,9 +13,9 @@ const OG_IMAGE = `${BASE_URL}/og-image.png`;
 // offer still lives at /agency and is linked from the footer.
 const display = Fraunces({ subsets: ["latin"], variable: "--font-display", display: "swap", axes: ["opsz"] });
 
-const TITLE = "BlueJays | Business Licensing, Logos + Websites | Olympic Peninsula, WA";
+const TITLE = "BlueJays | Websites, Logos + Business Licensing | Olympic Peninsula, WA";
 const DESCRIPTION =
-  "BlueJays files your Washington business license, designs your logo and builds your website. Talk to Dave, Ben Freeman builds it. $997 websites include domain registration and hosting setup. Free review. Trades welcome.";
+  "Does your business stand out online? BlueJays builds your website, designs your logo and files your Washington business license. Talk to David, Ben Freeman builds it. $997 websites include domain registration and hosting setup. Free review. Trades welcome.";
 
 export const metadata: Metadata = {
   title: TITLE,

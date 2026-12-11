@@ -6,8 +6,9 @@ import { clientSiteFor } from "@/lib/client-site-urls";
 import { BUNDLE, REP, REP_EMAIL, REVIEW_HREF, SERVICES, telHref } from "./offer";
 
 /* Homepage, repositioned 2026-12-06: licensing + logo + website for local
-   small businesses, trades welcome. Redesigned 2026-12-10 around Dave, the sales
-   partner who hands this URL out: Dave is the person you call, Ben builds it.
+   small businesses, trades welcome. Redesigned 2026-12-10 around David, the sales
+   partner who hands this URL out: David is the person you call, Ben builds it.
+   Websites lead (Ben 2026-12-10: digital presence is the #1 thing).
    Server-rendered, no client JS. Styles scoped under .bj-home (see home.css). */
 
 const WORK = [
@@ -26,9 +27,9 @@ const LOGOS = [
 ];
 
 const STEPS = [
-  { n: "01", t: "Talk to Dave", d: "Tell Dave about your business (or your idea). We look at your website, your Google listing and your paperwork, and tell you plainly what is missing. No pitch deck." },
+  { n: "01", t: "Talk to David", d: "Tell David about your business (or your idea). We look at your website, your Google listing and your paperwork, and tell you plainly what is missing. No pitch deck." },
   { n: "02", t: "Ben builds it", d: "Licensing filed, logo drafted, website built. You see the finished site before you pay for it. If it is not right, it is not done." },
-  { n: "03", t: "You launch", d: "We go live together. You get every file, every login and a list of your renewal dates. Dave is a text away after that." },
+  { n: "03", t: "You launch", d: "We go live together. You get every file, every login and a list of your renewal dates. David is a text away after that." },
 ];
 
 const FAQS = [
@@ -36,8 +37,8 @@ const FAQS = [
   { q: "Do I own my website, domain and logo?", a: "Yes. The domain is registered in your name, the logo files are yours, and the site is built so it can move anywhere. No hostage situations." },
   { q: "What does it cost after launch?", a: "The website is $997 one-time, which includes domain registration and hosting setup, then $29 a month after year one for hosting and small updates. Licensing and logos are one-time. State fees are passed through at cost." },
   { q: "How fast is it?", a: "Most websites go live in 1 to 2 weeks. A full Open for Business setup takes about two weeks, depending on how fast the state processes your filing." },
-  { q: "Do you really take trades?", a: "Yes. Vehicles, trailers, equipment, tools, even services. Part trade, part cash is common. Tell Dave what you have and you will get a straight answer." },
-  { q: "Who actually does the work?", a: "Dave is the person you talk to. Ben Freeman, who started BlueJays, files the paperwork, draws the logos and builds every site himself. Two people, no account managers." },
+  { q: "Do you really take trades?", a: "Yes. Vehicles, trailers, equipment, tools, even services. Part trade, part cash is common. Tell David what you have and you will get a straight answer." },
+  { q: "Who actually does the work?", a: "David is the person you talk to. Ben Freeman, who started BlueJays, files the paperwork, draws the logos and builds every site himself. Two people, no account managers." },
   { q: "I'm not on the Olympic Peninsula. Can you still help?", a: "Websites and logos, anywhere in the US. Licensing, we focus on Washington." },
 ];
 
@@ -97,12 +98,13 @@ export default function HomePage() {
                 <span className="bj-dot" /> {REP.name} · BlueJays · {REP.home}
               </p>
               <h1 className="bj-display">
-                Licensed, branded and online.
-                <em> Without the runaround.</em>
+                Does your business stand out online?
+                <em> We make sure it does.</em>
               </h1>
               <p className="bj-lede">
-                We file your business license, design your logo and build the website that gets you calls.
-                Local people, fair prices, and you see your site finished before you pay.
+                We build the website that gets you found and called, design the logo that goes on it,
+                and file your business license so it is all official. Local people, fair prices, and you see
+                your site finished before you pay.
               </p>
               <div className="bj-cta-row">
                 <a href={REVIEW_HREF} className="bj-btn">
@@ -373,7 +375,7 @@ export default function HomePage() {
             <BluejayLogoCircle size={28} />
             <span>BlueJays</span>
           </Link>
-          <p>Business licensing, logos and websites. {REP.name} sells it, Ben Freeman builds it. Olympic Peninsula, Washington.</p>
+          <p>Websites, logos and business licensing. {REP.name} sells it, Ben Freeman builds it. Olympic Peninsula, Washington.</p>
           <nav aria-label="Footer">
             <Link href="/agency">AI marketing systems</Link>
             <Link href="/partners/apply">Partners</Link>

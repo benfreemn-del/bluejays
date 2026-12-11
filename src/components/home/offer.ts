@@ -19,19 +19,19 @@ export type Service = {
 
 export const SERVICES: Service[] = [
   {
-    id: "licensing",
-    name: "Business licensing",
-    kicker: "Make it official",
-    price: "$197",
-    priceNote: "+ state filing fees, paid at cost",
+    id: "website",
+    name: "Custom website",
+    kicker: "Stand out online",
+    price: "$997",
+    priceNote: "one-time, includes domain registration and hosting setup",
     pitch:
-      "The paperwork most people put off for a year. I file it, track it and hand you a folder with everything in it.",
+      "A fast, custom site built for your trade and your town. You see it finished before you pay a dime.",
     includes: [
-      "Washington LLC formation (or sole prop setup)",
-      "UBI number + state business license",
-      "City and county endorsements you need",
-      "Federal EIN for banking and taxes",
-      "A one-page checklist of your renewal dates",
+      "Custom design for your industry (no templates)",
+      "Domain registration and hosting setup included",
+      "Built to rank on Google in your service area",
+      "Quote and contact forms that text you leads",
+      "$29/month after year one for hosting and updates",
     ],
   },
   {
@@ -51,19 +51,19 @@ export const SERVICES: Service[] = [
     ],
   },
   {
-    id: "website",
-    name: "Custom website",
-    kicker: "Get found, get called",
-    price: "$997",
-    priceNote: "one-time, includes domain registration and hosting setup",
+    id: "licensing",
+    name: "Business licensing",
+    kicker: "Make it official",
+    price: "$197",
+    priceNote: "+ state filing fees, paid at cost",
     pitch:
-      "A fast, custom site built for your trade and your town. You see it finished before you pay a dime.",
+      "The paperwork most people put off for a year. I file it, track it and hand you a folder with everything in it.",
     includes: [
-      "Custom design for your industry (no templates)",
-      "Domain registration and hosting setup included",
-      "Built to rank on Google in your service area",
-      "Quote and contact forms that text you leads",
-      "$29/month after year one for hosting and updates",
+      "Washington LLC formation (or sole prop setup)",
+      "UBI number + state business license",
+      "City and county endorsements you need",
+      "Federal EIN for banking and taxes",
+      "A one-page checklist of your renewal dates",
     ],
   },
 ];
@@ -77,14 +77,14 @@ export const BUNDLE = {
 };
 
 // The person who answers the phone (added 2026-12-10, Ben: "I don't even use the
-// website, let's be honest"). Dave is BlueJays' sales partner on the Peninsula and the
+// website, let's be honest"). David is BlueJays' sales partner on the Peninsula and the
 // homepage is his to hand out: the business card URL is simply bluejayportfolio.com.
-// Ben builds everything; Dave is the one you call. Fill PHONE/EMAIL when Dave sends them.
+// Ben builds everything; David is the one you call.
 export const REP = {
-  name: "Dave",
-  fullName: "Dave",
-  phone: "", // e.g. "(360) 555-0100" — blank hides the phone links
-  email: "", // blank falls back to CONTACT_EMAIL
+  name: "David",
+  fullName: "David",
+  phone: "(406) 203-6414", // blank hides the phone links
+  email: "david@bluejayportfolio.com", // ImprovMX catch-all on the domain; blank falls back to CONTACT_EMAIL
   home: "Olympic Peninsula, WA",
 };
 export const REP_EMAIL = REP.email || CONTACT_EMAIL;
