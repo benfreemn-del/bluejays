@@ -85,10 +85,10 @@ export default async function BlogPostPage({
         />
         <div className="mt-12 pt-8 border-t border-white/10 text-center">
           <Link
-            href="/audit"
+            href="/"
             className="inline-block rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-6 py-3 text-sm"
           >
-            Get a free 30-second site audit →
+            Talk to David about your site →
           </Link>
         </div>
       </article>

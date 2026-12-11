@@ -78,9 +78,19 @@ const nextConfig: NextConfig = {
       // prospect bookmarks still resolve.
       {
         source: '/audit-classic',
-        destination: '/audit',
+        destination: '/',
         permanent: true,
       },
+      // Retired 2026-12-10 (Ben): the site is David's now and Ben stays
+      // behind the curtain. The old AI-marketing-agency funnel and every
+      // page built around Ben as the face go home. Page code is kept on
+      // disk for reference; these redirects win over the routes.
+      // Prospect-specific result pages (/audit/[id]/*) still resolve.
+      ...[
+        '/audit', '/agency', '/agency/apply', '/agency/replicate', '/authors',
+        '/manufacturers', '/pricing', '/cut-my-agency', '/sell-direct', '/local',
+        '/schedule', '/get-started', '/videos', '/madie-signature',
+      ].map((source) => ({ source, destination: '/', permanent: true })),
       {
         source: '/audit-classic/:path*',
         destination: '/audit/:path*',

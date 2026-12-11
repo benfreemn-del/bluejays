@@ -5,7 +5,7 @@
 // domain registration AND hosting setup.
 
 export const CONTACT_EMAIL = "ben@bluejayportfolio.com";
-export const REVIEW_HREF = "/audit";
+export const REVIEW_HREF = "/#about"; // /audit retired 2026-12-10; fallback when no phone is set
 
 export type Service = {
   id: string;

@@ -387,7 +387,6 @@ export default function HomePage() {
           </Link>
           <p>Websites, logos and business licensing. Talk to {REP.name}. Any state.</p>
           <nav aria-label="Footer">
-            <Link href="/agency">AI marketing systems</Link>
             <Link href="/partners/apply">Partners</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
