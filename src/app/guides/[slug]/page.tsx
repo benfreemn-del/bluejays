@@ -75,8 +75,8 @@ export default async function GuidePage({
     datePublished: guide.publishedAt,
     dateModified: guide.modifiedAt,
     author: {
-      "@type": "Person",
-      name: "Ben Freeman",
+      "@type": "Organization",
+      name: "BlueJays",
       url: BASE_URL,
     },
     publisher: {
@@ -149,7 +149,7 @@ export default async function GuidePage({
             {guide.title}
           </h1>
           <p className="text-sm text-slate-500">
-            By Ben Freeman · BlueJays
+            By BlueJays
           </p>
         </div>
 
@@ -185,12 +185,12 @@ export default async function GuidePage({
 
       <footer className="pb-16">
         <div className="mx-auto max-w-4xl px-6 py-8 text-center text-xs text-slate-500">
-          Built by Ben Freeman · Quilcene, WA ·{" "}
+          BlueJays · Websites, logos and business licensing · Any state ·{" "}
           <a
-            href="mailto:ben@bluejayportfolio.com"
+            href="mailto:david@bluejayportfolio.com"
             className="text-sky-400 hover:underline"
           >
-            ben@bluejayportfolio.com
+            david@bluejayportfolio.com
           </a>
         </div>
       </footer>

@@ -5,7 +5,7 @@
 // domain registration AND hosting setup.
 
 export const CONTACT_EMAIL = "ben@bluejayportfolio.com";
-export const REVIEW_HREF = "/audit";
+export const REVIEW_HREF = "/#about"; // /audit retired 2026-12-10; fallback when no phone is set
 
 export type Service = {
   id: string;
@@ -19,19 +19,19 @@ export type Service = {
 
 export const SERVICES: Service[] = [
   {
-    id: "licensing",
-    name: "Business licensing",
-    kicker: "Make it official",
-    price: "$197",
-    priceNote: "+ state filing fees, paid at cost",
+    id: "website",
+    name: "Custom website",
+    kicker: "Stand out online",
+    price: "$997",
+    priceNote: "one-time, includes domain registration and hosting setup",
     pitch:
-      "The paperwork most people put off for a year. I file it, track it and hand you a folder with everything in it.",
+      "A fast, custom site built for your trade and your town. You see it finished before you pay a dime.",
     includes: [
-      "Washington LLC formation (or sole prop setup)",
-      "UBI number + state business license",
-      "City and county endorsements you need",
-      "Federal EIN for banking and taxes",
-      "A one-page checklist of your renewal dates",
+      "Custom design for your industry (no templates)",
+      "Domain registration and hosting setup included",
+      "Built to rank on Google in your service area",
+      "Quote and contact forms that text you leads",
+      "$29/month after year one for hosting and updates",
     ],
   },
   {
@@ -51,19 +51,19 @@ export const SERVICES: Service[] = [
     ],
   },
   {
-    id: "website",
-    name: "Custom website",
-    kicker: "Get found, get called",
-    price: "$997",
-    priceNote: "one-time, includes domain registration and hosting setup",
+    id: "licensing",
+    name: "Business licensing",
+    kicker: "Make it official",
+    price: "$197",
+    priceNote: "+ state filing fees, paid at cost",
     pitch:
-      "A fast, custom site built for your trade and your town. You see it finished before you pay a dime.",
+      "The paperwork most people put off for a year. We file it, track it and hand you a folder with everything in it.",
     includes: [
-      "Custom design for your industry (no templates)",
-      "Domain registration and hosting setup included",
-      "Built to rank on Google in your service area",
-      "Quote and contact forms that text you leads",
-      "$29/month after year one for hosting and updates",
+      "LLC formation in your state (or sole prop setup)",
+      "State business license and tax registration",
+      "City and county endorsements you need",
+      "Federal EIN for banking and taxes",
+      "A one-page checklist of your renewal dates",
     ],
   },
 ];
@@ -75,3 +75,20 @@ export const BUNDLE = {
   separately: "$1,491",
   line: "License, logo and website together. The whole starting line, done in about two weeks.",
 };
+
+// The person who answers the phone (added 2026-12-10, Ben: "I don't even use the
+// website, let's be honest"). David is BlueJays' sales partner and the
+// homepage is his to hand out: the business card URL is simply bluejayportfolio.com.
+// David is the one you call; the build crew is never named on the page (Ben 2026-12-10).
+export const REP = {
+  name: "David",
+  fullName: "David Overbaugh",
+  phone: "(406) 203-6414", // blank hides the phone links
+  email: "david@bluejayportfolio.com", // ImprovMX catch-all on the domain; blank falls back to CONTACT_EMAIL
+  home: "", // Ben 12/10: David is not from the Peninsula; blank hides the place
+};
+export const REP_EMAIL = REP.email || CONTACT_EMAIL;
+export const telHref = (p: string) => `tel:+1${p.replace(/\D/g, "")}`;
+// Prefilled text to David. `?&body=` opens with the message on both iOS and Android.
+export const TEXT_BODY = "Hi David, I'd like to talk about my business.";
+export const smsHref = (p: string, body = TEXT_BODY) => `sms:+1${p.replace(/\D/g, "")}?&body=${encodeURIComponent(body)}`;

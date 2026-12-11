@@ -76,18 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 1.0,
     },
-    {
-      url: `${BASE_URL}/audit`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.95,
-    },
-    {
-      url: `${BASE_URL}/agency`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.95,
-    },
+    // /audit and /agency retired 2026-12-10 (redirect home).
     // Note: /agency/apply is intentionally NOT in the sitemap — it's
     // robots.noindex/nofollow as a bottom-of-funnel form.
     {

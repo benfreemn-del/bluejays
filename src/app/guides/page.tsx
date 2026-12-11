@@ -46,10 +46,10 @@ export default function GuidesIndex() {
             ← BlueJays
           </Link>
           <Link
-            href="/audit"
+            href="/"
             className="text-sm font-semibold rounded-md bg-amber-500 hover:bg-amber-400 text-amber-950 px-3 py-1.5 transition-colors"
           >
-            Free audit →
+            Talk to David →
           </Link>
         </div>
       </header>
@@ -106,17 +106,17 @@ export default function GuidesIndex() {
             sales pitch.
           </p>
           <Link
-            href="/audit"
+            href="/"
             className="inline-flex items-center justify-center rounded-md bg-amber-500 hover:bg-amber-400 text-amber-950 px-6 py-3 text-base font-bold transition-colors"
           >
-            Run my free 60-second audit
+            Talk to David about your site
           </Link>
         </div>
       </section>
 
       <footer className="pb-16">
         <div className="mx-auto max-w-4xl px-6 py-8 text-center text-xs text-slate-500">
-          Built by Ben Freeman · Quilcene, WA
+          BlueJays · Websites, logos and business licensing · Any state
         </div>
       </footer>
     </main>

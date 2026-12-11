@@ -267,10 +267,10 @@ export default async function CaseStudyPage({
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="/audit"
+              href="/"
               className="inline-flex items-center justify-center rounded-md bg-amber-500 hover:bg-amber-400 text-amber-950 px-6 py-3 text-base font-bold shadow-lg transition-colors"
             >
-              Get my free audit →
+              Talk to David →
             </Link>
             <Link
               href={`/v2/${study.business_category || "general"}`}
@@ -284,7 +284,7 @@ export default async function CaseStudyPage({
 
       <footer className="pb-16">
         <div className="mx-auto max-w-4xl px-6 py-8 text-center text-xs text-slate-500">
-          Built by Ben at{" "}
+          Built by{" "}
           <Link
             href="/"
             className="text-sky-400 hover:underline"
@@ -293,10 +293,10 @@ export default async function CaseStudyPage({
           </Link>
           {" · "}
           <a
-            href="mailto:ben@bluejayportfolio.com"
+            href="mailto:david@bluejayportfolio.com"
             className="text-sky-400 hover:underline"
           >
-            ben@bluejayportfolio.com
+            david@bluejayportfolio.com
           </a>
         </div>
       </footer>

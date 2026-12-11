@@ -139,10 +139,10 @@ export default function SpeedGraderPage() {
             publish, plus money-leak math. Free, no credit card.
           </p>
           <Link
-            href="/audit"
+            href="/"
             className="inline-flex items-center justify-center rounded-md bg-amber-500 hover:bg-amber-400 text-amber-950 px-6 py-3 text-base font-bold transition-colors"
           >
-            Run my full audit →
+            Talk to David →
           </Link>
         </div>
       </section>

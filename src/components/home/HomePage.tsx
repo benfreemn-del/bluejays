@@ -3,10 +3,13 @@ import Link from "next/link";
 import { BluejayLogoCircle } from "@/components/BluejayLogo";
 import { TESTIMONIALS } from "@/app/audit/testimonials-data";
 import { clientSiteFor } from "@/lib/client-site-urls";
-import { BUNDLE, CONTACT_EMAIL, REVIEW_HREF, SERVICES } from "./offer";
+import { BUNDLE, REP, REP_EMAIL, REVIEW_HREF, SERVICES, smsHref, telHref } from "./offer";
 
 /* Homepage, repositioned 2026-12-06: licensing + logo + website for local
-   small businesses, run by Ben out of Quilcene, trades welcome.
+   small businesses, trades welcome. Redesigned 2026-12-10 around David, the sales
+   partner who hands this URL out: David is the person you call. The build crew stays
+   behind the curtain and Ben is not named anywhere on this page (Ben 2026-12-10).
+   Websites lead (Ben 2026-12-10: digital presence is the #1 thing).
    Server-rendered, no client JS. Styles scoped under .bj-home (see home.css). */
 
 const WORK = [
@@ -25,18 +28,19 @@ const LOGOS = [
 ];
 
 const STEPS = [
-  { n: "01", t: "Free review", d: "Send me your business (or your idea). I look at your website, your Google listing and your paperwork, and tell you plainly what is missing. No pitch deck." },
-  { n: "02", t: "I build it", d: "Licensing filed, logo drafted, website built. You see the finished site before you pay for it. If it is not right, it is not done." },
-  { n: "03", t: "You launch", d: "We go live together. You get every file, every login and a list of your renewal dates. I am a text away after that." },
+  { n: "01", t: "Talk to David", d: "Tell David about your business (or your idea). We look at your website, your Google listing and your paperwork, and tell you plainly what is missing. No pitch deck." },
+  { n: "02", t: "We build it", d: "Licensing filed, logo drafted, website built. You see the finished site before you pay for it. If it is not right, it is not done." },
+  { n: "03", t: "You launch", d: "We go live together. You get every file, every login and a list of your renewal dates. David is a text away after that." },
 ];
 
 const FAQS = [
-  { q: "Are you a lawyer or an accountant?", a: "No. I handle the filing and paperwork for standard Washington setups (LLC, UBI, state license, city endorsements, EIN). If your situation needs legal or tax advice, I will tell you and point you to someone who does that." },
+  { q: "Are you a lawyer or an accountant?", a: "No. We handle the filing and paperwork for standard small-business setups in any state (LLC, state license, city endorsements, EIN). If your situation needs legal or tax advice, we will tell you and point you to someone who does that." },
   { q: "Do I own my website, domain and logo?", a: "Yes. The domain is registered in your name, the logo files are yours, and the site is built so it can move anywhere. No hostage situations." },
   { q: "What does it cost after launch?", a: "The website is $997 one-time, which includes domain registration and hosting setup, then $29 a month after year one for hosting and small updates. Licensing and logos are one-time. State fees are passed through at cost." },
   { q: "How fast is it?", a: "Most websites go live in 1 to 2 weeks. A full Open for Business setup takes about two weeks, depending on how fast the state processes your filing." },
-  { q: "Do you really take trades?", a: "Yes. Vehicles, trailers, equipment, tools, even services. Part trade, part cash is common. Tell me what you have and I will give you a straight answer." },
-  { q: "I'm not on the Olympic Peninsula. Can you still help?", a: "Websites and logos, anywhere in the US. Licensing, I focus on Washington." },
+  { q: "Do you really take trades?", a: "Yes. Vehicles, trailers, equipment, tools, even services. Part trade, part cash is common. Tell David what you have and you will get a straight answer." },
+  { q: "Who actually does the work?", a: "David is the person you talk to, start to finish. Behind him is a small build crew that files the paperwork, draws the logos and builds every site. No account managers, no call centers, no handoffs." },
+  { q: "I'm not in Washington. Can you still help?", a: "Yes. Websites, logos and business licensing, in any state." },
 ];
 
 const workHref = (w: (typeof WORK)[number]) => {
@@ -62,7 +66,9 @@ function Check() {
 }
 
 export default function HomePage() {
-  const quotes = TESTIMONIALS.slice(0, 4);
+  // Only quotes that do not name the builder (the site is David's; Ben stays behind the curtain).
+  const quotes = TESTIMONIALS.filter((t) => !/\bBen\b/.test(t.quote)).slice(0, 4);
+  const text = REP.phone ? smsHref(REP.phone) : REVIEW_HREF;
   return (
     <div className="bj-home">
       {/* ── Nav ── */}
@@ -78,7 +84,11 @@ export default function HomePage() {
             <a href="#trade">Trades</a>
             <a href="#about">About</a>
           </nav>
-          <a href={REVIEW_HREF} className="bj-btn bj-btn-sm">Free review</a>
+          {REP.phone ? (
+            <a href={smsHref(REP.phone)} className="bj-btn bj-btn-sm">Text {REP.name}</a>
+          ) : (
+            <a href={REVIEW_HREF} className="bj-btn bj-btn-sm">Free review</a>
+          )}
         </div>
       </header>
 
@@ -88,42 +98,54 @@ export default function HomePage() {
           <div className="bj-wrap bj-hero-grid">
             <div className="bj-hero-copy">
               <p className="bj-eyebrow">
-                <span className="bj-dot" /> Ben Freeman · Quilcene, WA · Olympic Peninsula
+                <span className="bj-dot" /> {REP.name} · BlueJays{REP.home ? ` · ${REP.home}` : ""}
               </p>
               <h1 className="bj-display">
-                Licensed, branded and online.
-                <em> Without the runaround.</em>
+                Does your business stand out online?
+                <em> We make sure it does.</em>
               </h1>
               <p className="bj-lede">
-                I file your business license, design your logo and build the website that gets you calls.
-                One local person, fair prices, and you see your site finished before you pay.
+                We build the website that gets you found and called, design the logo that goes on it,
+                and file your business license so it is all official. Local people, fair prices, and you see
+                your site finished before you pay.
               </p>
               <div className="bj-cta-row">
-                <a href={REVIEW_HREF} className="bj-btn">
-                  Get a free review of your business <Arrow />
+                <a href={text} className="bj-btn">
+                  Text {REP.name} about your business <Arrow />
                 </a>
-                <a href="#services" className="bj-btn-ghost">See prices</a>
+                {REP.phone ? (
+                  <a href={telHref(REP.phone)} className="bj-btn-ghost">Or call {REP.phone}</a>
+                ) : (
+                  <a href="#services" className="bj-btn-ghost">See prices</a>
+                )}
               </div>
               <ul className="bj-proof-pills" aria-label="Why people trust BlueJays">
                 <li><strong>10+</strong> live client sites</li>
-                <li><strong>Sequim to Auburn</strong> and beyond</li>
+                <li><strong>Any state</strong>, start to finish</li>
                 <li><strong>Trades</strong> welcome</li>
               </ul>
             </div>
 
-            <div className="bj-hero-art" aria-hidden="true">
-              <div className="bj-frame bj-frame-back">
+            <div className="bj-hero-art">
+              <div className="bj-rep-card">
+                <Image src="/home/dave.webp" alt={`${REP.name} with his wife`} width={900} height={1125} sizes="(max-width: 900px) 60vw, 30vw" priority />
+                <div className="bj-rep-meta">
+                  <strong>{REP.name}</strong>
+                  <span>Upgrade your business today</span>
+                </div>
+              </div>
+              <div className="bj-frame bj-frame-back" aria-hidden="true">
                 <span className="bj-frame-bar"><i /><i /><i /></span>
                 <Image src="/home/work/thrive.webp" alt="" width={1200} height={750} />
               </div>
               <div className="bj-frame bj-frame-front">
                 <span className="bj-frame-bar"><i /><i /><i /></span>
-                <Image src="/home/work/meyer-electric.webp" alt="" width={1200} height={750} priority />
+                <Image src="/home/work/meyer-electric.webp" alt="" width={1200} height={750} />
               </div>
-              <div className="bj-logo-chip">
+              <div className="bj-logo-chip" aria-hidden="true">
                 <Image src="/home/logos/pest-police.webp" alt="" width={120} height={120} />
               </div>
-              <div className="bj-license-chip">
+              <div className="bj-license-chip" aria-hidden="true">
                 <span className="bj-license-k">WA business license</span>
                 <span className="bj-license-v">Filed <Check /></span>
               </div>
@@ -175,7 +197,7 @@ export default function HomePage() {
                 <h3 className="bj-bundle-title">{BUNDLE.name}: {BUNDLE.price} <span>{BUNDLE.priceNote}</span></h3>
                 <p className="bj-bundle-line">{BUNDLE.line} <s>{BUNDLE.separately} separately.</s></p>
               </div>
-              <a href={REVIEW_HREF} className="bj-btn bj-btn-light">Start with a free review <Arrow /></a>
+              <a href={text} className="bj-btn bj-btn-light">Text {REP.name} to start <Arrow /></a>
             </div>
           </div>
         </section>
@@ -211,7 +233,7 @@ export default function HomePage() {
             </div>
 
             <div className="bj-logos">
-              <p className="bj-kicker">Logos I have drawn</p>
+              <p className="bj-kicker">Logos we have drawn</p>
               <div className="bj-logos-row">
                 {LOGOS.map((l) => (
                   <figure key={l.img} className="bj-logo-tile">
@@ -253,6 +275,9 @@ export default function HomePage() {
             <div className="bj-quotes">
               {quotes.map((t) => (
                 <figure key={t.name} className="bj-quote">
+                  {t.videoUrl && t.posterUrl && t.videoUrl.endsWith(".mp4") && (
+                    <video controls preload="none" playsInline poster={t.posterUrl} src={t.videoUrl} aria-label={`${t.name} on video`} />
+                  )}
                   <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
                   <figcaption>
                     <strong>{t.name}</strong>
@@ -270,18 +295,18 @@ export default function HomePage() {
           <div className="bj-wrap bj-trade-grid">
             <div>
               <p className="bj-kicker bj-kicker-light">Yes, really</p>
-              <h2 className="bj-h2 bj-h2-light">I take trades.</h2>
+              <h2 className="bj-h2 bj-h2-light">We take trades.</h2>
               <p className="bj-trade-lede">
                 Got a dirt bike, a quad, a side by side, a trailer or some equipment you are not using?
-                I will trade my work for it. Licensing, a logo, a website, or all three, for you, your spouse,
+                We will trade our work for it. Licensing, a logo, a website, or all three, for you, your spouse,
                 your kid&apos;s side hustle or a friend who keeps saying they will make it official.
               </p>
               <p className="bj-trade-small">Part trade, part cash works too. Worst case you get a straight answer.</p>
-              <a href={`mailto:${CONTACT_EMAIL}?subject=Trade%20offer`} className="bj-btn bj-btn-light">
-                Make me an offer <Arrow />
+              <a href={`mailto:${REP_EMAIL}?subject=Trade%20offer`} className="bj-btn bj-btn-light">
+                Make us an offer <Arrow />
               </a>
             </div>
-            <ul className="bj-trade-list" aria-label="Things I trade for">
+            <ul className="bj-trade-list" aria-label="Things we trade for">
               {["Dirt bikes", "ATVs + quads", "Side by sides", "Go-karts", "Utility trailers", "Tools + shop gear"].map((x) => (
                 <li key={x}>{x}</li>
               ))}
@@ -293,19 +318,20 @@ export default function HomePage() {
         <section id="about" className="bj-section">
           <div className="bj-wrap bj-about">
             <div className="bj-about-photo">
-              <Image src="/home/ben.webp" alt="Ben Freeman with his wife" width={900} height={1350} sizes="(max-width: 760px) 100vw, 40vw" />
+              <Image src="/home/dave.webp" alt={`${REP.name} with his wife`} width={900} height={1125} sizes="(max-width: 760px) 100vw, 40vw" />
             </div>
             <div>
               <p className="bj-kicker">Who you are working with</p>
-              <h2 className="bj-h2">Hi, I&apos;m Ben.</h2>
+              <h2 className="bj-h2">Hi, I&apos;m {REP.name}.</h2>
               <div className="bj-about-copy">
-                <p>I live in Quilcene with my wife. I started BlueJays because I kept meeting great local business owners with no website, an old logo, or paperwork they had been meaning to file for two years.</p>
-                <p>You deal with me, not an account manager. I answer my own email, I build your site myself, and I will tell you when you do not need something.</p>
-                <p>I have formed and licensed my own businesses here in Washington, so I know exactly where the paperwork gets stuck.</p>
+                <p>I live with my wife and our little girl. I spend my week around working people, and I keep meeting great local business owners with no website, an old logo, or paperwork they have been meaning to file for two years.</p>
+                <p>That is what BlueJays fixes. You talk to me. I come look at what you have, tell you what you need and what you can skip, and give you a price on the spot. No account managers, no runaround.</p>
+                <p>Behind me is a small build crew that files the paperwork, draws the logos and builds every site. They have formed and licensed businesses of their own, so we know exactly where the paperwork gets stuck. You never have to chase them. You talk to me.</p>
               </div>
               <div className="bj-cta-row">
-                <a href={REVIEW_HREF} className="bj-btn">Get your free review <Arrow /></a>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="bj-btn-ghost">{CONTACT_EMAIL}</a>
+                <a href={text} className="bj-btn">Text {REP.name} <Arrow /></a>
+                {REP.phone && <a href={telHref(REP.phone)} className="bj-btn-ghost">Call {REP.phone}</a>}
+                <a href={`mailto:${REP_EMAIL}`} className="bj-btn-ghost">{REP_EMAIL}</a>
               </div>
             </div>
           </div>
@@ -333,14 +359,25 @@ export default function HomePage() {
         <section className="bj-final">
           <div className="bj-wrap bj-final-inner">
             <h2 className="bj-display bj-display-sm">Let&apos;s get you open for business.</h2>
-            <p className="bj-lede">Tell me what you have. I will tell you what you need, what it costs, and what you can skip.</p>
+            <p className="bj-lede">Tell {REP.name} what you have. You will hear what you need, what it costs, and what you can skip.</p>
             <div className="bj-cta-row bj-center">
-              <a href={REVIEW_HREF} className="bj-btn">Get a free review <Arrow /></a>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="bj-btn-ghost">Email Ben</a>
+              <a href={text} className="bj-btn">Text {REP.name} <Arrow /></a>
+              {REP.phone ? (
+                <a href={telHref(REP.phone)} className="bj-btn-ghost">Or call {REP.phone}</a>
+              ) : (
+                <a href={`mailto:${REP_EMAIL}`} className="bj-btn-ghost">Email {REP.name}</a>
+              )}
             </div>
           </div>
         </section>
       </main>
+
+      {REP.phone && (
+        <div className="bj-mobile-bar" aria-label="Contact David">
+          <a href={smsHref(REP.phone)} className="bj-btn">Text {REP.name}</a>
+          <a href={telHref(REP.phone)} className="bj-btn bj-btn-light">Call</a>
+        </div>
+      )}
 
       <footer className="bj-foot">
         <div className="bj-wrap bj-foot-inner">
@@ -348,13 +385,12 @@ export default function HomePage() {
             <BluejayLogoCircle size={28} />
             <span>BlueJays</span>
           </Link>
-          <p>Business licensing, logos and websites. Quilcene, Washington.</p>
+          <p>Websites, logos and business licensing. Talk to {REP.name}. Any state.</p>
           <nav aria-label="Footer">
-            <Link href="/agency">AI marketing systems</Link>
             <Link href="/partners/apply">Partners</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
-            <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
+            <a href={`mailto:${REP_EMAIL}`}>Contact</a>
           </nav>
           <small>© {new Date().getFullYear()} BlueJay Business Solutions LLC</small>
         </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import BluejayLogo, { BluejayLogoCircle } from "./BluejayLogo";
 
 export default function Footer() {
@@ -18,9 +19,9 @@ export default function Footer() {
               <span className="text-xl font-bold text-white tracking-tight">BlueJays</span>
             </div>
             <p className="text-white/40 text-sm leading-relaxed max-w-sm">
-              Premium web design for local businesses. We build stunning,
-              high-converting websites tailored to your industry — delivered
-              fast, priced fairly.
+              Websites, logos and business licensing for small businesses,
+              in any state. Talk to David, see your site finished before you
+              pay.
             </p>
           </div>
 
@@ -31,11 +32,11 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3">
               {[
-                { label: "Portfolio", href: "/" },
-                { label: "AI Marketing System", href: "/agency" },
+                { label: "Home", href: "/" },
+                { label: "Our work", href: "/case-studies" },
                 { label: "Privacy Policy", href: "/privacy" },
                 { label: "Terms of Service", href: "/terms" },
-                { label: "Contact", href: "mailto:bluejaycontactme@gmail.com" },
+                { label: "Contact", href: "mailto:david@bluejayportfolio.com" },
               ].map((link) => (
                 <li key={link.label}>
                   <a
@@ -57,10 +58,10 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="mailto:bluejaycontactme@gmail.com"
+                  href="mailto:david@bluejayportfolio.com"
                   className="text-white/40 hover:text-sky-400 text-sm transition-colors duration-300"
                 >
-                  Email Us
+                  Email David
                 </a>
               </li>
             </ul>
@@ -76,7 +77,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} BlueJays. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
-            <a
+            <Link
               href="/partners/apply"
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-500/25 bg-amber-500/8 text-amber-400/70 hover:text-amber-300 hover:border-amber-500/50 hover:bg-amber-500/15 text-xs font-medium transition-all duration-200"
             >
@@ -87,7 +88,7 @@ export default function Footer() {
                 <path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
               Become an affiliate
-            </a>
+            </Link>
             <p className="flex items-center gap-2 text-white/30 text-sm">
               <BluejayLogo size={16} className="text-sky-500" />
               Built by{" "}
@@ -99,7 +100,7 @@ export default function Footer() {
               >
                 BlueJays
               </a>{" "}
-              — get your free site audit
+              — talk to David
             </p>
           </div>
         </div>

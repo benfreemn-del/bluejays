@@ -13,9 +13,9 @@ const OG_IMAGE = `${BASE_URL}/og-image.png`;
 // offer still lives at /agency and is linked from the footer.
 const display = Fraunces({ subsets: ["latin"], variable: "--font-display", display: "swap", axes: ["opsz"] });
 
-const TITLE = "BlueJays | Business Licensing, Logos + Websites | Olympic Peninsula, WA";
+const TITLE = "BlueJays | Websites, Logos + Business Licensing | Any State";
 const DESCRIPTION =
-  "Ben Freeman files your Washington business license, designs your logo and builds your website. $997 websites include domain registration and hosting setup. Free review. Trades welcome.";
+  "Does your business stand out online? BlueJays builds your website, designs your logo and files your business license in any state. Talk to David. $997 websites include domain registration and hosting setup. Free review. Trades welcome.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -42,9 +42,9 @@ const servicesLd = {
   "@type": "ProfessionalService",
   name: "BlueJays",
   url: BASE_URL,
-  founder: { "@type": "Person", name: "Ben Freeman" },
-  address: { "@type": "PostalAddress", addressLocality: "Quilcene", addressRegion: "WA", addressCountry: "US" },
-  areaServed: ["Olympic Peninsula", "Washington", "United States"],
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", name: "David Overbaugh", telephone: "+1-406-203-6414", email: "david@bluejayportfolio.com" },
+  address: { "@type": "PostalAddress", addressRegion: "WA", addressCountry: "US" },
+  areaServed: ["Washington", "United States"],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Business setup services",

@@ -278,10 +278,10 @@ function ResultCard({
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="/audit"
+            href="/"
             className="inline-flex items-center justify-center rounded-md bg-amber-500 hover:bg-amber-400 text-amber-950 px-6 py-3 text-base font-bold transition-colors"
           >
-            Run the full audit →
+            Talk to David →
           </Link>
           <button
             onClick={() => {
