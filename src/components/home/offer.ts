@@ -75,3 +75,17 @@ export const BUNDLE = {
   separately: "$1,491",
   line: "License, logo and website together. The whole starting line, done in about two weeks.",
 };
+
+// The person who answers the phone (added 2026-12-10, Ben: "I don't even use the
+// website, let's be honest"). Dave is BlueJays' sales partner on the Peninsula and the
+// homepage is his to hand out: the business card URL is simply bluejayportfolio.com.
+// Ben builds everything; Dave is the one you call. Fill PHONE/EMAIL when Dave sends them.
+export const REP = {
+  name: "Dave",
+  fullName: "Dave",
+  phone: "", // e.g. "(360) 555-0100" — blank hides the phone links
+  email: "", // blank falls back to CONTACT_EMAIL
+  home: "Olympic Peninsula, WA",
+};
+export const REP_EMAIL = REP.email || CONTACT_EMAIL;
+export const telHref = (p: string) => `tel:+1${p.replace(/\D/g, "")}`;

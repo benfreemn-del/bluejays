@@ -198,3 +198,15 @@ a.bj-work-card:hover .bj-work-shot { transform: translateY(-4px); box-shadow: 0 
 /* Keyboard focus */
 .bj-home a:focus-visible, .bj-home summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) { .bj-home * { transition: none !important; } }
+
+/* Rep card in the hero (2026-12-10: Dave fronts the site) */
+.bj-rep-card { position: absolute; left: 0; top: 0; width: 46%; z-index: 3; background: #fff; border-radius: 18px; padding: 8px 8px 12px; box-shadow: 0 30px 60px -24px rgba(16, 55, 111, 0.5), 0 0 0 1px rgba(20, 32, 43, 0.06); transform: rotate(-2deg); }
+.bj-rep-card img { border-radius: 12px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; width: 100%; height: auto; }
+.bj-rep-meta { display: flex; flex-direction: column; padding: 10px 6px 0; line-height: 1.25; }
+.bj-rep-meta strong { font-family: var(--font-display), Georgia, serif; font-size: 1.25rem; }
+.bj-rep-meta span { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.bj-frame-back { width: 70%; }
+.bj-frame-front { width: 72%; left: auto; right: 0; bottom: 4%; }
+.bj-license-chip { left: auto; right: 4%; top: 2%; }
+.bj-logo-chip { right: auto; left: 40%; }
+@media (max-width: 480px) { .bj-rep-card { width: 52%; padding: 6px 6px 8px; } .bj-rep-meta strong { font-size: 1.05rem; } }

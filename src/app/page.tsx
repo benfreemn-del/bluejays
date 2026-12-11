@@ -15,7 +15,7 @@ const display = Fraunces({ subsets: ["latin"], variable: "--font-display", displ
 
 const TITLE = "BlueJays | Business Licensing, Logos + Websites | Olympic Peninsula, WA";
 const DESCRIPTION =
-  "Ben Freeman files your Washington business license, designs your logo and builds your website. $997 websites include domain registration and hosting setup. Free review. Trades welcome.";
+  "BlueJays files your Washington business license, designs your logo and builds your website. Talk to Dave, Ben Freeman builds it. $997 websites include domain registration and hosting setup. Free review. Trades welcome.";
 
 export const metadata: Metadata = {
   title: TITLE,
