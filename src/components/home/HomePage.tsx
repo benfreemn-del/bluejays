@@ -7,7 +7,8 @@ import { BUNDLE, REP, REP_EMAIL, REVIEW_HREF, SERVICES, telHref } from "./offer"
 
 /* Homepage, repositioned 2026-12-06: licensing + logo + website for local
    small businesses, trades welcome. Redesigned 2026-12-10 around David, the sales
-   partner who hands this URL out: David is the person you call, Ben builds it.
+   partner who hands this URL out: David is the person you call. The build crew stays
+   behind the curtain and Ben is not named anywhere on this page (Ben 2026-12-10).
    Websites lead (Ben 2026-12-10: digital presence is the #1 thing).
    Server-rendered, no client JS. Styles scoped under .bj-home (see home.css). */
 
@@ -28,7 +29,7 @@ const LOGOS = [
 
 const STEPS = [
   { n: "01", t: "Talk to David", d: "Tell David about your business (or your idea). We look at your website, your Google listing and your paperwork, and tell you plainly what is missing. No pitch deck." },
-  { n: "02", t: "Ben builds it", d: "Licensing filed, logo drafted, website built. You see the finished site before you pay for it. If it is not right, it is not done." },
+  { n: "02", t: "We build it", d: "Licensing filed, logo drafted, website built. You see the finished site before you pay for it. If it is not right, it is not done." },
   { n: "03", t: "You launch", d: "We go live together. You get every file, every login and a list of your renewal dates. David is a text away after that." },
 ];
 
@@ -38,7 +39,7 @@ const FAQS = [
   { q: "What does it cost after launch?", a: "The website is $997 one-time, which includes domain registration and hosting setup, then $29 a month after year one for hosting and small updates. Licensing and logos are one-time. State fees are passed through at cost." },
   { q: "How fast is it?", a: "Most websites go live in 1 to 2 weeks. A full Open for Business setup takes about two weeks, depending on how fast the state processes your filing." },
   { q: "Do you really take trades?", a: "Yes. Vehicles, trailers, equipment, tools, even services. Part trade, part cash is common. Tell David what you have and you will get a straight answer." },
-  { q: "Who actually does the work?", a: "David is the person you talk to. Ben Freeman, who started BlueJays, files the paperwork, draws the logos and builds every site himself. Two people, no account managers." },
+  { q: "Who actually does the work?", a: "David is the person you talk to, start to finish. Behind him is a small build crew that files the paperwork, draws the logos and builds every site. No account managers, no call centers, no handoffs." },
   { q: "I'm not in Washington. Can you still help?", a: "Yes. Websites, logos and business licensing, in any state." },
 ];
 
@@ -128,7 +129,7 @@ export default function HomePage() {
                 <Image src="/home/dave.webp" alt={`${REP.name} with his wife`} width={900} height={1125} sizes="(max-width: 900px) 60vw, 30vw" priority />
                 <div className="bj-rep-meta">
                   <strong>{REP.name}</strong>
-                  <span>Your BlueJays contact</span>
+                  <span>Upgrade your business today</span>
                 </div>
               </div>
               <div className="bj-frame bj-frame-back" aria-hidden="true">
@@ -289,7 +290,7 @@ export default function HomePage() {
           <div className="bj-wrap bj-trade-grid">
             <div>
               <p className="bj-kicker bj-kicker-light">Yes, really</p>
-              <h2 className="bj-h2 bj-h2-light">I take trades.</h2>
+              <h2 className="bj-h2 bj-h2-light">We take trades.</h2>
               <p className="bj-trade-lede">
                 Got a dirt bike, a quad, a side by side, a trailer or some equipment you are not using?
                 We will trade our work for it. Licensing, a logo, a website, or all three, for you, your spouse,
@@ -300,7 +301,7 @@ export default function HomePage() {
                 Make us an offer <Arrow />
               </a>
             </div>
-            <ul className="bj-trade-list" aria-label="Things I trade for">
+            <ul className="bj-trade-list" aria-label="Things we trade for">
               {["Dirt bikes", "ATVs + quads", "Side by sides", "Go-karts", "Utility trailers", "Tools + shop gear"].map((x) => (
                 <li key={x}>{x}</li>
               ))}
@@ -320,7 +321,7 @@ export default function HomePage() {
               <div className="bj-about-copy">
                 <p>I live with my wife and our little girl. I spend my week around working people, and I keep meeting great local business owners with no website, an old logo, or paperwork they have been meaning to file for two years.</p>
                 <p>That is what BlueJays fixes. You talk to me. I come look at what you have, tell you what you need and what you can skip, and give you a price on the spot. No account managers, no runaround.</p>
-                <p>Ben Freeman started BlueJays and builds every site, draws every logo and files every license himself. He has formed and licensed his own businesses here in Washington, so he knows exactly where the paperwork gets stuck.</p>
+                <p>Behind me is a small build crew that files the paperwork, draws the logos and builds every site. They have formed and licensed businesses of their own, so we know exactly where the paperwork gets stuck. You never have to chase them. You talk to me.</p>
               </div>
               <div className="bj-cta-row">
                 {REP.phone ? (
@@ -375,7 +376,7 @@ export default function HomePage() {
             <BluejayLogoCircle size={28} />
             <span>BlueJays</span>
           </Link>
-          <p>Websites, logos and business licensing. {REP.name} sells it, Ben Freeman builds it. Any state.</p>
+          <p>Websites, logos and business licensing. Talk to {REP.name}. Any state.</p>
           <nav aria-label="Footer">
             <Link href="/agency">AI marketing systems</Link>
             <Link href="/partners/apply">Partners</Link>

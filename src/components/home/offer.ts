@@ -79,10 +79,10 @@ export const BUNDLE = {
 // The person who answers the phone (added 2026-12-10, Ben: "I don't even use the
 // website, let's be honest"). David is BlueJays' sales partner and the
 // homepage is his to hand out: the business card URL is simply bluejayportfolio.com.
-// Ben builds everything; David is the one you call.
+// David is the one you call; the build crew is never named on the page (Ben 2026-12-10).
 export const REP = {
   name: "David",
-  fullName: "David",
+  fullName: "David Overbaugh",
   phone: "(406) 203-6414", // blank hides the phone links
   email: "david@bluejayportfolio.com", // ImprovMX catch-all on the domain; blank falls back to CONTACT_EMAIL
   home: "", // Ben 12/10: David is not from the Peninsula; blank hides the place
