@@ -149,7 +149,6 @@ a.bj-work-card:hover .bj-work-shot { transform: translateY(-4px); box-shadow: 0 
 /* Quotes */
 .bj-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .bj-quote { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; box-shadow: var(--shadow); }
-.bj-quote video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: #0b1117; }
 .bj-quote blockquote { margin: 0; font-size: 1.18rem; line-height: 1.5; color: var(--ink); }
 .bj-quote figcaption { display: flex; flex-direction: column; font-size: 0.92rem; }
 .bj-quote figcaption span { color: var(--muted); }
@@ -241,3 +240,15 @@ a.bj-work-card:hover .bj-work-shot { transform: translateY(-4px); box-shadow: 0 
 .bj-pay-fine { margin: 28px 0 0; color: var(--muted); font-size: 0.95rem; }
 .bj-pay-fine a { text-decoration: underline; }
 @media (max-width: 640px) { .bj-pay-row { flex-direction: column; align-items: stretch; } .bj-pay-row .bj-btn { justify-content: center; } }
+
+/* Faded watercolor jays in the background (Ben 2026-12-11: too much empty
+   paper; bring back the faded jays). The fade is baked into the image alpha
+   (16%), so these never fight the text. Sections opt in with .bj-jay. */
+.bj-jay { position: relative; }
+.bj-jay::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-repeat: no-repeat; background-size: 560px auto; z-index: 0; }
+.bj-jay > .bj-wrap { position: relative; z-index: 1; }
+.bj-jay-r::before { background-image: url("/home/jay-faded.webp"); background-position: right -60px top 40px; }
+.bj-jay-l::before { background-image: url("/home/jay-faded-flip.webp"); background-position: left -80px bottom 20px; }
+.bj-jay-low::before { background-size: 440px auto; }
+.bj-final.bj-jay-r::before { background-position: right 6% top 10px; background-size: 420px auto; }
+@media (max-width: 900px) { .bj-jay::before { background-size: 360px auto; } .bj-jay-r::before { background-position: right -90px top 10px; } .bj-jay-l::before { background-position: left -110px bottom 0; } }

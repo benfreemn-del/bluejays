@@ -20,6 +20,9 @@ const WORK = [
   { slug: "mt-view-landscaping", img: "mtview", name: "Mountain View Landscaping", what: "Website + owner portal" },
   { slug: "olympic-inspections", img: "olympic", name: "Olympic Inspections", what: "New name, logo, website + booking" },
   { slug: "hector-landscaping", img: "hector", name: "Hector Landscaping", what: "Website that filled the schedule" },
+  { slug: "zenith-sports", img: "tekky", name: "Tekky", what: "Website + online store for the TEKKY ball" },
+  { slug: "family-care-cleaning", img: "family-care", name: "Family Care Cleaning", what: "Website + quote form" },
+  { slug: "rain-shadow-pest", img: "rain-shadow", name: "Rain Shadow Pest Control", what: "Website + pest library + quote form", href: "https://rainshadowpest.com" },
 ];
 
 const LOGOS = [
@@ -29,7 +32,7 @@ const LOGOS = [
   { img: "pest-police", name: "Pest Police" },
   { img: "olympic-inspections", name: "Olympic Inspections" },
   { img: "peninsula-paving", name: "Peninsula Paving" },
-  { img: "elite", name: "Elite Hardscapes" },
+  { img: "lineplay", name: "LinePlay Football" },
   { img: "mt-view", name: "Mountain View Landscaping" },
   { img: "family-care", name: "Family Care Cleaning" },
   { img: "lcac", name: "Lewis County Autism Coalition" },
@@ -76,7 +79,13 @@ function Check() {
 
 export default function HomePage() {
   // Only quotes that do not name the builder (the site is David's; Ben stays behind the curtain).
-  const quotes = TESTIMONIALS.filter((t) => !/\bBen\b/.test(t.quote)).slice(0, 4);
+  // Ben 2026-12-11: four written quotes, no video. The site is David's, so the
+  // owner's first name in two quotes is shown as [BlueJays], in brackets, the
+  // way an editor marks a substitution. The words are otherwise the client's.
+  const quotes = TESTIMONIALS.slice(0, 4).map((t) => ({
+    ...t,
+    quote: t.quote.replace(/^Hi, this is Luke with Pine & Particle\. /, "").replace(/\bBen with BlueJays\b/, "BlueJays").replace(/\bBen\b/g, "[BlueJays]").replace(/\bhim\b/g, "them").replace(/\bHe did\b/, "They did").replace(/\bhe made\b/, "they made").replace(/\s+—\s+/g, ", "),
+  }));
   const text = REP.phone ? smsHref(REP.phone) : REVIEW_HREF;
   return (
     <div className="bj-home">
@@ -152,7 +161,7 @@ export default function HomePage() {
         </section>
 
         {/* ── Services ── */}
-        <section id="services" className="bj-section">
+        <section id="services" className="bj-section bj-jay bj-jay-r">
           <div className="bj-wrap">
             <div className="bj-head">
               <p className="bj-kicker">Everything a small business needs to start</p>
@@ -191,7 +200,7 @@ export default function HomePage() {
         </section>
 
         {/* ── Work ── */}
-        <section id="work" className="bj-section bj-section-tint">
+        <section id="work" className="bj-section bj-section-tint bj-jay bj-jay-l">
           <div className="bj-wrap">
             <div className="bj-head">
               <p className="bj-kicker">Examples</p>
@@ -254,7 +263,7 @@ export default function HomePage() {
         </section>
 
         {/* ── Testimonials ── */}
-        <section className="bj-section bj-section-tint">
+        <section className="bj-section bj-section-tint bj-jay bj-jay-r bj-jay-low">
           <div className="bj-wrap">
             <div className="bj-head">
               <p className="bj-kicker">In their words</p>
@@ -263,9 +272,6 @@ export default function HomePage() {
             <div className="bj-quotes">
               {quotes.map((t) => (
                 <figure key={t.name} className="bj-quote">
-                  {t.videoUrl && t.posterUrl && t.videoUrl.endsWith(".mp4") && (
-                    <video controls preload="none" playsInline poster={t.posterUrl} src={t.videoUrl} aria-label={`${t.name} on video`} />
-                  )}
                   <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
                   <figcaption>
                     <strong>{t.name}</strong>
@@ -304,7 +310,7 @@ export default function HomePage() {
         </section>
 
         {/* ── About ── */}
-        <section id="about" className="bj-section">
+        <section id="about" className="bj-section bj-jay bj-jay-l bj-jay-low">
           <div className="bj-wrap bj-about">
             <div>
               <p className="bj-kicker">Who you are working with</p>
@@ -349,7 +355,7 @@ export default function HomePage() {
         </section>
 
         {/* ── Final CTA ── */}
-        <section className="bj-final">
+        <section className="bj-final bj-jay bj-jay-r">
           <div className="bj-wrap bj-final-inner">
             <h2 className="bj-display bj-display-sm">Let&apos;s get you open for business.</h2>
             <p className="bj-lede">Tell {REP.name} what you have. You will hear what you need, what it costs, and what you can skip.</p>
