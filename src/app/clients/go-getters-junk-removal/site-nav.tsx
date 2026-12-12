@@ -77,13 +77,13 @@ export default function SiteNav() {
               alt=""
               width={52}
               height={38}
-              className="h-8 w-auto shrink-0 sm:h-10"
+              className="h-9 w-auto shrink-0 sm:h-12"
             />
             <span className="min-w-0 leading-none text-white">
-              <span className="gg-display block truncate text-[19px] font-extrabold tracking-wide sm:text-[23px]">
+              <span className="gg-display block truncate text-[21px] font-extrabold tracking-wide sm:text-[27px]">
                 Go Getter&rsquo;s
               </span>
-              <span className="gg-display block text-[11px] font-semibold tracking-[0.28em] text-[#ffb08c] sm:text-[12px]">
+              <span className="gg-display block text-[12px] font-semibold tracking-[0.28em] text-[#ffb08c] sm:text-[14px]">
                 Junk Removal
               </span>
             </span>
@@ -94,7 +94,7 @@ export default function SiteNav() {
               <a
                 key={l.href}
                 href={l.href}
-                className="gg-display text-[15px] font-semibold tracking-[0.12em] text-white/85 transition hover:text-[#ffb08c]"
+                className="gg-display text-[17px] font-semibold tracking-[0.12em] text-white/85 transition hover:text-[#ffb08c]"
               >
                 {l.label}
               </a>
@@ -104,9 +104,9 @@ export default function SiteNav() {
           <div className="flex items-center gap-2">
             <a
               href={BUSINESS.phoneHref}
-              className="gg-display hidden items-center gap-2 rounded-full bg-[#f05a28] px-5 py-2.5 text-[16px] font-bold tracking-wide text-white shadow-[0_10px_24px_-10px_rgba(240,90,40,0.9)] transition hover:bg-[#ff6b37] md:inline-flex"
+              className="gg-display hidden items-center gap-2 rounded-full bg-[#f05a28] px-6 py-3 text-[21px] font-bold tracking-wide text-white shadow-[0_10px_24px_-10px_rgba(240,90,40,0.9)] transition hover:bg-[#ff6b37] md:inline-flex"
             >
-              <Phone size={18} weight="fill" />
+              <Phone size={21} weight="fill" />
               {BUSINESS.phoneDisplay}
             </a>
             <button
@@ -165,19 +165,19 @@ export default function SiteNav() {
         <div className="grid grid-cols-3 gap-2">
           <a
             href={BUSINESS.phoneHref}
-            className="gg-display flex h-12 items-center justify-center gap-1.5 rounded-xl bg-white/10 text-[16px] font-bold tracking-wide text-white active:bg-white/20"
+            className="gg-display flex h-12 items-center justify-center gap-1.5 rounded-xl bg-white/10 text-[18px] font-bold tracking-wide text-white active:bg-white/20"
           >
             <Phone size={19} weight="fill" /> Call
           </a>
           <a
             href={BUSINESS.smsHref}
-            className="gg-display flex h-12 items-center justify-center gap-1.5 rounded-xl bg-white/10 text-[16px] font-bold tracking-wide text-white active:bg-white/20"
+            className="gg-display flex h-12 items-center justify-center gap-1.5 rounded-xl bg-white/10 text-[18px] font-bold tracking-wide text-white active:bg-white/20"
           >
             <ChatCircleText size={19} weight="fill" /> Text
           </a>
           <a
             href="#price"
-            className="gg-display flex h-12 items-center justify-center rounded-xl bg-[#f05a28] text-[16px] font-bold tracking-wide text-white active:bg-[#d94a1b]"
+            className="gg-display flex h-12 items-center justify-center rounded-xl bg-[#f05a28] text-[18px] font-bold tracking-wide text-white active:bg-[#d94a1b]"
           >
             Get a price
           </a>
