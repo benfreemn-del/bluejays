@@ -264,7 +264,23 @@ export async function createCheckoutSession(
   // For "subscription" mode, Stripe auto-determines payment methods.
   if (mode === "payment") {
     sessionParams.payment_method_types = ["card"];
+    // Ben 2026-12-12: the year-2 care plan needs this card. Without a
+    // Customer the webhook never created the deferred $29/mo sub, and
+    // without setup_future_usage the card could not be charged later.
+    // Stripe shows its own "save card for future payments" consent line.
+    sessionParams.customer_creation = "always";
+    sessionParams.payment_intent_data = { setup_future_usage: "off_session" };
   }
+
+  // Plain-language renewal terms right above the Pay button, so the
+  // customer agrees to the year-2 charge on this card at checkout.
+  sessionParams.custom_text = {
+    submit: {
+      message: isInstallment
+        ? "After your 3 website payments, your first year of hosting and care is included. After that, this card is charged $29/month for the Website Care Plan (hosting, domain, security, small updates). We email you before the first charge. Cancel anytime."
+        : "Your first year of hosting and care is included. One year from today, this card is charged $29/month for the Website Care Plan (hosting, domain, security, small updates). We email you before the first charge. Cancel anytime.",
+    },
+  };
 
   try {
     const session = await stripe.checkout.sessions.create(sessionParams);
