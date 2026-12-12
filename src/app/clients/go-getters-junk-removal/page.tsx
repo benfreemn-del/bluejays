@@ -88,11 +88,11 @@ export default function GoGettersPage() {
               href={BUSINESS.googleUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold text-white ring-1 ring-white/20 backdrop-blur transition hover:bg-white/15"
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[15px] font-semibold text-white ring-1 ring-white/20 backdrop-blur transition hover:bg-white/15"
             >
               <span className="flex text-[#ffc542]" aria-hidden="true">
                 {[0, 1, 2, 3, 4].map((i) => (
-                  <Star key={i} size={14} weight="fill" />
+                  <Star key={i} size={16} weight="fill" />
                 ))}
               </span>
               5.0 from {BUSINESS.reviewCount} Google reviews
@@ -102,27 +102,27 @@ export default function GoGettersPage() {
               Got junk?
               <span className="block text-[#ffb08c]">We&rsquo;ve got you.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/85 sm:text-[19px]">
+            <p className="mt-6 max-w-xl text-[19px] leading-relaxed text-white/90 sm:text-[22px]">
               A young Missoula couple with a big trailer and no quit. We do all the lifting and loading,
               haul it off and leave it clean, often the same day you call. Customers who shopped around say
               we priced the best. No fishy pricing, ever.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href="#price"
-                className="gg-display inline-flex items-center justify-center gap-2 rounded-full bg-[#f05a28] px-8 py-4 text-[20px] font-bold tracking-wide text-white shadow-[0_18px_40px_-14px_rgba(240,90,40,0.95)] transition hover:bg-[#ff6b37]"
+                className="gg-display inline-flex whitespace-nowrap items-center justify-center gap-2 rounded-full bg-[#f05a28] px-8 py-4 text-[20px] font-bold tracking-wide text-white shadow-[0_18px_40px_-14px_rgba(240,90,40,0.95)] transition hover:bg-[#ff6b37]"
               >
                 Get a price in 30 seconds <ArrowRight size={20} weight="bold" />
               </a>
               <a
                 href={BUSINESS.phoneHref}
-                className="gg-display inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-8 py-4 text-[20px] font-bold tracking-wide text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20"
+                className="gg-display inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white/10 px-8 py-4 text-[25px] font-bold tracking-wide text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20"
               >
-                <Phone size={20} weight="fill" /> {BUSINESS.phoneDisplay}
+                <Phone size={24} weight="fill" /> {BUSINESS.phoneDisplay}
               </a>
             </div>
-            <p className="mt-4 flex items-center gap-2 text-[14px] text-white/70">
+            <p className="mt-4 flex items-center gap-2 text-[16px] text-white/75">
               <Clock size={16} weight="bold" /> {BUSINESS.hours}
             </p>
           </div>
