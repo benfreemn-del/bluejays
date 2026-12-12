@@ -93,6 +93,13 @@ const CLIENT_SITES: Record<string, ClientSite> = {
     kind: "internal",
     href: "/clients/thrive-church-sequim",
   },
+  // Go Getter's Junk Removal — Missoula MT. Free preview for David
+  // Overbaugh's first lead (2026-12-11). Clownfish logo from their card,
+  // 5.0 / 69 Google reviews, no backend (form -> /api/clients/inquire).
+  "go-getters-junk-removal": {
+    kind: "internal",
+    href: "/clients/go-getters-junk-removal",
+  },
   // WAYS Executive Sedan — luxury chauffeur service.
   "ways-executive-sedan": {
     kind: "internal",
