@@ -120,6 +120,14 @@ const SLUG_CONFIG: Record<
     clientEmail: "bluejaycontactme@gmail.com",
     emoji: "🔨",
   },
+  "go-getters-junk-removal": {
+    // Go Getter's Junk Removal LLC, Missoula MT. David Overbaugh's first
+    // lead (2026-12-11). PREVIEW: routes to BlueJays until they sign,
+    // then flip clientEmail to gogettersmt@gmail.com (their card).
+    businessLabel: "Go Getter's Junk Removal (Missoula, MT) · David's lead",
+    clientEmail: "bluejaycontactme@gmail.com",
+    emoji: "🐠",
+  },
   "lewis-county-autism": {
     businessLabel: "Lewis County Autism Coalition",
     clientEmail: "info@lewiscountyautism.com",

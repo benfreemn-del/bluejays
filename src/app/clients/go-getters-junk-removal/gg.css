@@ -1,0 +1,289 @@
+/* Go Getter's Junk Removal: underwater effects. Every class is gg-*
+   so nothing leaks into the rest of bluejayportfolio.com. */
+
+.gg-root {
+  --gg-navy: #0a1f44;
+  --gg-deep: #06275a;
+  --gg-blue: #1e6fd9;
+  --gg-blue-2: #3b8ff0;
+  --gg-orange: #f05a28;
+  --gg-orange-2: #ff7a45;
+  --gg-cream: #f7f1e3;
+  --gg-sand: #efe5cf;
+  --gg-ink: #0a1f44;
+  font-family: var(--font-gg-body), system-ui, sans-serif;
+  color: var(--gg-ink);
+  background: var(--gg-cream);
+  overflow-x: clip;
+}
+
+.gg-display {
+  font-family: var(--font-gg-display), system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+.gg-marker {
+  font-family: var(--font-gg-marker), cursive;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ── Ocean background: deep water with light rays ── */
+.gg-ocean {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 70% at 70% -10%, rgba(80, 170, 255, 0.45), transparent 60%),
+    linear-gradient(180deg, #0b4fa8 0%, #073b86 38%, #052c66 70%, #041f4a 100%);
+  color: #fff;
+}
+.gg-rays {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 75%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 75%);
+}
+.gg-rays::before,
+.gg-rays::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -30%;
+  width: 160%;
+  height: 140%;
+  background: repeating-linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0 70px,
+    rgba(190, 225, 255, 0.11) 90px 120px,
+    rgba(255, 255, 255, 0) 150px 230px
+  );
+  transform-origin: 50% 0;
+  animation: gg-sway 11s ease-in-out infinite alternate;
+}
+.gg-rays::after {
+  animation-duration: 16s;
+  animation-direction: alternate-reverse;
+  opacity: 0.7;
+}
+@keyframes gg-sway {
+  from { transform: rotate(-4deg) translateX(-2%); }
+  to { transform: rotate(4deg) translateX(2%); }
+}
+
+/* ── Bubbles ── */
+.gg-bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.gg-bubble {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.95) 0 8%, rgba(255, 255, 255, 0.18) 22%, rgba(255, 255, 255, 0.05) 60%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  animation: gg-rise linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes gg-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: 0.9; }
+  50% { transform: translate3d(14px, -55vh, 0); }
+  90% { opacity: 0.7; }
+  100% { transform: translate3d(-8px, -115vh, 0); opacity: 0; }
+}
+
+/* ── Swimming clownfish ── */
+.gg-swimmer {
+  position: absolute;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  animation: gg-swim linear infinite;
+  will-change: transform;
+}
+.gg-swimmer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: gg-bob 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 10px 14px rgba(0, 10, 40, 0.35));
+}
+@keyframes gg-swim {
+  from { transform: translateX(110vw); }
+  to { transform: translateX(-30vw); }
+}
+@keyframes gg-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+/* ── Seaweed ── */
+.gg-weed {
+  position: absolute;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  animation: gg-weed 5s ease-in-out infinite alternate;
+}
+@keyframes gg-weed {
+  from { transform: skewX(-6deg); }
+  to { transform: skewX(6deg); }
+}
+
+/* ── Porthole frame ── */
+.gg-porthole {
+  position: relative;
+  border-radius: 999px;
+  padding: 14px;
+  background: conic-gradient(from 200deg, #f8d9a0, #c98a3c, #f6e2b8, #b8752c, #f8d9a0);
+  box-shadow:
+    0 30px 60px -20px rgba(0, 8, 30, 0.6),
+    inset 0 0 0 3px rgba(80, 40, 0, 0.35);
+}
+.gg-porthole-glass {
+  position: relative;
+  border-radius: 999px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  box-shadow: inset 0 0 0 6px rgba(20, 30, 50, 0.55), inset 0 0 40px rgba(0, 30, 80, 0.55);
+}
+.gg-porthole-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 32%);
+  pointer-events: none;
+}
+.gg-bolt {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #fff3d6, #9a5f1d 70%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Light shallow-water band (calculator) ── */
+.gg-shallow {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(80% 60% at 10% 0%, rgba(59, 143, 240, 0.18), transparent 60%),
+    radial-gradient(70% 60% at 100% 100%, rgba(240, 90, 40, 0.1), transparent 60%),
+    linear-gradient(180deg, #e3f0fc 0%, #eef6fd 100%);
+}
+.gg-caustics {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.8), transparent);
+  background-size: 180px 120px, 260px 160px, 140px 100px;
+  background-position: 0 0, 90px 60px, 40px 120px;
+  animation: gg-caustic 14s linear infinite;
+  mix-blend-mode: soft-light;
+}
+@keyframes gg-caustic {
+  to { background-position: 180px 120px, -170px 220px, 180px -20px; }
+}
+
+/* Trailer water fill in the calculator */
+.gg-fill {
+  transition: height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gg-wave-anim {
+  animation: gg-wave-x 3.5s linear infinite;
+}
+@keyframes gg-wave-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Subtle sand texture */
+.gg-sand {
+  background-color: var(--gg-cream);
+  background-image:
+    radial-gradient(rgba(150, 110, 40, 0.07) 1px, transparent 1.2px),
+    radial-gradient(rgba(150, 110, 40, 0.05) 1px, transparent 1.2px);
+  background-size: 22px 22px, 31px 31px;
+  background-position: 0 0, 11px 7px;
+}
+
+/* Reveal on scroll (paired with a tiny IntersectionObserver) */
+.gg-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gg-reveal.gg-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Review marquee */
+.gg-marquee {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: gg-marquee 70s linear infinite;
+}
+.gg-marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes gg-marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Inputs: 16px so iOS never zooms the page on focus */
+.gg-input {
+  width: 100%;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--gg-ink);
+  background: #fff;
+  border: 1.5px solid rgba(10, 31, 68, 0.16);
+  border-radius: 12px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.gg-input:focus {
+  border-color: var(--gg-blue);
+  box-shadow: 0 0 0 4px rgba(30, 111, 217, 0.15);
+}
+.gg-input::placeholder {
+  color: rgba(10, 31, 68, 0.38);
+}
+
+/* Room for the mobile bottom action bar */
+@media (max-width: 767px) {
+  .gg-root { padding-bottom: 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-rays::before,
+  .gg-rays::after,
+  .gg-bubble,
+  .gg-swimmer,
+  .gg-swimmer img,
+  .gg-weed,
+  .gg-caustics,
+  .gg-wave-anim,
+  .gg-marquee {
+    animation: none !important;
+  }
+  .gg-swimmer { display: none; }
+  .gg-reveal { opacity: 1; transform: none; transition: none; }
+}
