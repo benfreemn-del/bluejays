@@ -28,7 +28,7 @@ import PriceCalculator from "./price-calculator";
 import JobForm from "./job-form";
 import BeforeAfter from "./before-after";
 import { BubbleRule, Bubbles, Seaweed, Swimmers, Wave } from "./ocean";
-import { AREA, ASSET, BUSINESS, PHOTO, REVIEWS, SERVICES } from "./data";
+import { AREA, ASSET, BUSINESS, PHOTO, PRICE_QUOTES, REVIEWS, SERVICES, SPEED } from "./data";
 
 const SERVICE_ICONS = {
   yard: Leaf,
@@ -103,8 +103,9 @@ export default function GoGettersPage() {
               <span className="block text-[#ffb08c]">We&rsquo;ve got you.</span>
             </h1>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/85 sm:text-[19px]">
-              Family-owned junk removal in Missoula. We do all the lifting and loading, haul it off, and
-              leave the place swept. Often the same day you call. No fishy pricing, ever.
+              A young Missoula couple with a big trailer and no quit. We do all the lifting and loading,
+              haul it off and leave it clean, often the same day you call. Customers who shopped around say
+              we priced the best. No fishy pricing, ever.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -164,10 +165,10 @@ export default function GoGettersPage() {
       <section className="bg-[#0a1f44] text-white">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-6 px-5 py-9 sm:px-8 md:grid-cols-4">
           {[
-            { big: "5.0", small: "stars on Google" },
-            { big: `${BUSINESS.reviewCount}`, small: "Google reviews" },
+            { big: "69/69", small: "five-star Google reviews" },
+            { big: "15 min", small: "fastest arrival in a review" },
             { big: "7", small: "days a week, 8 to 7" },
-            { big: "9", small: "kinds of junk hauled" },
+            { big: "#1", small: "on price, say customers who called around" },
           ].map((s) => (
             <div key={s.small} className="text-center">
               <p className="gg-display text-[48px] font-extrabold leading-none text-[#ffb08c] sm:text-[56px]">{s.big}</p>
@@ -229,8 +230,48 @@ export default function GoGettersPage() {
           </div>
           <div className="gg-reveal mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] font-semibold text-[#0a1f44]/70">
             <span className="inline-flex items-center gap-2"><Truck size={20} weight="fill" className="text-[#f05a28]" /> We do all the lifting and loading</span>
-            <span className="inline-flex items-center gap-2"><Recycle size={20} weight="fill" className="text-[#f05a28]" /> Eco-friendly disposal</span>
+            <span className="inline-flex items-center gap-2"><Recycle size={20} weight="fill" className="text-[#f05a28]" /> Usable stuff donated when we can</span>
             <span className="inline-flex items-center gap-2"><Barn size={20} weight="fill" className="text-[#f05a28]" /> Sheds torn down too</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════ FAST + FAIR: straight from the reviews ═══════════ */}
+      <section className="gg-shallow relative overflow-hidden py-20 sm:py-28">
+        <div className="gg-caustics" aria-hidden="true" />
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="gg-reveal max-w-2xl">
+            <p className="gg-marker text-[22px] text-[#f05a28]">Checked around? So did they.</p>
+            <h2 className="gg-display mt-2 text-[44px] font-extrabold leading-[0.92] text-[#0a1f44] sm:text-[64px]">
+              Faster than a fish. Fairer than the rest.
+            </h2>
+            <p className="mt-4 text-[17px] leading-relaxed text-[#0a1f44]/70">
+              Not our claims. These come straight out of our Google reviews.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <div className="gg-reveal grid grid-cols-2 gap-3">
+              {SPEED.map((s) => (
+                <div key={s.big} className="flex flex-col rounded-3xl bg-[#0a1f44] p-5 text-white sm:p-6">
+                  <p className="gg-display text-[38px] font-extrabold leading-none text-[#ffb08c] sm:text-[48px]">{s.big}</p>
+                  <p className="mt-2 text-[14px] leading-snug text-white/85 sm:text-[15px]">{s.small}</p>
+                  <p className="mt-auto pt-3 text-[12px] font-semibold text-white/45">{s.who} · Google</p>
+                </div>
+              ))}
+            </div>
+            <div className="gg-reveal space-y-3">
+              {PRICE_QUOTES.map((q) => (
+                <figure key={q.who} className="rounded-3xl bg-white p-6 shadow-[0_20px_50px_-40px_rgba(6,39,90,0.6)] ring-1 ring-[#0a1f44]/5">
+                  <div className="flex text-[#ffb300]" aria-label="5 stars">
+                    {[0, 1, 2, 3, 4].map((k) => (
+                      <Star key={k} size={15} weight="fill" />
+                    ))}
+                  </div>
+                  <blockquote className="mt-2 text-[17px] font-semibold leading-snug text-[#0a1f44]">&ldquo;{q.text}&rdquo;</blockquote>
+                  <figcaption className="mt-2 text-[13px] font-semibold text-[#0a1f44]/50">{q.who} · Google review</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -252,7 +293,7 @@ export default function GoGettersPage() {
               { n: "01", t: "Send a photo", d: "Text it or use the form. Two minutes, tops." },
               { n: "02", t: "Get your price", d: "Up front, before a single thing moves." },
               { n: "03", t: "We haul it", d: "Lifting, loading and sweeping up, all on us." },
-              { n: "04", t: "Breathe again", d: "Your garage, yard or house, back to you." },
+              { n: "04", t: "Breathe again", d: "Can't be there? We'll send you a video of the finished job." },
             ].map((s, i) => (
               <li
                 key={s.n}
@@ -296,8 +337,8 @@ export default function GoGettersPage() {
                 </p>
               </div>
               <blockquote className="rounded-3xl bg-[#0a1f44] p-6 text-white">
-                <p className="text-[15px] leading-relaxed text-white/85">&ldquo;{REVIEWS[0].text}&rdquo;</p>
-                <footer className="mt-3 text-[13px] font-semibold text-[#ffb08c]">{REVIEWS[0].name} · Google review</footer>
+                <p className="text-[15px] leading-relaxed text-white/85">&ldquo;{REVIEWS[1].text}&rdquo;</p>
+                <footer className="mt-3 text-[13px] font-semibold text-[#ffb08c]">{REVIEWS[1].name} · Google review</footer>
               </blockquote>
             </div>
           </div>
@@ -312,7 +353,7 @@ export default function GoGettersPage() {
             <div className="max-w-2xl">
               <p className="gg-marker text-[22px] text-[#ffb08c]">No fishy business</p>
               <h2 className="gg-display mt-2 text-[44px] font-extrabold leading-[0.92] sm:text-[64px]">
-                {BUSINESS.reviewCount} reviews. A perfect 5.0.
+                {BUSINESS.reviewCount} reviews. Every one of them five stars.
               </h2>
             </div>
             <a
@@ -423,10 +464,11 @@ export default function GoGettersPage() {
             <div className="mt-8 space-y-3">
               {[
                 { q: "How much does it cost?", a: "It depends on how much room your stuff takes in the trailer. The calculator above gives you a ballpark in seconds, and photos let us confirm the real number before any work starts. No surprise fees when we show up." },
-                { q: "How fast can you come?", a: "Often the same day or the next. Our reviews mention pickups within a couple of hours and one crew that showed up in under 20 minutes. Call or text and we'll tell you the soonest slot." },
+                { q: "How fast can you come?", a: "Usually the same day. Customers have had us in their driveway 15 minutes after calling, on a Sunday, and late in the evening when nobody else in town was open. Call or text and we'll give you the soonest slot." },
                 { q: "Do I have to carry anything out?", a: "Nope. We do all the lifting and loading from wherever it's sitting: the garage, the basement, the back of the yard. Then we sweep up." },
-                { q: "Do you tear down sheds or haul junk cars?", a: "Yes and yes. We've taken apart sheds and pulled junk cars out of tough spots. Tell us about it in the form or send a photo." },
-                { q: "What happens to my stuff?", a: "We handle disposal the eco-friendly way. Ask us about anything you'd like recycled or donated." },
+                { q: "Do you tear down sheds or haul cars?", a: "Yes and yes. We've taken apart sheds, pulled a junk car off a busy road in under an hour, and hauled cars as far as Lolo Hot Springs to Great Falls. Tell us about it in the form or send a photo." },
+                { q: "I can't be there. Can you still do it?", a: "Yes. Plenty of our jobs are for families clearing out a parent's house from out of town, and landlords or realtors getting a place ready. Send photos, we confirm the price, and we'll send you a video of the finished job." },
+                { q: "What happens to my stuff?", a: "Anything still usable, we try to donate. What we can recycle gets recycled. The rest is disposed of properly. Tell us if there's something you want to go somewhere specific." },
                 { q: "Anything you can't take?", a: "Paint, chemicals and other hazardous materials have special rules. Text us a photo and we'll tell you straight." },
               ].map((f) => (
                 <details key={f.q} className="group rounded-2xl bg-white p-5 shadow-sm ring-1 ring-[#0a1f44]/6 open:ring-[#1e6fd9]/30">

@@ -86,7 +86,10 @@ export default function ScorecardPage() {
       {/* Ranking */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
         <h2 className="gg-display text-[38px] font-extrabold leading-none text-[#0a1f44] sm:text-[52px]">The ranking</h2>
-        <p className="mt-2 text-[15px] text-[#0a1f44]/60">Out of 24 points: 12 things, 0 to 2 points each.</p>
+        <p className="mt-2 text-[15px] text-[#0a1f44]/60">
+          Out of 24 points: 12 things, 0 to 2 points each.{" "}
+          <a href="#how-scored" className="font-semibold text-[#1e6fd9] underline-offset-4 hover:underline">Where the 24 comes from</a>
+        </p>
         <ol className="mt-8 space-y-3">
           {SORTED.map((r, i) => {
             const t = total(r);
@@ -114,6 +117,44 @@ export default function ScorecardPage() {
             );
           })}
         </ol>
+      </section>
+
+      {/* Where the 24 comes from */}
+      <section id="how-scored" className="scroll-mt-6 bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <p className="gg-marker text-[22px] text-[#f05a28]">Where the 24 comes from</p>
+          <h2 className="gg-display mt-2 max-w-3xl text-[38px] font-extrabold leading-[0.95] text-[#0a1f44] sm:text-[52px]">
+            12 things a customer needs. Up to 2 points each.
+          </h2>
+          <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-[#0a1f44]/70">
+            We picked the 12 things a customer looks for between finding a junk removal company and booking one. Each site
+            gets 2 points if it does that thing right, 1 if it only partly does, and 0 if it&rsquo;s missing. 12 times 2 is 24.
+            Every site, including Go Getter&rsquo;s, was scored the same way.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] font-semibold text-[#0a1f44]/70">
+            <span className="inline-flex items-center gap-2"><Mark v={2} /> 2 points: has it, done right</span>
+            <span className="inline-flex items-center gap-2"><Mark v={1} /> 1 point: partly</span>
+            <span className="inline-flex items-center gap-2"><Mark v={0} /> 0 points: missing</span>
+          </div>
+          <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {CRITERIA.map((c, i) => (
+              <li key={c.key} className="rounded-2xl bg-[#f7fbff] p-5 ring-1 ring-[#0a1f44]/6">
+                <p className="gg-display text-[24px] font-bold leading-none text-[#0a1f44]">
+                  <span className="mr-2 text-[#1e6fd9]">{i + 1}.</span>
+                  {c.short}
+                </p>
+                <p className="mt-3 flex gap-2 text-[14px] leading-snug text-[#0a1f44]/80">
+                  <span className="w-[52px] shrink-0 font-bold text-[#1e6fd9]">2 pts</span>
+                  {c.full}
+                </p>
+                <p className="mt-1.5 flex gap-2 text-[14px] leading-snug text-[#0a1f44]/65">
+                  <span className="w-[52px] shrink-0 font-bold text-[#b4410f]">1 pt</span>
+                  {c.half}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       {/* Website vs no website */}

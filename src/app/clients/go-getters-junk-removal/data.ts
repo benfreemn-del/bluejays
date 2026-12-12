@@ -4,8 +4,10 @@
  * Sources (pulled 2026-12-11):
  *   - Business card (photos Ben emailed): name, phone, email, the 9
  *     services, the clownfish mark, blue + orange + cream colors.
- *   - Google Business Profile: 5.0 stars, 69 reviews, open 8 AM to 7 PM
- *     every day, the review quotes below, the job photos in /photos.
+ *   - Google Business Profile: 5.0 stars, 69 reviews (ALL 69 read
+ *     2026-12-11, every one 5 stars), open 8 AM to 7 PM every day, the
+ *     job photos in /photos. Speed, price and service details on the
+ *     page all come from what those reviewers wrote.
  *   - Facebook page (profile.php?id=61575393721910): service towns,
  *     same phone + email. Owners' own Facebook post: "Me & Nemo now own
  *     a junk removal company here in Missoula" (Kathrine Berg + Nemo
@@ -41,61 +43,51 @@ export const PHOTO = (name: string, small = false) =>
   `${ASSET}/photos/${name}${small ? "-800" : ""}.webp`;
 
 export const SERVICES = [
-  { key: "yard", title: "Yard Debris", line: "Branches, brush, old fencing, the pile behind the shed." },
-  { key: "construction", title: "Construction Debris", line: "Drywall, lumber, flooring, remodel leftovers." },
+  { key: "yard", title: "Yard Debris", line: "Brush, fallen trees after a windstorm, clay and dirt, old railroad ties." },
+  { key: "construction", title: "Construction Debris", line: "Remodel leftovers, old awnings, half-finished jobs someone else left behind." },
   { key: "hoarder", title: "Hoarder Cleanouts", line: "Patient, judgment-free and discreet. One room or the whole house." },
-  { key: "estate", title: "Estate Cleanouts", line: "Handled with care when a family needs help." },
+  { key: "estate", title: "Estate Cleanouts", line: "Handled with care, even when the family lives out of town." },
   { key: "garage", title: "Garage Cleanouts", line: "Get your parking spot back before the snow does." },
-  { key: "commercial", title: "Commercial Cleanouts", line: "Offices, rentals, storefronts and turnovers." },
-  { key: "auto", title: "Auto Removal", line: "The car that stopped running in a bad spot. Gone." },
-  { key: "appliance", title: "Appliance Removal", line: "Fridges, washers, dryers, water heaters, freezers." },
+  { key: "commercial", title: "Commercial Cleanouts", line: "Rentals, listings and turnovers for landlords, realtors and property managers." },
+  { key: "auto", title: "Auto Removal & Hauling", line: "Junk cars and project cars, across town or across the state." },
+  { key: "appliance", title: "Appliance Removal", line: "Fridges, washers, dryers, freezers, A/C units, grills." },
   { key: "scrap", title: "Scrap Metal", line: "Old metal, frames, tanks, bikes and more." },
 ] as const;
 
 export const REVIEWS = [
-  {
-    name: "Terri N.",
-    when: "4 weeks ago",
-    text: "They were quick and efficient on getting things cleaned out of my mom's house after she passed away. Truly appreciate all their work and they even took apart a shed for us that needed to be torn down.",
-  },
-  {
-    name: "Renea F.",
-    when: "4 months ago",
-    text: "This family owned company is the best. These people work hard and are go getters. I called and they were here in less than 20 minutes. Very professional and kind.",
-  },
-  {
-    name: "Quest C.",
-    when: "2 months ago",
-    text: "Needed a junk car out of a bad spot on a busy road and they came and had it done in less than an hour. Whatever it is, they will get it done for you!",
-  },
-  {
-    name: "Justin N.",
-    when: "4 weeks ago",
-    text: "Awesome experience from start to finish! They made junk removal easy, showed up ready to work, and did a great job. Great communication, fair service, and no hassle.",
-  },
-  {
-    name: "Sarah G.",
-    when: "4 months ago",
-    text: "Amazing and fast efficient service! They were able to fit me into their schedule and help me with my project on the same day that I called.",
-  },
-  {
-    name: "Amanda A.",
-    when: "a month ago",
-    text: "They went above and beyond. They were mindful of my priorities and budget. Honestly they are really good people. Great service, great people!",
-  },
-  {
-    name: "Ayla K.",
-    when: "2 months ago",
-    text: "They came the next day after getting me on the schedule, gave me a reasonable price and were fast and efficient like they say! 10/10",
-  },
-  {
-    name: "Lothlorien S.",
-    when: "a month ago",
-    text: "They were quick to respond when I reached out and had the pickup done for me within a couple days. Made the whole project a ton easier.",
-  },
+  { name: "Tj T.", when: "7 months ago", text: "I had called and checked around for prices and was honestly shocked at how expensive all of the competitors were. These guys called me back within five minutes on a Saturday and they were there in less than 30 minutes." },
+  { name: "Terri N.", when: "4 weeks ago", text: "They were quick and efficient on getting things cleaned out of my mom's house after she passed away. Truly appreciate all their work and they even took apart a shed for us that needed to be torn down." },
+  { name: "Andrew S.", when: "6 months ago", text: "Fantastic service, from the fast respond time & scheduling to the quick & swift job getting done. Most affordable junk removal service I've seen so far here in Missoula area." },
+  { name: "Kiersten W.", when: "3 months ago", text: "Go getters did an incredible job of cleaning out two houses in hopes of getting them on the market. They even sent me videos showing the completed work since I couldn't be there to see it myself." },
+  { name: "Matthew H.", when: "5 months ago", text: "Able to show up same date. Rate was fair. They moved an old couch out of our basement and were super careful about not dinging the walls or woodwork on the stairs." },
+  { name: "Steve O.", when: "4 weeks ago", text: "We called to have clay removed from our yard and that same day they were out and it was a Sunday. Got it all removed. Very friendly and very professional." },
+  { name: "JThompson", when: "4 months ago", text: "They did a late evening, last minute estimate and removal for me, taking cubic yards of junk in 25 minutes. They were the only junk removal in the city even open at the time." },
+  { name: "Maiya B.", when: "7 months ago", text: "I called and sent pictures of the BBQ and A/C I needed hauled off. They were here in 15 minutes. Awesome young couple. Very professional." },
+  { name: "Mat S.", when: "5 months ago", text: "They cleaned out my yard where I had a tree fall from a windstorm and took out some railroad ties from an old retaining wall. They checked with me multiple times to ensure my satisfaction was met." },
+  { name: "M Bremmer", when: "7 months ago", text: "Fast and efficient! I contacted three different junk removal companies in Missoula, these guys scheduled quickly and priced the best." },
+  { name: "Renea F.", when: "4 months ago", text: "This family owned company is the best. These people work hard and are go getters. I called and they were here in less than 20 minutes." },
+  { name: "John M.", when: "6 months ago", text: "Clearing out our late mother's home, and because we live out of town we had limited time. Called on a Saturday morning and had a truck, trailer and crew on site later that day." },
+  { name: "Debbie D.", when: "2 months ago", text: "Reliable company & great customer service! Took my car from Lolo Hot Springs & brought it to Great Falls." },
+  { name: "Tod T.", when: "6 months ago", text: "Removing a bunch of stuff left over from the previous owners. It was not an altogether easy job. They even cleaned up a few messes in the driveway that we didn't ask them to." },
 ] as const;
 
-/** Towns listed on Go Getter's own Facebook page. */
+/** Real arrival and response times, each from a named Google review. */
+export const SPEED = [
+  { big: "15 min", small: "from the call to the driveway", who: "Maiya B." },
+  { big: "5 min", small: "to call back, on a Saturday", who: "Tj T." },
+  { big: "Sunday", small: "same-day clay removal", who: "Steve O." },
+  { big: "Late evening", small: "the only crew in town still open", who: "JThompson" },
+] as const;
+
+/** Customers who shopped around, in their words. */
+export const PRICE_QUOTES = [
+  { text: "Most affordable junk removal service I've seen so far here in Missoula area.", who: "Andrew S." },
+  { text: "I contacted three different junk removal companies in Missoula, these guys scheduled quickly and priced the best.", who: "M Bremmer" },
+  { text: "I had called and checked around for prices and was honestly shocked at how expensive all of the competitors were.", who: "Tj T." },
+] as const;
+
+/** Towns on Go Getter's own Facebook page (Lolo Hot Springs and Great Falls
+ *  trips are from reviews, so they're mentioned in copy, not listed). */
 export const AREA = [
   "Missoula",
   "Lolo",
