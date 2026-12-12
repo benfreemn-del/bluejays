@@ -4,7 +4,7 @@ import { Calculator, Camera, ChatCircleText, Check, Phone, Star } from "@phospho
 import BluejayLogo from "@/components/BluejayLogo";
 import { Bubbles } from "../../ocean";
 import { ASSET } from "../../data";
-import { FACT_SOURCES, SORTED, WEBSITE_FACTS, total } from "../data";
+import { CRITERIA, FACT_SOURCES, SORTED, WEBSITE_FACTS, total } from "../data";
 
 export const metadata: Metadata = {
   title: { absolute: "Flyers | Go Getter's scorecard" },
@@ -142,6 +142,36 @@ export default function FlyersPage() {
           ))}
         </ul>
         <Footer />
+      </Card>
+      {/* 4 · Where the 24 comes from */}
+      <Card id="flyer-4" light>
+        <p className="gg-display text-[28px] font-bold tracking-[0.24em] text-[#f05a28]">How the scorecard works</p>
+        <h1 className="gg-display mt-3 text-[84px] font-extrabold leading-[0.88]">
+          12 things. 2 points each.
+          <span className="block text-[#1e6fd9]">That&rsquo;s the 24.</span>
+        </h1>
+        <p className="mt-4 text-[24px] leading-snug text-[#0a1f44]/70">
+          2 if a site does it right, 1 if it partly does, 0 if it&rsquo;s missing. Every site scored the same way.
+        </p>
+        <ol className="mb-7 mt-7 grid grid-cols-2 gap-x-5 gap-y-[12px]">
+          {CRITERIA.map((c, i) => (
+            <li key={c.key} className="rounded-[18px] bg-white px-5 py-[12px] shadow-[0_14px_30px_-26px_rgba(6,39,90,0.7)]">
+              <p className="gg-display text-[27px] font-bold leading-none">
+                <span className="mr-2 text-[#1e6fd9]">{i + 1}.</span>
+                {c.short}
+              </p>
+              <p className="mt-[7px] text-[17px] leading-snug text-[#0a1f44]/75">
+                <span className="font-bold text-[#1e6fd9]">2 pts </span>
+                {c.full}
+              </p>
+              <p className="mt-[3px] text-[17px] leading-snug text-[#0a1f44]/55">
+                <span className="font-bold text-[#b4410f]">1 pt </span>
+                {c.half}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <Footer light />
       </Card>
     </main>
   );

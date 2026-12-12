@@ -1,18 +1,18 @@
 /** Shared by the scorecard page and the flyer images. Scores from the 2026-12-11 review. */
 
 export const CRITERIA = [
-  { key: "a", short: "Tap to call", why: "70% of mobile searchers have called a business straight from search. A number they can tap, at the top of every screen, is the shortest path to a booked job." },
-  { key: "b", short: "Text option", why: "Junk removal customers would rather snap a photo and text than talk. A one-tap text button catches the people who never call." },
-  { key: "c", short: "Online quote form", why: "People browse at 10 PM. A form takes the request while you sleep, so the job isn't lost to whoever answers first in the morning." },
-  { key: "d", short: "Photo upload", why: "Photos let you price a job without driving out. Fewer wasted trips, faster quotes, more jobs booked per day." },
-  { key: "e", short: "Shows a price", why: "\"How much?\" is the first question. A ballpark answers it on the spot and keeps them from clicking back to Google to compare." },
-  { key: "f", short: "Real reviews shown", why: "A 5.0 with 69 reviews is your best salesman. Most competitors hide theirs or don't have them." },
-  { key: "g", short: "Real job photos", why: "Stock photos look like every other site. Your crew and your trailer prove you're local and real." },
-  { key: "h", short: "Services listed", why: "Each service named is another way a customer recognizes their exact problem (and another search you can show up for)." },
-  { key: "i", short: "Service area named", why: "Someone in Lolo or Florence needs to see their town, or they assume you don't come out there." },
-  { key: "j", short: "Hours shown", why: "Open 7 days, 8 to 7 is a real advantage. Only one local competitor even lists hours." },
-  { key: "k", short: "Modern design", why: "76% of people who search nearby visit a business within a day. A site that looks current earns that call over the one that doesn't." },
-  { key: "l", short: "The basics", why: "Secure link, a proper page title and description, works on any phone. Table stakes Google checks for." },
+  { key: "a", short: "Tap to call", full: "A tappable number at the top of every screen", half: "Number is there but buried or not tappable", why: "70% of mobile searchers have called a business straight from search. A number they can tap, at the top of every screen, is the shortest path to a booked job." },
+  { key: "b", short: "Text option", full: "A one-tap text button", half: "Texting mentioned, or an out-of-state number", why: "Junk removal customers would rather snap a photo and text than talk. A one-tap text button catches the people who never call." },
+  { key: "c", short: "Online quote form", full: "A quote form right on the page", half: "Only a separate booking page or general contact box", why: "People browse at 10 PM. A form takes the request while you sleep, so the job isn't lost to whoever answers first in the morning." },
+  { key: "d", short: "Photo upload", full: "Customers attach photos in the form", half: "Only \"text us a picture\"", why: "Photos let you price a job without driving out. Fewer wasted trips, faster quotes, more jobs booked per day." },
+  { key: "e", short: "Shows a price", full: "Real starting prices or ranges", half: "One example price, not a real guide", why: "\"How much?\" is the first question. A ballpark answers it on the spot and keeps them from clicking back to Google to compare." },
+  { key: "f", short: "Real reviews shown", full: "Star rating and real review text", half: "A rating or a claim with no reviews to read", why: "A 5.0 with 69 reviews is your best salesman. Most competitors hide theirs or don't have them." },
+  { key: "g", short: "Real job photos", full: "Their own crew, truck and jobs", half: "A mix, or photos we couldn't verify", why: "Stock photos look like every other site. Your crew and your trailer prove you're local and real." },
+  { key: "h", short: "Services listed", full: "Every service named", half: "A few named, the rest vague", why: "Each service named is another way a customer recognizes their exact problem (and another search you can show up for)." },
+  { key: "i", short: "Service area named", full: "The actual towns listed", half: "Just the city, or vague", why: "Someone in Lolo or Florence needs to see their town, or they assume you don't come out there." },
+  { key: "j", short: "Hours shown", full: "Correct hours, easy to find", half: "Shown but wrong or incomplete", why: "Open 7 days, 8 to 7 is a real advantage. Only one local competitor even lists hours." },
+  { key: "k", short: "Modern design", full: "Current, clean and built for phones", half: "Dated or generic", why: "76% of people who search nearby visit a business within a day. A site that looks current earns that call over the one that doesn't." },
+  { key: "l", short: "The basics", full: "Secure link, proper page title and description", half: "Some of those missing", why: "Secure link, a proper page title and description, works on any phone. Table stakes Google checks for." },
 ] as const;
 
 export type Row = { name: string; kind: string; scores: number[]; ours?: boolean; note?: string };
