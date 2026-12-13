@@ -84,7 +84,6 @@ export default function GhnHome() {
           </div>
           <div className="mx-auto w-full max-w-[460px] lg:mx-0 lg:justify-self-end">
             <DiagScreen />
-            <p className="ghn-mono mt-5 text-center text-[11px] tracking-[0.16em] text-white/65">REAL JOBS FROM THE FIELD</p>
           </div>
         </div>
       </section>
