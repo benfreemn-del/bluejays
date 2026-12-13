@@ -161,7 +161,7 @@ export default function RequestForm() {
 
   async function submit() {
     if (!name.trim()) return setErr("What's your name?");
-    if (!phone.trim() && !email.trim()) return setErr("Leave a phone number or email so Dalton can reach you.");
+    if (!phone.trim() && !email.trim()) return setErr("Leave a phone number or email so I can reach you.");
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setErr("That email doesn't look right.");
     const bytes = photos.reduce((n, p) => n + p.file.size, 0);
     if (bytes > 4_000_000) return setErr(`Those photos are too big to send together. Remove one, or text them to ${BUSINESS.phoneDisplay}.`);
@@ -213,7 +213,7 @@ export default function RequestForm() {
       <div ref={topRef} className="ghn-panel scroll-mt-28 p-8 text-center sm:p-12">
         <CheckCircle size={60} weight="fill" className="mx-auto text-[var(--ghn-acid)]" />
         <p className="ghn-mono mt-5 text-[13px] tracking-[0.2em] text-[var(--ghn-acid)]">WORK ORDER {ticket} · RECEIVED</p>
-        <h3 className="ghn-display mt-3 text-[40px] leading-none text-white sm:text-[56px]">It&rsquo;s on Dalton&rsquo;s phone.</h3>
+        <h3 className="ghn-display mt-3 text-[40px] leading-none text-white sm:text-[56px]">It&rsquo;s on my phone.</h3>
         <p className="mx-auto mt-4 max-w-md text-[16px] leading-relaxed text-white/70">
           Your request{photos.length ? ` and ${photos.length} photo${photos.length > 1 ? "s" : ""}` : ""} went through. Expect a{" "}
           {contactBy === "Email" ? "reply by email" : contactBy === "Call" ? "call" : "text"} back. If you&rsquo;re down in the field,
@@ -314,7 +314,7 @@ export default function RequestForm() {
               <Field label="Fault codes on the display" className="mt-5">
                 <input className="ghn-input ghn-mono uppercase" value={codes} onChange={(e) => setCodes(e.target.value)} placeholder="SPN 3251 FMI 0, ECU 000102.04..." />
               </Field>
-              <Field label="Tell Dalton what's happening" className="mt-4">
+              <Field label="Tell me what's happening" className="mt-4">
                 <textarea
                   className="ghn-input min-h-[110px] resize-y"
                   value={details}
@@ -434,7 +434,7 @@ export default function RequestForm() {
                       ? `${gpsText} · ±${gps.acc} m`
                       : gpsState === "err"
                         ? "Couldn't get your location. Type directions below."
-                        : "Standing by the machine? One tap sends Dalton the exact spot."}
+                        : "Standing by the machine? One tap sends me the exact spot."}
                   </span>
                 </span>
               </button>
@@ -451,7 +451,7 @@ export default function RequestForm() {
 
           {step === 3 && (
             <div className="grid gap-4 sm:grid-cols-2">
-              <h3 className="ghn-display text-[30px] leading-none text-white sm:col-span-2 sm:text-[36px]">Who&rsquo;s Dalton calling?</h3>
+              <h3 className="ghn-display text-[30px] leading-none text-white sm:col-span-2 sm:text-[36px]">Who am I calling?</h3>
               <Field label="Your name *">
                 <input className="ghn-input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
               </Field>

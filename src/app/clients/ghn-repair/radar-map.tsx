@@ -19,7 +19,7 @@ const TOWNS: { name: string; lon: number; lat: number; dx?: number; dy?: number;
   { name: "Oakley", lon: -100.864, lat: 39.133, dx: -10, dy: 18, anchor: "end" },
   { name: "Tribune", lon: -101.753, lat: 38.47, dx: 10, dy: 4 },
   { name: "Leoti", lon: -101.358, lat: 38.48, dx: 10, dy: 4 },
-  { name: "Scott City", lon: -100.907, lat: 38.482, dx: -10, dy: -10, anchor: "end" },
+  { name: "Scott City", lon: -100.907, lat: 38.482, dx: 0, dy: 20, anchor: "middle" },
   { name: "Burlington", lon: -102.269, lat: 39.306, dx: 10, dy: 4 },
   { name: "Cheyenne Wells", lon: -102.353, lat: 38.821, dx: 10, dy: 16 },
 ];
