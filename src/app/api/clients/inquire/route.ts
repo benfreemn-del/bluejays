@@ -120,6 +120,21 @@ const SLUG_CONFIG: Record<
     clientEmail: "bluejaycontactme@gmail.com",
     emoji: "🔨",
   },
+  "honeybee-pizzeria": {
+    // Honey Bee Pizzeria & Grinders, Hoodsport WA (Laura). PREVIEW: Sunday
+    // pre-orders route to BlueJays until she signs, then flip clientEmail
+    // to Honeybeepizzeria@gmail.com (on their Facebook; confirm with her).
+    businessLabel: "Honey Bee Pizzeria (Hoodsport, WA) · Laura",
+    clientEmail: "bluejaycontactme@gmail.com",
+    emoji: "🐝",
+  },
+  "crowne-and-company": {
+    // Crowne & Company boutique (Laura). PREVIEW: routes to BlueJays until
+    // she signs, then flip clientEmail to hers.
+    businessLabel: "Crowne & Company boutique · Laura",
+    clientEmail: "bluejaycontactme@gmail.com",
+    emoji: "👑",
+  },
   "go-getters-junk-removal": {
     // Go Getter's Junk Removal LLC, Missoula MT. David Overbaugh's first
     // lead (2026-12-11). PREVIEW: routes to BlueJays until they sign,
