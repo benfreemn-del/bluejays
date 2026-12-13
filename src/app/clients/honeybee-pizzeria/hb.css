@@ -290,3 +290,6 @@
   .hb-list-form { grid-template-columns: 1fr; }
   .hb-list-form .hb-btn { width: 100%; }
 }
+
+/* Plan: value-add extras band */
+.pl-extras { background: #fbf3dd; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
