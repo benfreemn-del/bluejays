@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, Inter, JetBrains_Mono } from "next/font/google";
 import { ClientTrackingScripts } from "@/components/client-tracking-scripts";
 import "./ghn.css";
+import ScrollProgress from "./scroll-progress";
 
 /**
  * /clients/ghn-repair: GHN Repair LLC, mobile ag + diesel repair,
@@ -56,6 +57,7 @@ export const viewport: Viewport = { themeColor: "#0b0d0a" };
 export default function GhnLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={`ghn-root ${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}>
+      <ScrollProgress />
       <style
         dangerouslySetInnerHTML={{
           __html: `
