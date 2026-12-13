@@ -1,5 +1,9 @@
 import Script from "next/script";
 import { getTrackingConfig } from "@/lib/client-tracking";
+import { ClientPageBeacon } from "@/components/client-page-beacon";
+
+// These two run their own page-view beacons already.
+const OWN_BEACON = new Set(["meyer-electric", "zenith-sports"]);
 
 /**
  * <ClientTrackingScripts slug="zenith-sports" /> — drops in the
@@ -18,6 +22,9 @@ export function ClientTrackingScripts({ slug }: { slug: string }) {
   const cfg = getTrackingConfig(slug);
   return (
     <>
+      {/* First-party page views for the quarterly site report. */}
+      {!OWN_BEACON.has(slug) && <ClientPageBeacon slug={slug} />}
+
       {/* Microsoft Clarity — free heatmaps + session recordings.
           Identifier is the project id from clarity.microsoft.com. */}
       {cfg.clarityId && (

@@ -163,3 +163,15 @@ const CLIENT_SITES: Record<string, ClientSite> = {
 export function clientSiteFor(slug: string): ClientSite {
   return CLIENT_SITES[slug] ?? { kind: "none" };
 }
+
+/** True when the slug is a client site we know about (page-view beacon gate). */
+export function isKnownClientSlug(slug: string): boolean {
+  return Object.prototype.hasOwnProperty.call(CLIENT_SITES, slug);
+}
+
+/** Absolute public URL for a client's site, or null when none is set. */
+export function clientSiteAbsoluteUrl(slug: string): string | null {
+  const site = clientSiteFor(slug);
+  if (site.kind === "none") return null;
+  return site.href.startsWith("http") ? site.href : `https://bluejayportfolio.com${site.href}`;
+}
