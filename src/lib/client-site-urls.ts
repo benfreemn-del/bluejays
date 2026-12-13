@@ -111,6 +111,13 @@ const CLIENT_SITES: Record<string, ClientSite> = {
     kind: "internal",
     href: "/clients/crone-and-co",
   },
+  // GHN Repair LLC, Sharon Springs KS (Dalton Richards, Ben's family).
+  // Free preview 2026-12-12: mobile ag repair, service request with
+  // photos + fault codes + GPS pin (-> /api/clients/ghn-repair/request).
+  "ghn-repair": {
+    kind: "internal",
+    href: "/clients/ghn-repair",
+  },
   // WAYS Executive Sedan — luxury chauffeur service.
   "ways-executive-sedan": {
     kind: "internal",

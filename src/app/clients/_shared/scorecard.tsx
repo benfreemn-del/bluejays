@@ -57,7 +57,7 @@ export default function Scorecard({
   howScored: string;
   whyHeading: string;
   ctaLabel: string;
-  planHref: string;
+  planHref?: string;
 }) {
   const sorted = [...rows].sort((a, b) => total(b) - total(a));
   const ours = rows.find((r) => r.ours)!;
@@ -235,7 +235,9 @@ export default function Scorecard({
         <div className="mt-12 flex flex-col items-center gap-4 text-center">
           <div className="flex flex-wrap justify-center gap-3">
             <a href={backHref} className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-[18px] font-bold" style={{ background: t.dark, color: "#fff" }}>{ctaLabel}</a>
-            <a href={planHref} className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-[18px] font-bold ring-2" style={{ color: t.dark, boxShadow: `inset 0 0 0 2px ${t.dark}` }}>The plan + what we&rsquo;ll do</a>
+            {planHref && (
+              <a href={planHref} className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-[18px] font-bold ring-2" style={{ color: t.dark, boxShadow: `inset 0 0 0 2px ${t.dark}` }}>The plan + what we&rsquo;ll do</a>
+            )}
           </div>
           <a href="https://bluejayportfolio.com" className="inline-flex items-center gap-2 text-[13px] text-black/50 hover:text-black"><BluejayLogo size={16} /> Scorecard by BlueJays</a>
         </div>
