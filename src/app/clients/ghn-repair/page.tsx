@@ -69,8 +69,8 @@ export default function GhnHome() {
               <span className="block text-[var(--ghn-acid)]">The shop comes to you.</span>
             </h1>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/80 sm:text-[19px]">
-              {BUSINESS.years} years as a John Deere technician, now on his own with a service truck that comes to you. Honest prices, and
-              quality is the standard.
+              {BUSINESS.years} years as a John Deere technician and a service truck that comes to you. Honest prices, and quality is
+              the standard.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#request" className="ghn-btn">
@@ -84,7 +84,7 @@ export default function GhnHome() {
           </div>
           <div className="mx-auto w-full max-w-[460px] lg:mx-0 lg:justify-self-end">
             <DiagScreen />
-            <p className="ghn-mono mt-5 text-center text-[11px] tracking-[0.16em] text-white/40">REAL JOBS FROM DALTON&rsquo;S FACEBOOK</p>
+            <p className="ghn-mono mt-5 text-center text-[11px] tracking-[0.16em] text-white/40">REAL JOBS FROM THE FIELD</p>
           </div>
         </div>
       </section>
@@ -113,7 +113,7 @@ export default function GhnHome() {
             { big: `${BUSINESS.years} yrs`, small: "as a John Deere technician" },
             { big: "6", small: "credentials, Master Tech to Mac AC" },
             { big: "$350", small: "inspections start here" },
-            { big: "4K", small: "follow his work on Facebook" },
+            { big: "4K", small: "follow the work on Facebook" },
           ].map((g) => (
             <div key={g.small} className="p-4 sm:p-6">
               <p className="ghn-display text-[48px] leading-none text-[var(--ghn-acid)] sm:text-[64px]">{g.big}</p>
@@ -130,8 +130,8 @@ export default function GhnHome() {
         <ol className="mt-12 grid gap-4 md:grid-cols-3">
           {[
             { n: "01", icon: ClipboardText, t: "Send the request", b: "The machine, what it's doing, the codes on the display, a few photos and a GPS pin. All from your phone, standing next to it." },
-            { n: "02", icon: ChatText, t: "Dalton gets back to you", b: "With your photos and codes in hand, the first call can be about the fix, not twenty questions." },
-            { n: "03", icon: Truck, t: "The truck rolls out", b: "His service truck, a diagnostics laptop and 13 years of experience, right to the machine." },
+            { n: "02", icon: ChatText, t: "I get back to you", b: "With your photos and codes in hand, the first call can be about the fix, not twenty questions." },
+            { n: "03", icon: Truck, t: "The truck rolls out", b: "My service truck, a diagnostics laptop and 13 years of experience, right to the machine." },
           ].map((s) => (
             <li key={s.n} className="ghn-panel relative p-7">
               <span className="ghn-display absolute right-6 top-4 text-[64px] leading-none text-white/[0.06]">{s.n}</span>
@@ -148,9 +148,9 @@ export default function GhnHome() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="max-w-3xl">
             <p className="ghn-mono text-[12px] tracking-[0.2em] text-[var(--ghn-acid)]">SERVICE REQUEST</p>
-            <h2 className="ghn-display mt-3 text-[48px] leading-[0.9] text-white sm:text-[68px]">Tell Dalton what broke.</h2>
+            <h2 className="ghn-display mt-3 text-[48px] leading-[0.9] text-white sm:text-[68px]">Tell me what broke.</h2>
             <p className="mt-4 text-[17px] leading-relaxed text-white/70">
-              The more he knows before he calls, the faster you&rsquo;re running. Your work order builds on the right as you go.
+              The more I know before I call, the faster you&rsquo;re running. Your work order builds on the right as you go.
             </p>
           </div>
           <div className="mt-10">
@@ -161,8 +161,8 @@ export default function GhnHome() {
 
       {/* ── What he works on ── */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24">
-        <p className="ghn-mono text-[12px] tracking-[0.2em] text-[var(--ghn-acid)]">WHAT HE WORKS ON</p>
-        <h2 className="ghn-display mt-3 max-w-3xl text-[48px] leading-[0.9] text-white sm:text-[68px]">If it runs a field, he can fix it.</h2>
+        <p className="ghn-mono text-[12px] tracking-[0.2em] text-[var(--ghn-acid)]">WHAT I WORK ON</p>
+        <h2 className="ghn-display mt-3 max-w-3xl text-[48px] leading-[0.9] text-white sm:text-[68px]">If it runs a field, I can fix it.</h2>
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {WORK.map((w) => (
             <article key={w.title} className="group relative min-h-[320px] overflow-hidden rounded-[22px] ring-1 ring-white/10">
@@ -320,7 +320,7 @@ export default function GhnHome() {
           <div>
             <img src={`${A}/logo.png`} alt="GHN Repair LLC" className="w-[170px]" />
             <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-white/55">
-              Mobile ag and diesel repair. Owned and run by Dalton Richards, {BUSINESS.town}.
+              Mobile ag and diesel repair out of {BUSINESS.town}. Dalton Richards, owner.
             </p>
           </div>
           <div>

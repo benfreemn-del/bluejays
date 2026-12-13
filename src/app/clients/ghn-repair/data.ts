@@ -59,13 +59,13 @@ export type LogEntry = {
 export const FIELD_LOG: LogEntry[] = [
   { machine: "8R 370", kind: "Tractor", code: "DEF HEADER COMMUNICATION MISSING", fix: "Put a new header in and got it going. A little cold, but kept everybody moving." },
   { machine: "8345R", kind: "Tractor", code: "IVT FAULTS · DROPPING TO NEUTRAL", fix: "Several codes and the tractor kept going to neutral. Wire work and a calibration fixed it." },
-  { machine: "S670", kind: "Combine", code: "LOW VOLTAGE · ALL CONTROLLERS", fix: "Traced it to the wiring. He has fixed this exact problem plenty of times." },
+  { machine: "S670", kind: "Combine", code: "LOW VOLTAGE · ALL CONTROLLERS", fix: "Traced it to the wiring. I've fixed this exact problem plenty of times." },
   { machine: "9670 STS", kind: "Combine", code: "CHAIN JUMPED A HALF LINK", fix: "An 11/16 socket, a roll-over and a straightened chain. Back in the field." },
-  { machine: "S770", kind: "Combine", code: "MAJOR LEAK", fix: "First time he had seen a leak like it. Changed it all out and got it back in the field." },
+  { machine: "S770", kind: "Combine", code: "MAJOR LEAK", fix: "First time I'd seen a leak like it. Changed it all out and got it back in the field." },
   { machine: "S670", kind: "Combine", code: "REVERSER NUT KEEPS LOOSENING", fix: "Found stripped splines in the inner sheave, so the belt kept working loose." },
   { machine: "9770 STS", kind: "Combine", code: "BACK STRAP BROKEN", fix: "The adjustment bar broke and knocked the sheave out of adjustment. Fixed up and back going." },
   { machine: "H561", kind: "Hoe drill", code: "COMMUNICATION + POWER CODES", fix: "Tons of codes on a Sunday. Sorted out and seeding again." },
-  { machine: "624K", kind: "Loader", code: "PRE-PURCHASE INSPECTION", fix: "Inspected before his customer bought it at auction for a great price. Found the AC and heater issue first." },
+  { machine: "624K", kind: "Loader", code: "PRE-PURCHASE INSPECTION", fix: "Inspected it before my customer bought it at auction for a great price. Found the AC and heater issue first." },
   { machine: "S680", kind: "Combine", code: "HVAC RUNAROUND", fix: "Only info codes on the CAN, every controller talking. Chased it down anyway." },
 ];
 

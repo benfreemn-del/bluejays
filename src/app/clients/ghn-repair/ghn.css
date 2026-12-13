@@ -263,3 +263,28 @@
     animation: none;
   }
 }
+
+/* Scrollbar in his colors: acid green fading to white, on the ink track.
+   Scoped with :has() so it only applies while a GHN page is on screen. */
+/* Chrome ignores ::-webkit-scrollbar whenever scrollbar-color is set, so
+   only hand the solid fallback to browsers without it (Firefox). */
+@supports not selector(::-webkit-scrollbar) {
+  html:has(.ghn-root) {
+    scrollbar-color: #8fe04e #0b0d0a;
+  }
+}
+html:has(.ghn-root)::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+html:has(.ghn-root)::-webkit-scrollbar-track {
+  background: #0b0d0a;
+}
+html:has(.ghn-root)::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8fe04e 0%, #c9f0a6 55%, #ffffff 100%);
+  border: 3px solid #0b0d0a;
+  border-radius: 999px;
+}
+html:has(.ghn-root)::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a6f064 0%, #dcf7c4 55%, #ffffff 100%);
+}
