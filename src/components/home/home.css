@@ -206,6 +206,22 @@ a.bj-work-card:hover .bj-work-shot { transform: translateY(-4px); box-shadow: 0 
 .bj-contact-card dd a:hover { color: var(--blue); }
 @media (max-width: 860px) { .bj-about { grid-template-columns: 1fr; gap: 32px; } .bj-contact-card { position: static; } }
 
+/* Team: both of us (2026-12-12) */
+.bj-team-lede { margin: 8px 0 36px; max-width: 40em; }
+.bj-team { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.bj-person { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+.bj-person-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 22%; display: block; }
+.bj-person-body { padding: 26px 26px 28px; display: flex; flex-direction: column; flex: 1; }
+.bj-person-name { font-family: var(--font-display), Georgia, serif; font-size: 1.6rem; font-weight: 600; margin: 0 0 14px; color: var(--ink); }
+.bj-person .bj-about-copy { margin: 0 0 18px; }
+.bj-person-dl { margin: 0 0 22px; display: grid; gap: 10px; }
+.bj-person-dl div { border-top: 1px solid var(--line); padding-top: 10px; }
+.bj-person-dl dt { font-size: 0.8rem; color: var(--muted); margin: 0 0 2px; }
+.bj-person-dl dd { margin: 0; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.bj-person-dl dd a:hover { color: var(--blue); }
+.bj-person .bj-btn { margin-top: auto; align-self: flex-start; }
+@media (max-width: 860px) { .bj-team { grid-template-columns: 1fr; } }
+
 /* FAQ */
 .bj-faq-wrap { max-width: 860px; }
 .bj-faq details { border-bottom: 1px solid var(--line); padding: 4px 0; }

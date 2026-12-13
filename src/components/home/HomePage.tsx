@@ -8,8 +8,9 @@ import { BUNDLE, REP, REP_EMAIL, REVIEW_HREF, SERVICES, smsHref, telHref } from 
 
 /* Homepage, repositioned 2026-12-06: licensing + logo + website for local
    small businesses. Redesigned 2026-12-10 around David, the sales
-   partner who hands this URL out: David is the person you call. The designer stays
-   behind the curtain and Ben is not named anywhere on this page (Ben 2026-12-10).
+   partner who hands this URL out: David is the person you call.
+   Ben 2026-12-12: "I want it to show both of us": the About section now
+   introduces both David (your contact) and Ben (designer), photos and info.
    Websites lead (Ben 2026-12-10: digital presence is the #1 thing).
    Server-rendered, no client JS. Styles scoped under .bj-home (see home.css). */
 
@@ -51,7 +52,7 @@ const FAQS = [
   { q: "Do I own my website, domain and logo?", a: "Yes. The domain is registered in your name, the logo files are yours, and the site is built so it can move anywhere. No hostage situations." },
   { q: "What does it cost after launch?", a: "The website is $997 one-time, which includes domain registration and hosting setup, then $29 a month after year one for hosting and small updates. Licensing and logos are one-time. State fees are passed through at cost." },
   { q: "How fast is it?", a: "Most websites go live in 1 to 2 weeks. A full Open for Business setup takes about two weeks, depending on how fast the state processes your filing." },
-  { q: "Who actually does the work?", a: "We are a two man team. David is the person you talk to, start to finish, and he works with our designer on every license, logo and site. No account managers, no call centers, no handoffs." },
+  { q: "Who actually does the work?", a: "We are a two man team. David is the person you talk to, start to finish, and Ben designs and builds every license filing, logo and site himself. No account managers, no call centers, no handoffs." },
   { q: "Do you only work in one state?", a: "No. Websites, logos and business licensing, anywhere in the USA. We work by text, phone and email." },
 ];
 
@@ -77,14 +78,49 @@ function Check() {
   );
 }
 
+// Both of us on the page (Ben 2026-12-12). Ben's bio is his own words from the
+// pre-12/10 homepage.
+const TEAM = [
+  {
+    name: "David",
+    fullName: "David Overbaugh",
+    role: "Your contact",
+    photo: "/home/dave.webp",
+    alt: "David Overbaugh with his wife",
+    w: 1200,
+    h: 1500,
+    phone: "(406) 203-6414",
+    email: "david@bluejayportfolio.com",
+    textBody: "Hi David, I'd like to talk about my business.",
+    bio: [
+      "I live with my wife and our little one. I keep meeting great small business owners with no website, an old logo, or paperwork they have been meaning to file for two years.",
+      "You talk to me. I look at what you have, tell you what you need and what you can skip, and give you a price on the spot.",
+    ],
+  },
+  {
+    name: "Ben",
+    fullName: "Ben Freeman",
+    role: "Designer and builder",
+    photo: "/home/ben.webp",
+    alt: "Ben Freeman with his wife",
+    w: 900,
+    h: 1349,
+    phone: "(253) 886-3753",
+    email: "ben@bluejayportfolio.com",
+    textBody: "Hi Ben, I'd like to talk about my business.",
+    bio: [
+      "I live in Quilcene with my wife. I started BlueJays because I kept meeting great local business owners with no website, an old logo, or paperwork they had been meaning to file for two years.",
+      "I answer my own email, I build your site myself, and I will tell you when you do not need something. I have formed and licensed my own businesses here in Washington, so I know exactly where the paperwork gets stuck.",
+    ],
+  },
+];
+
 export default function HomePage() {
-  // Only quotes that do not name the builder (the site is David's; Ben stays behind the curtain).
-  // Ben 2026-12-11: four written quotes, no video. The site is David's, so the
-  // owner's first name in two quotes is shown as [BlueJays], in brackets, the
-  // way an editor marks a substitution. The words are otherwise the client's.
+  // Ben 2026-12-11: four written quotes, no video. Since 12/12 Ben is on the
+  // page too, so quotes keep his name as the client wrote it.
   const quotes = TESTIMONIALS.slice(0, 4).map((t) => ({
     ...t,
-    quote: t.quote.replace(/^Hi, this is Luke with Pine & Particle\. /, "").replace(/\bBen with BlueJays\b/, "BlueJays").replace(/\bBen\b/g, "[BlueJays]").replace(/\bhim\b/g, "them").replace(/\bHe did\b/, "They did").replace(/\bhe made\b/, "they made").replace(/\s+—\s+/g, ", "),
+    quote: t.quote.replace(/^Hi, this is Luke with Pine & Particle\. /, "").replace(/\s+—\s+/g, ", "),
   }));
   const text = REP.phone ? smsHref(REP.phone) : REVIEW_HREF;
   return (
@@ -313,30 +349,33 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── About ── */}
+        {/* ── About: both of us (Ben 2026-12-12) ── */}
         <section id="about" className="bj-section bj-jay bj-jay-l bj-jay-low">
-          <div className="bj-wrap bj-about">
-            <div>
-              <p className="bj-kicker">Who you are working with</p>
-              <h2 className="bj-h2">Hi, I&apos;m {REP.name}.</h2>
-              <div className="bj-about-copy">
-                <p>I live with my wife and our little one. I spend my week around working people, and I keep meeting great small business owners with no website, an old logo, or paperwork they have been meaning to file for two years.</p>
-                <p>That is what BlueJays fixes. You talk to me. I come look at what you have, tell you what you need and what you can skip, and give you a price on the spot. No account managers, no runaround.</p>
-                <p>We are a two man team. I will work with our designer to bring your vision to life while prioritizing what gets you business. You never have to chase anyone. You talk to me.</p>
-              </div>
-              <a href={text} className="bj-btn">Text {REP.name} <Arrow /></a>
+          <div className="bj-wrap">
+            <p className="bj-kicker">Who you are working with</p>
+            <h2 className="bj-h2">Two people. No runaround.</h2>
+            <p className="bj-lede bj-team-lede">David is who you talk to. Ben designs and builds it. Text either of us.</p>
+            <div className="bj-team">
+              {TEAM.map((m) => (
+                <article key={m.name} className="bj-person">
+                  <Image src={m.photo} alt={m.alt} width={m.w} height={m.h} sizes="(max-width: 860px) 92vw, 30vw" className="bj-person-photo" />
+                  <div className="bj-person-body">
+                    <p className="bj-contact-k">{m.role}</p>
+                    <h3 className="bj-person-name">{m.fullName}</h3>
+                    <div className="bj-about-copy">
+                      {m.bio.map((para) => (
+                        <p key={para.slice(0, 24)}>{para}</p>
+                      ))}
+                    </div>
+                    <dl className="bj-person-dl">
+                      <div><dt>Text or call</dt><dd><a href={telHref(m.phone)}>{m.phone}</a></dd></div>
+                      <div><dt>Email</dt><dd><a href={`mailto:${m.email}`}>{m.email}</a></dd></div>
+                    </dl>
+                    <a href={smsHref(m.phone, m.textBody)} className="bj-btn">Text {m.name} <Arrow /></a>
+                  </div>
+                </article>
+              ))}
             </div>
-            <aside className="bj-contact-card" aria-label="How to reach David">
-              <p className="bj-contact-k">Reach {REP.name}</p>
-              <dl>
-                {REP.phone && (
-                  <div><dt>Text or call</dt><dd><a href={telHref(REP.phone)}>{REP.phone}</a></dd></div>
-                )}
-                <div><dt>Email</dt><dd><a href={`mailto:${REP_EMAIL}`}>{REP_EMAIL}</a></dd></div>
-                <div><dt>What to send</dt><dd>Your business name and what you do. A photo of your truck, shop or old card helps.</dd></div>
-                <div><dt>Where</dt><dd>Any state. We work by text, phone and email.</dd></div>
-              </dl>
-            </aside>
           </div>
         </section>
 
@@ -388,7 +427,7 @@ export default function HomePage() {
             <BluejayLogoCircle size={28} />
             <span>BlueJays</span>
           </Link>
-          <p>Websites, logos and business licensing. Talk to {REP.name}. Any state.</p>
+          <p>Websites, logos and business licensing. Talk to David or Ben. Any state.</p>
           <nav aria-label="Footer">
             <Link href="/partners/apply">Partners</Link>
             <Link href="/privacy">Privacy</Link>
