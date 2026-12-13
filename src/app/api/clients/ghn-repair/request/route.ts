@@ -22,9 +22,9 @@ export const runtime = "nodejs";
 export const maxDuration = 30;
 
 const SLUG = "ghn-repair";
-// Preview: requests land in BlueJays' inbox. Flip to ghnrepair@gmail.com
-// the day Dalton says go.
-const CLIENT_EMAIL = "bluejaycontactme@gmail.com";
+// Work orders go straight to Dalton (connected 2026-12-12, Ben's go).
+// Ben still gets his own copy + SMS ping below.
+const CLIENT_EMAIL = "ghnrepair@gmail.com";
 const LABEL = "GHN Repair LLC (Sharon Springs, KS) · Dalton";
 const BUCKET = "client-uploads";
 const MAX_PHOTOS = 6;
@@ -150,11 +150,10 @@ export async function POST(request: NextRequest) {
     photoUrls.length ? `Photos (${photoUrls.length}):` : "Photos: none sent",
     ...photoUrls.map((u, i) => `  ${i + 1}. ${u}`),
     photoNote ? `  ⚠ ${photoNote}` : null,
-    "",
-    `Forward to client: ${CLIENT_EMAIL}`,
   ]
     .filter((l) => l !== null)
     .join("\n");
+  const ownerCard = `${card}\n\nSent to Dalton at: ${CLIENT_EMAIL}`;
 
   let leadId: string | null = null;
   if (isSupabaseConfigured()) {
@@ -181,13 +180,66 @@ export async function POST(request: NextRequest) {
       to: CLIENT_EMAIL,
       subject,
       body: card,
+      html: workOrderHtml({ ...f, name, phone, email, unit, mapsLink, down, photoUrls, photoNote }),
+      replyTo: email || undefined,
       fromName: "GHN Repair Website",
       clientSlug: SLUG,
       alertContext: `🔧 GHN Repair request forward (lead ${leadId ?? "unsaved"})`,
     }),
-    sendOwnerEmail({ subject: `🔧 ${LABEL} · ${name}`, body: card, clientSlug: SLUG }),
+    sendOwnerEmail({ subject: `🔧 ${LABEL} · ${name}`, body: ownerCard, clientSlug: SLUG }),
     sendOwnerAlert(`${down ? "🚨" : "🔧"} GHN Repair request\n${name} · ${phone || email}\n${f.urgency || "no priority"} · ${photoUrls.length} photo(s)`, { clientSlug: SLUG }),
   ]);
 
   return NextResponse.json({ ok: true, leadId, photos: photoUrls.length });
+}
+
+// ── The work order email Dalton gets (inline styles only: Gmail strips <style>) ──
+const esc = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const digits = (v: string) => v.replace(/[^\d+]/g, "");
+
+function workOrderHtml(w: {
+  ticket: string; name: string; farm: string; phone: string; email: string; contact_by: string;
+  machine: string; unit: string; hours: string; serial: string;
+  urgency: string; symptoms: string; codes: string; details: string;
+  sitting: string; gps: string; mapsLink: string; directions: string; town: string;
+  down: boolean; photoUrls: string[]; photoNote: string;
+}) {
+  const row = (label: string, v: string, mono = false) =>
+    v
+      ? `<tr><td style="padding:7px 0;border-bottom:1px dashed #d6cfbf;width:120px;vertical-align:top;font:600 11px/1.4 Consolas,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#7a7466">${label}</td><td style="padding:7px 0;border-bottom:1px dashed #d6cfbf;font:${mono ? "600 14px/1.45 Consolas,Menlo,monospace" : "15px/1.45 Arial,Helvetica,sans-serif"};color:#14160f">${esc(v).replace(/\n/g, "<br>")}</td></tr>`
+      : "";
+  const section = (title: string, rows: string) =>
+    rows ? `<div style="margin:18px 0 4px;font:700 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#3f7d1c">${title}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${rows}</table>` : "";
+  const btn = (href: string, label: string, dark = false) =>
+    `<a href="${esc(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:12px 18px;border-radius:8px;background:${dark ? "#14160f" : "#8fe04e"};color:${dark ? "#ece7da" : "#0b0d0a"};font:700 15px/1 Arial,Helvetica,sans-serif;text-decoration:none">${label}</a>`;
+  const tel = digits(w.phone);
+  const buttons = [
+    tel ? btn(`tel:${tel}`, `Call ${esc(w.name.split(" ")[0])}`) : "",
+    tel ? btn(`sms:${tel}`, "Text back", true) : "",
+    w.email ? btn(`mailto:${w.email}?subject=${encodeURIComponent(`GHN Repair ${w.ticket || "work order"}`)}`, "Email back", true) : "",
+    w.mapsLink ? btn(w.mapsLink, "Open the pin in Maps", true) : "",
+  ].join("");
+  const photos = w.photoUrls.length
+    ? `<div style="margin:18px 0 6px;font:700 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#3f7d1c">Photos (${w.photoUrls.length}) · tap to open full size</div>` +
+      w.photoUrls.map((u) => `<a href="${esc(u)}"><img src="${esc(u)}" width="160" alt="Customer photo" style="width:160px;height:auto;margin:0 6px 6px 0;border-radius:6px;border:1px solid #d6cfbf"></a>`).join("")
+    : "";
+  return `<div style="background:#0b0d0a;padding:20px 12px">
+<div style="max-width:600px;margin:0 auto">
+  <div style="padding:0 4px 12px;font:800 13px/1 Arial,Helvetica,sans-serif;letter-spacing:.2em;color:#8fe04e">GHN REPAIR LLC · WORK ORDER</div>
+  ${w.down ? `<div style="background:#e5483b;color:#fff;padding:12px 16px;border-radius:10px 10px 0 0;font:800 16px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.04em">🚨 DOWN IN THE FIELD. The machine is stopped.</div>` : ""}
+  <div style="background:#f4efe3;border-radius:${w.down ? "0 0 10px 10px" : "10px"};padding:20px 20px 16px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td style="font:800 22px/1.2 Arial,Helvetica,sans-serif;color:#14160f">${esc(w.name)}${w.farm ? `<div style="font:15px/1.4 Arial,Helvetica,sans-serif;color:#5a5548">${esc(w.farm)}</div>` : ""}</td>
+      <td align="right" style="font:700 13px/1.3 Consolas,Menlo,monospace;color:#7a7466;white-space:nowrap">${esc(w.ticket || "")}</td>
+    </tr></table>
+    <div style="margin:6px 0 14px;font:15px/1.5 Arial,Helvetica,sans-serif;color:#14160f">${[w.phone && esc(w.phone), w.email && esc(w.email), w.contact_by && `prefers ${esc(w.contact_by.toLowerCase())}`].filter(Boolean).join(" · ")}</div>
+    ${buttons}
+    ${section("The machine", row("Type", w.machine) + row("Unit", w.unit) + row("Hours", w.hours) + row("Serial / PIN", w.serial, true))}
+    ${section("The problem", row("Priority", w.urgency) + row("Symptoms", w.symptoms) + row("Fault codes", w.codes, true) + row("Details", w.details))}
+    ${section("Where it is", row("Sitting", w.sitting) + row("GPS pin", w.gps, true) + row("Directions", w.directions) + row("Nearest town", w.town))}
+    ${photos}
+    ${w.photoNote ? `<div style="margin-top:10px;font:14px/1.45 Arial,Helvetica,sans-serif;color:#a5331f">⚠ ${esc(w.photoNote)}</div>` : ""}
+  </div>
+  <div style="padding:12px 4px 0;font:12px/1.5 Arial,Helvetica,sans-serif;color:#8d8879">From the service request form on your website. Hit Reply to answer ${w.email ? "the customer directly" : "(no customer email was left, so call or text them)"}.</div>
+</div></div>`;
 }
