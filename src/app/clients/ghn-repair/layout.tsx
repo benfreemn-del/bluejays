@@ -59,10 +59,16 @@ export default function GhnLayout({ children }: { children: React.ReactNode }) {
       <style
         dangerouslySetInnerHTML={{
           __html: `
-            html { background: #0b0d0a; scrollbar-color: #8fe04e #0b0d0a; scrollbar-width: thin; scroll-behavior: smooth; }
-            ::-webkit-scrollbar { width: 12px; }
+            html { background: #0b0d0a; scroll-behavior: smooth; }
+            /* Green fading to white. Chrome ignores ::-webkit-scrollbar when
+               scrollbar-color is set, so that is Firefox-only (solid green). */
+            @supports not selector(::-webkit-scrollbar) {
+              html { scrollbar-color: #8fe04e #0b0d0a; scrollbar-width: thin; }
+            }
+            ::-webkit-scrollbar { width: 12px; height: 12px; }
             ::-webkit-scrollbar-track { background: #0b0d0a; }
-            ::-webkit-scrollbar-thumb { background: #8fe04e; border-radius: 6px; border: 3px solid #0b0d0a; }
+            ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #8fe04e 0%, #c9f0a6 55%, #ffffff 100%); border-radius: 999px; border: 3px solid #0b0d0a; }
+            ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #a6f064 0%, #dcf7c4 55%, #ffffff 100%); }
           `,
         }}
       />
