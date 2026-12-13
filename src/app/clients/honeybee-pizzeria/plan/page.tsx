@@ -65,6 +65,21 @@ const MOVES_CRONE = [
   ["Share customers with Honey Bee", "A small card at the pizza counter for the shop, and the reverse. Same owner, two reasons to stop."],
 ] as const;
 
+/** Value-adds Ben approved 2026-12-12 ("Add all of them"), included in the one price. */
+const EXTRAS_A = [
+  ["Review QR cards for both counters", "\"Loved it? Review us.\" Crone & Co has one review and Honey Bee has 170. A card by the register is the fastest way to grow both."],
+  ["Printed menus and a window QR sticker", "A clean printed menu for the counter, and a sticker in the window so people walking by can pull up the full menu on their phone."],
+  ["A one-tap \"Rolls are on\" email", "A ready-made Saturday email for the Rolls List. Change the date, hit send, done."],
+  ["Gift cards on both sites", "Easy money at the holidays. Someone buys a gift card online and the person they give it to walks in."],
+] as const;
+
+const EXTRAS_B = [
+  ["A Honey Bee + Crone & Co deal", "Something like \"Show your Crone & Co receipt, get a free cinnamon roll.\" Every shopper becomes a pizza customer, and the reverse."],
+  ["Event pages", "A sip-and-shop at Crone & Co or a pizza night at Honey Bee gets its own page you can share."],
+  ["A photo refresh every quarter", "Text us new photos of the food and the shop, and we swap them in so both sites always look current."],
+  ["Every listing claimed and cleaned up", "Yelp, Apple Maps, Bing and MapQuest for both businesses, plus retiring the old \"Honeybee Drive-In\" listing at your address."],
+] as const;
+
 function Tick() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" className="pl-tick">
@@ -166,6 +181,18 @@ export default function PlanPage() {
               <h3 className="pl-h3 pl-h3-both">For both</h3>
               <DoList items={DO_BOTH} />
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="pl-section pl-extras">
+        <div className="hb-wrap">
+          <p className="hb-kicker">Included in the same price</p>
+          <h2 className="hb-h2">A few extras, on the house</h2>
+          <p className="hb-section-lede">Small things that bring people back, and send them from one of your businesses to the other.</p>
+          <div className="pl-cols">
+            <div className="pl-col"><DoList items={EXTRAS_A} /></div>
+            <div className="pl-col"><DoList items={EXTRAS_B} /></div>
           </div>
         </div>
       </section>
