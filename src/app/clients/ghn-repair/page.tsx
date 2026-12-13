@@ -62,7 +62,7 @@ export default function GhnHome() {
           <div>
             <p className="ghn-mono inline-flex items-center gap-2 rounded-full border border-[var(--ghn-acid)]/40 bg-black/40 px-3 py-1.5 text-[11px] tracking-[0.18em] text-[var(--ghn-acid)] sm:text-[12px]">
               <span className="ghn-blink inline-block h-2 w-2 rounded-full bg-[var(--ghn-acid)]" />
-              MOBILE AG + DIESEL REPAIR · SHARON SPRINGS, KS
+              MOBILE AG + DIESEL REPAIR<span className="hidden sm:inline"> · SHARON SPRINGS, KS</span>
             </p>
             <h1 className="ghn-display mt-6 text-[58px] leading-[0.86] text-white sm:text-[88px] lg:text-[104px]">
               Down in the field?
@@ -84,7 +84,7 @@ export default function GhnHome() {
           </div>
           <div className="mx-auto w-full max-w-[460px] lg:mx-0 lg:justify-self-end">
             <DiagScreen />
-            <p className="ghn-mono mt-5 text-center text-[11px] tracking-[0.16em] text-white/40">REAL JOBS FROM THE FIELD</p>
+            <p className="ghn-mono mt-5 text-center text-[11px] tracking-[0.16em] text-white/65">REAL JOBS FROM THE FIELD</p>
           </div>
         </div>
       </section>
@@ -252,7 +252,7 @@ export default function GhnHome() {
             { src: `${A}/photos/night-monitor.jpg`, alt: "In-cab display, working at night" },
             { src: `${A}/photos/clutch-pack.jpg`, alt: "Worn clutch pack on the bench" },
           ].map((p) => (
-            <img key={p.src} src={p.src} alt={p.alt} className="aspect-[3/4] w-full rounded-2xl object-cover ring-1 ring-white/10" />
+            <img key={p.src} src={p.src} alt={p.alt} className="aspect-square w-full rounded-2xl object-cover ring-1 ring-white/10 sm:aspect-[4/3]" />
           ))}
         </div>
       </section>
