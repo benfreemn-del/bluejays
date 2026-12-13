@@ -7,6 +7,7 @@ import { sendEmail } from "@/lib/email-sender";
 import {
   getRenewal30DayEmail,
   getRenewal7DayEmail,
+  getCarePlanStartEmail,
 } from "@/lib/email-templates";
 import { queueEmailRetry } from "@/lib/email-retry-queue";
 import { logHeartbeat } from "@/lib/cron-heartbeat";
@@ -86,10 +87,15 @@ export async function POST(request: NextRequest) {
     let startingAfter: string | undefined = undefined;
     const PAGE = 100;
 
+    // Two passes (Ben 2026-12-12): "trialing" is the year-1 care plan whose
+    // FIRST $29 charge is coming; "active" covers annual renewals. The old
+    // single "active" pass never saw a care plan before its first charge.
+    for (const status of ["trialing", "active"] as const) {
+    startingAfter = undefined;
     // Safety rail: cap at 50K iterations.
     for (let i = 0; i < 500; i += 1) {
       const params: Stripe.SubscriptionListParams = {
-        status: "active",
+        status,
         limit: PAGE,
         ...(startingAfter ? { starting_after: startingAfter } : {}),
       };
@@ -108,6 +114,7 @@ export async function POST(request: NextRequest) {
       if (!page.has_more) break;
       startingAfter = page.data[page.data.length - 1]?.id;
       if (!startingAfter) break;
+    }
     }
 
     console.log(
@@ -152,10 +159,22 @@ async function processSubscription(sub: Stripe.Subscription): Promise<{
     ?.prospectId;
   if (!prospectId) return result;
 
-  // Stripe's TypeScript types lag the real API on this field; current_period_end
-  // exists on every active subscription. Type-cast accordingly.
-  const periodEndUnix = (sub as unknown as { current_period_end?: number })
-    .current_period_end;
+  // Monthly subs (care plan after year 1, upsells, the 3x$349 installments)
+  // would land in the 30-day window right after every charge. Remind only
+  // before a first charge (trial ending) or an annual renewal.
+  const isTrialing = sub.status === "trialing";
+  const interval = sub.items?.data?.[0]?.price?.recurring?.interval;
+  if (!isTrialing && interval !== "year") return result;
+
+  // Newer Stripe API versions moved current_period_end onto the items;
+  // reading it off the subscription returned undefined, so this job
+  // skipped everything. Trial end is the first charge for a trialing sub.
+  const legacy = sub as unknown as { current_period_end?: number };
+  const itemPeriodEnd = (sub.items?.data?.[0] as unknown as { current_period_end?: number } | undefined)
+    ?.current_period_end;
+  const periodEndUnix = isTrialing && sub.trial_end
+    ? sub.trial_end
+    : legacy.current_period_end ?? itemPeriodEnd;
   if (!periodEndUnix) return result;
 
   // Skip subs that aren't really going to charge (trialing for >30 days
@@ -211,9 +230,11 @@ async function processSubscription(sub: Stripe.Subscription): Promise<{
     return result;
   }
 
-  const template = window.kind === "30"
-    ? getRenewal30DayEmail(prospect, chargeAtIso)
-    : getRenewal7DayEmail(prospect, chargeAtIso);
+  const template = isTrialing
+    ? getCarePlanStartEmail(prospect, chargeAtIso, window.kind)
+    : window.kind === "30"
+      ? getRenewal30DayEmail(prospect, chargeAtIso)
+      : getRenewal7DayEmail(prospect, chargeAtIso);
 
   try {
     await sendEmail(

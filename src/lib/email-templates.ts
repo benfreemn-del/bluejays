@@ -1115,6 +1115,42 @@ If anything's wrong or you want to update before the charge, reply and I'll hand
 }
 
 /**
+ * Heads-up before the FIRST $29/mo care plan charge (the year-1 trial
+ * ending). Sent 30 and 7 days out by /api/billing/check-upcoming-renewals.
+ * Ben 2026-12-12: email customers at the right times so the first charge
+ * is never a surprise. <=80 words, exactly 1 link.
+ */
+export function getCarePlanStartEmail(
+  prospect: Prospect,
+  chargeDateIso: string,
+  kind: "30" | "7",
+): EmailTemplate {
+  const name = prospect.ownerName?.split(" ")[0] || "there";
+  const portalUrl = getBillingPortalUrl();
+  const dateStr = new Date(chargeDateIso).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+  });
+
+  const subject =
+    kind === "30"
+      ? `${prospect.businessName}: your first year of hosting wraps up ${dateStr}`
+      : `${prospect.businessName}: care plan starts ${dateStr}`;
+
+  const body = `Hi ${name},
+
+${kind === "30" ? "Heads up" : "Quick reminder"}: ${prospect.businessName}'s first year of hosting and care was included, and it wraps up on ${dateStr}. From then on the Website Care Plan is $29/month on the card you paid with. It keeps the site online, the domain renewed, and covers small updates. Cancel anytime.
+
+New card? Update it here:
+
+${portalUrl}
+
+— Ben @ BlueJays`;
+
+  return { subject, body, sequence: kind === "30" ? 202 : 203 };
+}
+
+/**
  * Payment-failed dunning email. Fires from the Stripe webhook on the
  * 1st or 2nd `invoice.payment_failed` event for a customer's mgmt sub.
  * Friendly tone — most failures are an expired card on file at the

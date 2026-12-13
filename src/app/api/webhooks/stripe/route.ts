@@ -95,6 +95,7 @@ export async function POST(request: NextRequest) {
           amount_total?: number;
           subscription?: string;
           mode?: string;
+          payment_intent?: string;
         };
 
         // ─── Upsell SKU sessions ───
@@ -363,7 +364,8 @@ export async function POST(request: NextRequest) {
               const mgmtSubscription = await createDeferredManagementSubscription(
                 session.customer as string,
                 prospectId,
-                businessName
+                businessName,
+                session.payment_intent
               );
 
               // Store the subscription ID in Supabase for tracking
@@ -613,9 +615,48 @@ const CARE_PLAN_PRICE_ID = "price_1UkdLoRuVfGvONwtm0r2ubik";
 async function createDeferredManagementSubscription(
   customerId: string,
   prospectId: string,
-  businessName: string
+  businessName: string,
+  paymentIntentId?: string
 ) {
   const stripe = getStripe();
+
+  // Find the card they just paid with (Ben 2026-12-12: "make sure it will be
+  // the same card for the renewal"). Order: the checkout PaymentIntent, the
+  // customer's default, then any card saved on the customer (installment
+  // path: Checkout saves it to the customer through the 3x$349 sub).
+  let paymentMethodId: string | null = null;
+  try {
+    if (paymentIntentId) {
+      const pi = await stripe.paymentIntents.retrieve(paymentIntentId);
+      paymentMethodId =
+        typeof pi.payment_method === "string" ? pi.payment_method : pi.payment_method?.id ?? null;
+    }
+    if (!paymentMethodId) {
+      const customer = await stripe.customers.retrieve(customerId);
+      if (!customer.deleted) {
+        const def = customer.invoice_settings?.default_payment_method;
+        paymentMethodId = typeof def === "string" ? def : def?.id ?? null;
+      }
+    }
+    if (!paymentMethodId) {
+      const cards = await stripe.paymentMethods.list({ customer: customerId, type: "card", limit: 1 });
+      paymentMethodId = cards.data[0]?.id ?? null;
+    }
+    if (paymentMethodId) {
+      // Make it the customer's default too, so a future card update in the
+      // portal and any other invoice use the same card.
+      await stripe.customers.update(customerId, {
+        invoice_settings: { default_payment_method: paymentMethodId },
+      });
+    }
+  } catch (pmErr) {
+    console.error(`[Stripe Webhook] Could not look up the saved card for ${prospectId}:`, pmErr);
+  }
+  if (!paymentMethodId) {
+    await sendOwnerAlert(
+      `⚠️ No card saved for ${businessName}'s care plan. The $29/mo sub was created but has nothing to charge in a year. Get a card on file (prospect ${prospectId}).`
+    ).catch(() => {});
+  }
 
   // Calculate trial_end: exactly 1 year from now (Unix timestamp)
   const oneYearFromNow = Math.floor(Date.now() / 1000) + 365 * 24 * 60 * 60;
@@ -636,6 +677,7 @@ async function createDeferredManagementSubscription(
     payment_settings: {
       save_default_payment_method: "on_subscription",
     },
+    ...(paymentMethodId ? { default_payment_method: paymentMethodId } : {}),
   };
 
   if (mgmtPriceId) {

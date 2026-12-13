@@ -166,8 +166,9 @@ export async function POST(request: NextRequest) {
       };
     }
 
-    if (prospect.email) sessionParams.customer_email = prospect.email;
+    // Stripe allows only one of customer / customer_email.
     if (prospect.stripeCustomerId) sessionParams.customer = prospect.stripeCustomerId;
+    else if (prospect.email) sessionParams.customer_email = prospect.email;
 
     const session = await stripe.checkout.sessions.create(sessionParams);
 
