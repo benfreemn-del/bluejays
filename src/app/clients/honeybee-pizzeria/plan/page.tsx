@@ -17,7 +17,7 @@ export const metadata: Metadata = {
  * Facts used here were verified 2026-12-12: Google 4.8 / 170 reviews, the
  * old littlejimsmenu.com ordering link (still on Facebook + MapQuest) is
  * down, an old "Honeybee Drive-In" listing sits at the same address, no
- * Instagram found for either business, no Google profile for Crowne & Co.
+ * Instagram found for Crowne & Co (Honey Bee's @honeybee_pizzeria is dormant), no Google profile for Crowne & Co.
  */
 
 const BEN = { name: "Ben Freeman", phone: "(253) 886-3753", tel: "tel:+12538863753", sms: "sms:+12538863753", email: "ben@bluejayportfolio.com" };
@@ -26,7 +26,7 @@ const DO_HONEYBEE = [
   ["The new site, on honeybee.pizza", "Same address people already have. Then the Squarespace plan can be cancelled."],
   ["A real menu link", "The full menu as text with prices at one short link, plus a printed QR code for the counter, the window and the tables."],
   ["Sunday Bunday pre-orders", "The online pre-order form goes straight to your email, so the rolls are spoken for before you open."],
-  ["Fix the broken order link", "Your Facebook page and MapQuest still send people to littlejimsmenu.com, which is down. We point everything at the new menu."],
+  ["Fix the broken order link", "Your Facebook page, your Instagram bio and MapQuest still send people to littlejimsmenu.com, which is down. We point everything at the new menu."],
   ["Clean up Google", "Add the menu link and photos to your Google profile, and ask Google to retire the old \"Honeybee Drive-In\" listing at your address so its old reviews stop confusing people."],
   ["Restaurant markup", "The hidden labels Google reads to show your hours, menu and rating right in search. Your current site has them, but they're empty."],
 ] as const;
@@ -47,11 +47,11 @@ const DO_BOTH = [
 
 const MOVES_HONEYBEE = [
   ["Put Google to work", `You already have ${RATING.stars} stars from ${RATING.count} reviews. Add the menu link, post a photo of each new special, and answer every review. A small "Loved it? Review us" QR card at the register keeps them coming.`],
-  ["Make the Pickled! famous", "It's the pizza reviewers name first. A 15-second video of one coming out of the oven, posted to Facebook and a new Instagram, does more than any ad."],
+  ["Make the Pickled! famous", "It's the pizza reviewers name first. A 15-second video of one coming out of the oven, posted to Facebook and Instagram, does more than any ad."],
   ["Turn Sunday Bunday into a ritual", "Everyone who pre-orders joins a simple text or email list. Saturday afternoon: \"Rolls are in the oven tomorrow at 9.\""],
   ["Catch the 101 traffic", "Hoodsport is the turnoff for Lake Cushman and Staircase. Leave menu QR cards with campgrounds and vacation rentals, and get on the Explore Hood Canal dining list."],
   ["Give locals a reason in the quiet months", "A standing weeknight deal or family bundle, announced on Facebook and the text list, keeps the ovens busy when the tourists go home."],
-  ["Start an Instagram", "We couldn't find one. Reuse what you already post to Facebook; it takes two minutes a post."],
+  ["Wake up the Instagram", "@honeybee_pizzeria has 36 followers and hasn't posted since March 2025. Reuse what you already post to Facebook (987 followers); it takes two minutes a post."],
 ] as const;
 
 const MOVES_CROWNE = [
