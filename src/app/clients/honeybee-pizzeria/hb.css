@@ -275,3 +275,18 @@
   .pl-offer { padding: 30px 24px; gap: 24px; }
   .pl-section { padding: 60px 0; }
 }
+
+/* Rolls List email signup (Sunday section, on green) */
+.hb-list { margin-top: 30px; padding: 22px 22px 20px; border-radius: 20px; background: rgba(255, 250, 240, 0.07); border: 1px dashed rgba(242, 182, 50, 0.55); max-width: 34em; }
+.hb-list-title { font-family: var(--font-d); font-size: 1.3rem; font-weight: 800; color: var(--honey); margin: 0 0 4px; }
+.hb-list-sub { margin: 0 0 14px; font-size: 0.95rem; opacity: 0.9; }
+.hb-list-form { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 10px; }
+.hb-list-form input { font: inherit; font-size: 1rem; padding: 12px 14px; border-radius: 12px; border: 1.5px solid rgba(255, 250, 240, 0.25); background: rgba(255, 250, 240, 0.95); color: var(--ink); min-width: 0; }
+.hb-list-form input:focus { outline: none; border-color: var(--honey); box-shadow: 0 0 0 3px rgba(242, 182, 50, 0.35); }
+.hb-btn.hb-btn-honey { background: var(--honey); border-color: var(--honey); color: var(--green) !important; }
+.hb-list-done { margin: 0; font-weight: 700; color: var(--honey); }
+.hb-list-err { margin: 10px 0 0; color: #ffb4a6; font-size: 0.9rem; }
+@media (max-width: 640px) {
+  .hb-list-form { grid-template-columns: 1fr; }
+  .hb-list-form .hb-btn { width: 100%; }
+}

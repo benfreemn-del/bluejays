@@ -1,4 +1,4 @@
-/* Crowne & Company. Palette: linen cream, sage, dusty rose, antique gold, warm brown ink. Scoped under .cc-root. */
+/* Crone & Co.. Palette: linen cream, sage, dusty rose, antique gold, warm brown ink. Scoped under .cc-root. */
 .cc-root {
   --cream: #f7f0e6;
   --linen: #efe3d1;
@@ -151,3 +151,9 @@
   .cc-form-row { grid-template-columns: 1fr; }
   .cc-cta-row .cc-btn { width: 100%; }
 }
+
+/* Real Google review in the Visit section */
+.cc-quote { margin: 34px auto 0; max-width: 34em; padding: 24px 28px; background: #fffaf3; border-radius: 18px; box-shadow: 0 10px 30px -18px rgba(60,45,30,.35); }
+.cc-quote-stars { color: #c9a24b; letter-spacing: 3px; margin: 0 0 8px; font-size: 0.95rem; }
+.cc-quote blockquote { margin: 0; font-family: var(--font-cc-display), Georgia, serif; font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--ink, #3a2f28); }
+.cc-quote figcaption { margin-top: 12px; font-size: 0.85rem; color: var(--ink-2); }

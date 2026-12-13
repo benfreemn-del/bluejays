@@ -128,10 +128,10 @@ const SLUG_CONFIG: Record<
     clientEmail: "bluejaycontactme@gmail.com",
     emoji: "🐝",
   },
-  "crowne-and-company": {
-    // Crowne & Company boutique (Laura). PREVIEW: routes to BlueJays until
+  "crone-and-co": {
+    // Crone & Co. gift and vintage shop (Laura). PREVIEW: routes to BlueJays until
     // she signs, then flip clientEmail to hers.
-    businessLabel: "Crowne & Company boutique · Laura",
+    businessLabel: "Crone & Co. (Hoodsport, WA) · Laura",
     clientEmail: "bluejaycontactme@gmail.com",
     emoji: "👑",
   },
