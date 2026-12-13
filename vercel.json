@@ -187,6 +187,10 @@
     {
       "path": "/api/money-maker/scorecard",
       "schedule": "0 15 * * 1"
+    },
+    {
+      "path": "/api/cron/quarterly-site-reports",
+      "schedule": "0 16 2 1,4,7,10 *"
     }
   ],
   "functions": {

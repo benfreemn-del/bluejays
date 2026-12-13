@@ -244,6 +244,8 @@ export async function sendEmailTo(args: {
   to: string;
   subject: string;
   body: string;
+  /** Optional full HTML version. When set it replaces the auto-escaped body. */
+  html?: string;
   fromName?: string;
   clientSlug?: string;
   /**
@@ -297,7 +299,7 @@ export async function sendEmailTo(args: {
       to: args.to,
       subject: args.subject,
       text: args.body,
-      html: `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.55;color:#1f2937">${htmlBody}</div>`,
+      html: args.html ?? `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.55;color:#1f2937">${htmlBody}</div>`,
       fromEmail: FROM_EMAIL,
       fromName: args.fromName || "BlueJays Alerts",
       replyTo: REPLY_TO,
@@ -331,7 +333,7 @@ export async function sendEmailTo(args: {
           { type: "text/plain", value: args.body },
           {
             type: "text/html",
-            value: `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.55;color:#1f2937">${htmlBody}</div>`,
+            value: args.html ?? `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.55;color:#1f2937">${htmlBody}</div>`,
           },
         ],
       }),
