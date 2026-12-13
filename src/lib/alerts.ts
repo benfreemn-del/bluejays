@@ -248,6 +248,8 @@ export async function sendEmailTo(args: {
   html?: string;
   fromName?: string;
   clientSlug?: string;
+  /** Optional Reply-To (e.g. the customer, so the client can just hit Reply). Defaults to BlueJays. */
+  replyTo?: string;
   /**
    * Guard category — defaults to "transactional" because the overwhelming
    * majority of callers are lead forwards, booking confirmations, and
@@ -279,7 +281,7 @@ export async function sendEmailTo(args: {
   // to Ben's Gmail. THIS is the path the OIT booking-form's customer-facing email
   // fan-out flows through (sendEmailToWithAlert calls sendEmailTo).
   const FROM_EMAIL = "alerts@bluejayportfolio.com";
-  const REPLY_TO = "bluejaycontactme@gmail.com";
+  const REPLY_TO = args.replyTo || "bluejaycontactme@gmail.com";
   if (!SENDGRID_API_KEY) {
     console.log(`  🔔 [ALERT - would email ${args.to}]: ${args.subject}\n${args.body}`);
     return false;
@@ -327,7 +329,7 @@ export async function sendEmailTo(args: {
       body: JSON.stringify({
         personalizations: [{ to: [{ email: args.to }] }],
         from: { email: FROM_EMAIL, name: args.fromName || "BlueJays Alerts" },
-        reply_to: { email: REPLY_TO, name: "BlueJays" },
+        reply_to: { email: REPLY_TO, name: args.replyTo ? REPLY_TO : "BlueJays" },
         subject: args.subject,
         content: [
           { type: "text/plain", value: args.body },
@@ -398,6 +400,10 @@ export async function sendEmailToWithAlert(args: {
   alertContext: string;
   /** See `sendEmailTo`. Defaults to "transactional". */
   category?: EmailCategory;
+  /** See `sendEmailTo`. */
+  html?: string;
+  /** See `sendEmailTo`. */
+  replyTo?: string;
 }): Promise<boolean> {
   const category = args.category ?? "transactional";
 
@@ -414,6 +420,8 @@ export async function sendEmailToWithAlert(args: {
     to: args.to,
     subject: args.subject,
     body: args.body,
+    html: args.html,
+    replyTo: args.replyTo,
     fromName: args.fromName,
     clientSlug: args.clientSlug,
     category,
