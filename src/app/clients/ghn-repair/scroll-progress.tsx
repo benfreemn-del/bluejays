@@ -4,8 +4,9 @@ import { useEffect, useRef } from "react";
 
 /**
  * Phones can't recolor the native scroll indicator (iOS Safari draws its
- * own), so on small screens a thin bar along the top fills green-to-white
- * as you scroll. Desktop keeps the styled scrollbar instead (md:hidden).
+ * own), so a thin bar along the top fills green-to-white as you scroll.
+ * Replaces the site-wide BlueJays blue bar on GHN pages (see
+ * components/ScrollProgressBar HIDE_PATTERNS).
  * Writes the transform straight to the DOM: no re-renders on scroll.
  */
 export default function ScrollProgress() {
@@ -34,7 +35,7 @@ export default function ScrollProgress() {
   }, []);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[3px] bg-white/[0.06] md:hidden">
+    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[3px] bg-white/[0.06]">
       <div
         ref={bar}
         className="h-full origin-left"
