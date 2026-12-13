@@ -1,9 +1,16 @@
 import { ArchArt, Crown, Daisy, Fern, Hanger, Scallop, Sprig, Teacup, Wildflower } from "./art";
 import AskForm from "./ask-form";
 
-/** Fill these in once Laura confirms them (see layout.tsx). Blank hides the link. */
+/** From the Google listing (2026-12-12). Fill in socials once Laura sends them. Blank hides the link. */
 const SHOP = {
   town: "Hoodsport, Washington",
+  street: "24202 US-101",
+  cityLine: "Hoodsport, WA 98548",
+  mapsHref: "https://www.google.com/maps/search/?api=1&query=Crone+and+Co.+24202+US-101+Hoodsport+WA+98548",
+  review: {
+    quote: "Such a fun addition to Hoodsport! This little shop has the cutest housewares and thoughtful gifts. Every time we stop in, there's something new to discover.",
+    name: "Aurore G.",
+  },
   instagram: "",
   facebook: "",
 };
@@ -15,9 +22,9 @@ const FINDS = [
   { t: "Grandma's house", d: "The cozy, sentimental side of the shop. The kind of things that remind you of your grandmother's house.", Art: Teacup },
 ] as const;
 
-const MARQUEE = ["Vintage", "Boho", "Botanical", "Grandma chic", "One of a kind", "Women's boutique", "Hood Canal"];
+const MARQUEE = ["Vintage", "Boho", "Botanical", "Grandma chic", "One of a kind", "Housewares", "Thoughtful gifts", "Hood Canal"];
 
-export default function CrowneHome() {
+export default function CroneHome() {
   const socials = [
     { label: "Instagram", href: SHOP.instagram },
     { label: "Facebook", href: SHOP.facebook },
@@ -26,9 +33,9 @@ export default function CrowneHome() {
     <>
       <header className="cc-header">
         <div className="cc-wrap cc-header-row">
-          <a href="#top" className="cc-logo" aria-label="Crowne & Company home">
+          <a href="#top" className="cc-logo" aria-label="Crone & Co. home">
             <Crown size={30} />
-            <span>Crowne <em>&amp; Co.</em></span>
+            <span>Crone <em>&amp; Co.</em></span>
           </a>
           <nav className="cc-nav" aria-label="Main">
             <a href="#finds">What you&rsquo;ll find</a>
@@ -44,13 +51,13 @@ export default function CrowneHome() {
           <Fern className="cc-hero-fern" color="#7f8f6e" />
           <div className="cc-wrap cc-hero-grid">
             <div className="cc-hero-copy">
-              <p className="cc-kicker">A women&rsquo;s boutique · {SHOP.town}</p>
+              <p className="cc-kicker">Vintage, gifts &amp; housewares · {SHOP.town}</p>
               <h1 className="cc-display">
                 Vintage finds, boho pieces <span className="cc-amp">&amp;</span> a little bit of <em>grandma&rsquo;s house.</em>
               </h1>
               <p className="cc-lede">
-                Crowne &amp; Company is full of one-of-a-kind vintage, boho clothing and accessories, nature-inspired
-                treasures and the cozy, handed-down pieces that feel like home.
+                Crone &amp; Co. is a little shop on Highway 101 full of one-of-a-kind vintage, boho pieces,
+                nature-inspired treasures, cute housewares and thoughtful gifts that feel like home.
               </p>
               <div className="cc-cta-row">
                 <a href="#visit" className="cc-btn">Plan a visit</a>
@@ -132,9 +139,17 @@ export default function CrowneHome() {
           <div className="cc-wrap cc-visit-inner">
             <Crown size={56} />
             <p className="cc-script cc-script-rose">come say hello</p>
-            <h2 className="cc-h2">Visit Crowne &amp; Company</h2>
-            <p className="cc-body-lg">{SHOP.town}, on Hood Canal.</p>
-            <p className="cc-visit-note">Shop hours and the exact address go here once confirmed. Follow along for open days and new arrivals.</p>
+            <h2 className="cc-h2">Visit Crone &amp; Co.</h2>
+            <p className="cc-body-lg">{SHOP.street}<br />{SHOP.cityLine}</p>
+            <div className="cc-cta-row cc-center">
+              <a href={SHOP.mapsHref} className="cc-btn" target="_blank" rel="noopener noreferrer">Get directions</a>
+            </div>
+            <p className="cc-visit-note">Shop hours go here once confirmed. Follow along for open days and new arrivals.</p>
+            <figure className="cc-quote">
+              <p className="cc-quote-stars" aria-label="5 out of 5 stars">★★★★★</p>
+              <blockquote>&ldquo;{SHOP.review.quote}&rdquo;</blockquote>
+              <figcaption>{SHOP.review.name} · Google review</figcaption>
+            </figure>
             {socials.length > 0 && (
               <div className="cc-cta-row cc-center">
                 {socials.map((s) => (
@@ -150,16 +165,16 @@ export default function CrowneHome() {
         <div className="cc-wrap cc-footer-row">
           <span className="cc-logo cc-logo-light">
             <Crown size={26} color="#e9dcc6" />
-            <span>Crowne <em>&amp; Co.</em></span>
+            <span>Crone <em>&amp; Co.</em></span>
           </span>
-          <span>© {new Date().getFullYear()} Crowne &amp; Company · {SHOP.town}</span>
+          <span>© {new Date().getFullYear()} Crone &amp; Co. · {SHOP.street}, {SHOP.town}</span>
           <a href="https://bluejayportfolio.com" target="_blank" rel="noopener">Website by BlueJays</a>
         </div>
       </footer>
 
       <div className="cc-mobile-bar">
         <a href="#ask" className="cc-btn">Ask about an item</a>
-        <a href="#visit" className="cc-btn cc-btn-ghost">Visit</a>
+        <a href={SHOP.mapsHref} className="cc-btn cc-btn-ghost" target="_blank" rel="noopener noreferrer">Directions</a>
       </div>
     </>
   );

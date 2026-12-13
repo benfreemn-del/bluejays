@@ -22,6 +22,13 @@ const TEMPLATE_TO_V2_INDUSTRIES = [
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // Laura's shop is "Crone and Co." (Google listing), not "Crowne":
+      // the first preview link went out with the wrong spelling.
+      {
+        source: "/clients/crowne-and-company/:path*",
+        destination: "/clients/crone-and-co/:path*",
+        permanent: false,
+      },
       // 31 template→v2 industry redirects. Permanent (308) — passes link
       // equity, tells Google to update its index.
       ...TEMPLATE_TO_V2_INDUSTRIES.map((slug) => ({

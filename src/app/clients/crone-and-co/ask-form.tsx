@@ -14,7 +14,7 @@ export default function AskForm() {
       const res = await fetch("/api/clients/inquire", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ slug: "crowne-and-company", formType: "Ask about an item", ...data }),
+        body: JSON.stringify({ slug: "crone-and-co", formType: "Ask about an item", ...data }),
       });
       setState(res.ok ? "done" : "error");
     } catch {

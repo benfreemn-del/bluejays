@@ -100,16 +100,16 @@ const CLIENT_SITES: Record<string, ClientSite> = {
     kind: "internal",
     href: "/clients/go-getters-junk-removal",
   },
-  // Honey Bee Pizzeria & Grinders, Hoodsport WA, and Crowne & Company
-  // (Laura's boutique). Free previews built 2026-12-12; Ben is offering
+  // Honey Bee Pizzeria & Grinders, Hoodsport WA, and Crone & Co.
+  // (Laura's gift and vintage shop). Free previews built 2026-12-12; Ben is offering
   // both sites for one $997 price.
   "honeybee-pizzeria": {
     kind: "internal",
     href: "/clients/honeybee-pizzeria",
   },
-  "crowne-and-company": {
+  "crone-and-co": {
     kind: "internal",
-    href: "/clients/crowne-and-company",
+    href: "/clients/crone-and-co",
   },
   // WAYS Executive Sedan — luxury chauffeur service.
   "ways-executive-sedan": {

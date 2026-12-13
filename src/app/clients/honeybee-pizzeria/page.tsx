@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ASSET, BUSINESS, FEATURED, GALLERY, HOURS, MENU, RATING, REVIEWS, findItem } from "./data";
 import { BeeMark, Comb, Footer, Header, MobileBar } from "./parts";
 import PreorderForm from "./preorder-form";
+import RollsListForm from "./rolls-list-form";
 
 const BASE = "/clients/honeybee-pizzeria";
 
@@ -175,6 +176,7 @@ export default function HoneybeeHome() {
                 <p><strong>$5</strong> Original cinnamon roll</p>
                 <p><strong>$6</strong> Sweet &amp; savory rolls</p>
               </div>
+              <RollsListForm />
             </div>
             <div className="hb-sunday-form">
               <p className="hb-form-title">Reserve Sunday rolls</p>

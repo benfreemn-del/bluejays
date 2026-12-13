@@ -5,7 +5,7 @@ import { ASSET, RATING } from "../data";
 import { BeeMark } from "../parts";
 
 export const metadata: Metadata = {
-  title: { absolute: "The Plan: Honey Bee Pizzeria + Crowne & Company | BlueJays" },
+  title: { absolute: "The Plan: Honey Bee Pizzeria + Crone & Co. | BlueJays" },
   description: "Two new websites for the price of one, everything BlueJays will set up, and the marketing moves that matter most for both businesses.",
   robots: { index: false, follow: false },
 };
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
  * Facts used here were verified 2026-12-12: Google 4.8 / 170 reviews, the
  * old littlejimsmenu.com ordering link (still on Facebook + MapQuest) is
  * down, an old "Honeybee Drive-In" listing sits at the same address, no
- * Instagram found for Crowne & Co (Honey Bee's @honeybee_pizzeria is dormant), no Google profile for Crowne & Co.
+ * Instagram found for Crone & Co (Honey Bee's @honeybee_pizzeria is dormant), Crone & Co's Google listing is unclaimed.
  */
 
 const BEN = { name: "Ben Freeman", phone: "(253) 886-3753", tel: "tel:+12538863753", sms: "sms:+12538863753", email: "ben@bluejayportfolio.com" };
@@ -26,15 +26,16 @@ const DO_HONEYBEE = [
   ["The new site, on honeybee.pizza", "Same address people already have. Then the Squarespace plan can be cancelled."],
   ["A real menu link", "The full menu as text with prices at one short link, plus a printed QR code for the counter, the window and the tables."],
   ["Sunday Bunday pre-orders", "The online pre-order form goes straight to your email, so the rolls are spoken for before you open."],
+  ["The Rolls List", "An email signup right on the site. Your regulars join once, and every Saturday you can tell them the rolls are on. That list belongs to you, not to Facebook."],
   ["Fix the broken order link", "Your Facebook page, your Instagram bio and MapQuest still send people to littlejimsmenu.com, which is down. We point everything at the new menu."],
   ["Clean up Google", "Add the menu link and photos to your Google profile, and ask Google to retire the old \"Honeybee Drive-In\" listing at your address so its old reviews stop confusing people."],
   ["Restaurant markup", "The hidden labels Google reads to show your hours, menu and rating right in search. Your current site has them, but they're empty."],
 ] as const;
 
-const DO_CROWNE = [
+const DO_CRONE = [
   ["A website of its own", "Your photos, your story, address, hours and links to Instagram and Facebook, on a domain you pick."],
   ["\"Ask about an item\" form", "Shoppers ask about a piece from their couch, and it lands in your inbox."],
-  ["A Google Business Profile", "Crowne & Co doesn't have one yet, so it can't show up on Google Maps. We set it up and get it verified."],
+  ["Claim your Google listing", "Crone & Co is on Google Maps, but nobody has claimed the listing: no phone, hours, website or photos. We claim it, verify it and fill it in."],
   ["Get on the Explore Hood Canal shopping list", "Your neighbors are on it. Travelers use it to plan their stops."],
 ] as const;
 
@@ -42,25 +43,26 @@ const DO_BOTH = [
   ["Domain registration and hosting setup", "For both sites, and the first year of hosting and care is included."],
   ["Small updates included", "A new special, new hours, a new photo: text us and we update it."],
   ["Quarterly report", "Every three months: how many people visited, how they found you and how many reached out."],
-  ["The two businesses send customers to each other", "\"Hungry after shopping?\" on one, \"Browse the boutique\" on the other."],
+  ["The two businesses send customers to each other", "\"Hungry after shopping?\" on one, \"Browse the shop\" on the other."],
+  ["Instagram and Facebook help, if you want it", "We can also coach you on both pages: what to post, when to post it, and how to turn followers into customers. Just say the word."],
 ] as const;
 
 const MOVES_HONEYBEE = [
   ["Put Google to work", `You already have ${RATING.stars} stars from ${RATING.count} reviews. Add the menu link, post a photo of each new special, and answer every review. A small "Loved it? Review us" QR card at the register keeps them coming.`],
   ["Make the Pickled! famous", "It's the pizza reviewers name first. A 15-second video of one coming out of the oven, posted to Facebook and Instagram, does more than any ad."],
-  ["Turn Sunday Bunday into a ritual", "Everyone who pre-orders joins a simple text or email list. Saturday afternoon: \"Rolls are in the oven tomorrow at 9.\""],
+  ["Turn Sunday Bunday into a ritual", "Grow the Rolls List from the site, the register and every pre-order. Saturday afternoon, one email: \"Rolls are in the oven tomorrow at 9.\""],
   ["Catch the 101 traffic", "Hoodsport is the turnoff for Lake Cushman and Staircase. Leave menu QR cards with campgrounds and vacation rentals, and get on the Explore Hood Canal dining list."],
   ["Give locals a reason in the quiet months", "A standing weeknight deal or family bundle, announced on Facebook and the text list, keeps the ovens busy when the tourists go home."],
   ["Wake up the Instagram", "@honeybee_pizzeria has 36 followers and hasn't posted since March 2025. Reuse what you already post to Facebook (987 followers); it takes two minutes a post."],
 ] as const;
 
-const MOVES_CROWNE = [
-  ["Get on Google Maps", "\"Boutique near me\" and \"vintage store\" searches start on Maps. Without a Google profile, Crowne & Co can't show up there."],
+const MOVES_CRONE = [
+  ["Finish your Google listing", "\"Gift shop near me\" and \"vintage store\" searches start on Maps. Yours shows up with one 5-star review and nothing else. Hours, photos and a website link make people stop. Then ask happy customers for a review."],
   ["Use Instagram like a shop window", "Post every new find with a price, and pick one drop day a week (\"New Finds Friday\") so people learn to check in."],
   ["Make one-of-a-kind work for you", "\"When it's gone, it's gone\" is real urgency. Point every post to the website's ask-about-an-item form or your DMs."],
   ["Build a finds list", "Regulars sign up on the site for a text or email when new pieces land. These are your best customers; talk to them first."],
   ["Bring people in for a moment", "A seasonal sip-and-shop or a pop-up at a local market gives people a reason to make the drive."],
-  ["Share customers with Honey Bee", "A small card at the pizza counter for the boutique, and the reverse. Same owner, two reasons to stop."],
+  ["Share customers with Honey Bee", "A small card at the pizza counter for the shop, and the reverse. Same owner, two reasons to stop."],
 ] as const;
 
 function Tick() {
@@ -114,7 +116,7 @@ export default function PlanPage() {
             Two businesses. Two new websites. <em>One price.</em>
           </h1>
           <p className="pl-lede">
-            A world-class site for Honey Bee Pizzeria &amp; Grinders, a first website for Crowne &amp; Company, and the
+            A world-class site for Honey Bee Pizzeria &amp; Grinders, a first website for Crone &amp; Co., and the
             marketing moves that will matter most for each.
           </p>
           <div className="pl-previews">
@@ -122,9 +124,9 @@ export default function PlanPage() {
               <img src={`${ASSET}/pickled-700.webp`} alt="" width={700} height={578} />
               <span><BeeMark size={26} /> Honey Bee: see the new site →</span>
             </a>
-            <a href="/clients/crowne-and-company" className="pl-preview pl-preview-cc">
-              <span className="pl-cc-mark">Crowne <em>&amp; Co.</em></span>
-              <span>Crowne &amp; Company: see the new site →</span>
+            <a href="/clients/crone-and-co" className="pl-preview pl-preview-cc">
+              <span className="pl-cc-mark">Crone <em>&amp; Co.</em></span>
+              <span>Crone &amp; Co.: see the new site →</span>
             </a>
           </div>
         </div>
@@ -159,8 +161,8 @@ export default function PlanPage() {
               <DoList items={DO_HONEYBEE} />
             </div>
             <div className="pl-col">
-              <h3 className="pl-h3 pl-h3-cc">Crowne &amp; Company</h3>
-              <DoList items={DO_CROWNE} />
+              <h3 className="pl-h3 pl-h3-cc">Crone &amp; Co.</h3>
+              <DoList items={DO_CRONE} />
               <h3 className="pl-h3 pl-h3-both">For both</h3>
               <DoList items={DO_BOTH} />
             </div>
@@ -176,7 +178,7 @@ export default function PlanPage() {
             <p>Your current site scores 11. The best one nearby scores 20. The new Honey Bee site scores 24.</p>
             <span className="hb-link">See the scorecard →</span>
           </a>
-          <a href="/clients/crowne-and-company/scorecard" className="pl-score-card pl-score-cc">
+          <a href="/clients/crone-and-co/scorecard" className="pl-score-card pl-score-cc">
             <p className="pl-k">Boutique websites on Hood Canal</p>
             <p className="pl-score-big">0 → 23 <span>/24</span></p>
             <p>No website today. The best boutique or gift shop site nearby scores 21, and many have none at all.</p>
@@ -196,8 +198,8 @@ export default function PlanPage() {
               <Moves items={MOVES_HONEYBEE} />
             </div>
             <div className="pl-col">
-              <h3 className="pl-h3 pl-h3-cc">Crowne &amp; Company</h3>
-              <Moves items={MOVES_CROWNE} />
+              <h3 className="pl-h3 pl-h3-cc">Crone &amp; Co.</h3>
+              <Moves items={MOVES_CRONE} />
             </div>
           </div>
         </div>

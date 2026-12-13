@@ -1,4 +1,4 @@
-/** Hand-drawn style botanical SVGs for Crowne & Company. Pure SVG: crisp, tiny, no image requests. */
+/** Hand-drawn style botanical SVGs for Crone & Co. Pure SVG: crisp, tiny, no image requests. */
 
 const INK = "#4f5d45";
 const ROSE = "#c99189";

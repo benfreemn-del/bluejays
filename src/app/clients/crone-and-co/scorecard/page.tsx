@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import Scorecard, { type Criterion, type Row } from "../../_shared/scorecard";
 
 export const metadata: Metadata = {
-  title: { absolute: "Website Scorecard: Hood Canal Boutiques | Crowne & Company" },
-  description: "How Crowne & Company's new website compares to every boutique and gift shop site on Hood Canal, scored on the 12 things that bring shoppers through the door.",
+  title: { absolute: "Website Scorecard: Hood Canal Boutiques | Crone & Co." },
+  description: "How Crone & Co.'s new website compares to every boutique and gift shop site on Hood Canal, scored on the 12 things that bring shoppers through the door.",
   robots: { index: false, follow: false },
 };
 
 /**
  * Research 2026-12-12: boutique and gift shop sites around Hoodsport and Union,
- * HTML scored 0 / 1 / 2. Crowne & Co's new site is scored AS IT WILL LAUNCH
- * (Laura's photos, address, hours, phone and Instagram in place); the note on
- * its row says so. Reviews get a 1: they show up once her new Google profile
- * has some.
+ * HTML scored 0 / 1 / 2. Crone & Co's new site is scored AS IT WILL LAUNCH
+ * (Laura's photos, hours, phone and Instagram in place; the address is real
+ * already); the note on its row says so. Reviews get a 1: one real Google
+ * review so far (5.0, Aurore G.), shown on the site.
  */
 const CRITERIA: Criterion[] = [
   { key: "a", short: "Easy to contact", full: "A tappable phone or email at the top", half: "Only a form, or contact info buried", why: "A shopper who sees something she loves wants to ask right now. One tap should reach you." },
@@ -30,19 +30,19 @@ const CRITERIA: Criterion[] = [
 ];
 
 const ROWS: Row[] = [
-  { name: "Crowne & Co (new site)", kind: "Women's boutique", scores: [2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2], ours: true, note: "Scored as it will launch, with your photos, address, hours, phone and Instagram in place (we just need them from you). Reviews fill in as your new Google profile collects them." },
+  { name: "Crone & Co (new site)", kind: "Gift + vintage shop · Hoodsport", scores: [2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2], ours: true, note: "Scored as it will launch, with your photos, hours, phone and Instagram in place (we just need them from you). Your 5-star Google review is already on it; more fill in as you collect them." },
   { name: "Canalside Gifts & Liquors", kind: "Gift shop · Hoodsport", scores: [2, 2, 2, 2, 1, 2, 2, 2, 1, 2, 1, 2], note: "The best site nearby: online store, 52 reviews. Generic builder, and the about page names no one." },
   { name: "Cameo Boutique", kind: "Women's apparel + gifts · Union", scores: [1, 2, 2, 2, 0, 0, 0, 1, 2, 0, 1, 2], note: "Events page says \"stay tuned\", the blog link is broken, and no social links or map." },
   { name: "Union City Market", kind: "Art + gifts · Union", scores: [1, 2, 1, 2, 0, 1, 0, 0, 1, 2, 1, 2], note: "Instagram feed on the page looks years old. No way to ask about or buy an item." },
   { name: "The Weed Patch Store", kind: "Country gifts · Union", scores: [0, 2, 0, 1, 0, 0, 1, 0, 1, 2, 1, 1], note: "Home page reads \"We'll be back online soon\". Social links go nowhere." },
-  { name: "Crowne & Co (today)", kind: "No website yet", scores: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], today: true, note: "Instagram and Facebook only. Anyone who searches Google finds the shops above instead." },
+  { name: "Crone & Co (today)", kind: "No website yet", scores: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], today: true, note: "An unclaimed Google listing with one review and no phone, hours, website or photos. Anyone who searches finds the shops above instead." },
 ];
 
-export default function CrowneScorecard() {
+export default function CroneScorecard() {
   return (
     <Scorecard
       theme={{ dark: "#4f5d45", accent: "#e7c3b4", soft: "#efe3d1", display: "var(--font-cc-display), Georgia, serif" }}
-      backHref="/clients/crowne-and-company"
+      backHref="/clients/crone-and-co"
       planHref="/clients/honeybee-pizzeria/plan"
       kicker="Hood Canal boutiques · Website scorecard"
       title="The prettiest shop on the canal, and soon the prettiest site."
