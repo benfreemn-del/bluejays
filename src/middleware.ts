@@ -288,6 +288,11 @@ const CLIENT_DOMAIN_MAP: Record<string, string | DomainRewrite> = {
     base: "/clients/elite-hardscapes-and-landscapes",
     subpaths: ["/llms.txt", "/llms-full.txt", "/sitemap.xml", "/robots.txt"],
   },
+  // GHN Repair LLC (Dalton Richards, Sharon Springs KS). Bespoke
+  // single-page showcase; images load from /clients/ghn-repair/* so
+  // they pass through untouched. Still noindex (layout.tsx) until
+  // Dalton approves; add robots/sitemap/llms subpaths at go-live.
+  "ghnrepair.com": { base: "/clients/ghn-repair", subpaths: [] },
   // Zenith Sports / TEKKY — multi-page showcase. Phase 1 deliverable
   // ($997 + WA tax, locked 2026-05-20) requires the SEO surfaces
   // (llms.txt + sitemap.xml + robots.txt) live at the root domain
