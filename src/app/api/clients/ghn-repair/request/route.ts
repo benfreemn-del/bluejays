@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { sendEmailToWithAlert, sendOwnerAlert, sendOwnerEmail } from "@/lib/alerts";
 import { createClientLead } from "@/lib/client-leads";
 import { createJob } from "@/lib/client-jobs";
+import { onMyWayLink, pushNewRequest } from "@/lib/ghn-notify";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
 
 /**
@@ -178,7 +179,7 @@ export async function POST(request: NextRequest) {
   }
 
   // Every request becomes a "new" job on Dalton's board (ghnrepair.com/jobs).
-  await createJob({
+  const jobFields = {
     client_slug: SLUG,
     lead_id: leadId,
     source: "web",
@@ -192,7 +193,10 @@ export async function POST(request: NextRequest) {
     preferred: f.preferred || null,
     maps_link: mapsLink || null,
     notes: [f.directions && `Directions: ${f.directions}`, photoUrls.length ? `${photoUrls.length} photo(s) in the email` : ""].filter(Boolean).join(" · ") || null,
-  });
+  };
+  const jobId = await createJob(jobFields);
+  // Phone alert (Pushover) with Call / Text / Map / On my way links.
+  if (jobId) await pushNewRequest({ id: jobId, ...jobFields }, photoUrls.length).catch(() => false);
 
   const subject = `${down ? "🚨 DOWN" : "🔧"} ${name}${unit || f.machine ? ` · ${unit || f.machine}` : ""}${f.town ? ` (${f.town})` : ""}${photoUrls.length ? ` · ${photoUrls.length} photo${photoUrls.length > 1 ? "s" : ""}` : ""}`;
   await Promise.allSettled([
@@ -200,7 +204,7 @@ export async function POST(request: NextRequest) {
       to: CLIENT_EMAIL,
       subject,
       body: card,
-      html: workOrderHtml({ ...f, name, phone, email, unit, mapsLink, down, photoUrls, photoNote }),
+      html: workOrderHtml({ ...f, name, phone, email, unit, mapsLink, down, photoUrls, photoNote, onMyWay: jobId ? onMyWayLink(jobId) : "" }),
       replyTo: email || undefined,
       fromName: "GHN Repair Website",
       clientSlug: SLUG,
@@ -222,7 +226,7 @@ function workOrderHtml(w: {
   machine: string; unit: string; hours: string; serial: string;
   urgency: string; symptoms: string; codes: string; details: string;
   sitting: string; gps: string; mapsLink: string; directions: string; town: string;
-  down: boolean; photoUrls: string[]; photoNote: string;
+  down: boolean; photoUrls: string[]; photoNote: string; onMyWay: string;
 }) {
   const row = (label: string, v: string, mono = false) =>
     v
@@ -238,6 +242,7 @@ function workOrderHtml(w: {
     tel ? btn(`sms:${tel}`, "Text back", true) : "",
     w.email ? btn(`mailto:${w.email}?subject=${encodeURIComponent(`GHN Repair ${w.ticket || "work order"}`)}`, "Email back", true) : "",
     w.mapsLink ? btn(w.mapsLink, "Open the pin in Maps", true) : "",
+    w.onMyWay ? btn(w.onMyWay, "🚚 On my way", true) : "",
   ].join("");
   const photos = w.photoUrls.length
     ? `<div style="margin:18px 0 6px;font:700 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#3f7d1c">Photos (${w.photoUrls.length}) · tap to open full size</div>` +
