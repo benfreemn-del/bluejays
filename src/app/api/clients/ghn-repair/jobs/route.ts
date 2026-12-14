@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { sendEmailToWithAlert } from "@/lib/alerts";
 import { createJob, getJob, jobsKeyValid, listJobs, updateJob, type ClientJob } from "@/lib/client-jobs";
 import { isSupabaseConfigured } from "@/lib/supabase";
+import { sendOnMyWayEmail } from "@/lib/ghn-notify";
 
 /**
  * Dalton's job board API (ghnrepair.com/jobs).
@@ -132,6 +133,12 @@ export async function PATCH(request: NextRequest) {
       updated = await updateJob(SLUG, id, { status: job.scheduled_at ? "scheduled" : "new", done_at: null });
     } else if (action === "cancel") {
       updated = await updateJob(SLUG, id, { status: "cancelled" });
+    } else if (action === "onmyway") {
+      const eta = Math.max(0, Math.min(240, Number(b.eta) || 0));
+      emailed = await sendOnMyWayEmail(job, eta);
+      if (!emailed) return NextResponse.json({ ok: false, error: "The email didn't send. Text them instead." }, { status: 502 });
+      const stamp = new Date().toLocaleString("en-US", { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      updated = await updateJob(SLUG, id, { notes: [job.notes, `On-my-way email sent ${stamp}${eta ? ` (about ${eta} min)` : ""}`].filter(Boolean).join(" · ").slice(0, 2000) });
     } else if (action === "notes") {
       updated = await updateJob(SLUG, id, { notes: String(b.notes ?? "").slice(0, 2000) || null });
     } else {

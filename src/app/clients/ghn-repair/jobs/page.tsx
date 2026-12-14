@@ -301,6 +301,7 @@ function Card({
   act: (id: string, action: string, extra?: Record<string, unknown>) => Promise<unknown>;
 }) {
   const down = isDown(j);
+  const [omw, setOmw] = useState(false);
   const tag = "rounded-full px-2 py-0.5 text-[11px] font-bold";
   const link = "inline-flex min-h-[42px] items-center justify-center rounded-xl px-3 text-[14px] font-bold";
   return (
@@ -348,6 +349,9 @@ function Card({
         {j.status === "scheduled" && (
           <button onClick={() => act(j.id, "unschedule")} className={`${link} bg-white/[0.06] text-white/60`}>Take off schedule</button>
         )}
+        {(j.status === "new" || j.status === "scheduled") && (
+          <button onClick={() => setOmw((v) => !v)} className={`${link} bg-white/[0.06] text-white`}>🚚 On my way</button>
+        )}
         {j.status === "new" && (
           <button onClick={() => confirm("Cancel this job?") && act(j.id, "cancel")} className={`${link} bg-white/[0.06] text-white/50`}>Cancel</button>
         )}
@@ -357,6 +361,51 @@ function Card({
       </div>
 
       {open && <ScheduleForm j={j} act={act} />}
+      {omw && <OnMyWay j={j} act={act} />}
+    </div>
+  );
+}
+
+function onMyWaySms(j: Job, eta: number) {
+  if (!j.phone) return "#";
+  const body = `Hi ${first(j.customer_name)}, this is Dalton with GHN Repair. I'm on my way${eta ? `, about ${eta} minutes out` : ""}.`;
+  return `sms:${digits(j.phone)}?&body=${encodeURIComponent(body)}`;
+}
+
+function OnMyWay({ j, act }: { j: Job; act: (id: string, action: string, extra?: Record<string, unknown>) => Promise<unknown> }) {
+  const [eta, setEta] = useState(30);
+  const [sending, setSending] = useState(false);
+  const pill = (on: boolean) => `min-h-[42px] rounded-xl text-[14px] font-bold ${on ? "bg-[var(--ghn-acid)] text-[#0b0d0a]" : "bg-white/[0.06] text-white/80"}`;
+  return (
+    <div className="mt-3 rounded-xl border border-white/10 bg-black/30 p-3">
+      <p className="text-[12px] text-white/50">How far out are you?</p>
+      <div className="mt-1 grid grid-cols-5 gap-1.5">
+        {[0, 15, 30, 45, 60].map((m) => (
+          <button key={m} onClick={() => setEta(m)} className={pill(eta === m)}>{m ? `${m}m` : "Now"}</button>
+        ))}
+      </div>
+      <div className="mt-2 grid gap-2 sm:grid-cols-2">
+        {j.phone && (
+          <a href={onMyWaySms(j, eta)} className="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[var(--ghn-acid)] text-[15px] font-bold text-[#0b0d0a]">
+            Text {first(j.customer_name)}
+          </a>
+        )}
+        {j.email && (
+          <button
+            disabled={sending}
+            onClick={async () => {
+              setSending(true);
+              const r = await act(j.id, "onmyway", { eta });
+              setSending(false);
+              if (r) alert(`Emailed ${first(j.customer_name)} that you're on your way.`);
+            }}
+            className="min-h-[46px] rounded-xl bg-white text-[15px] font-bold text-[#0b0d0a]"
+          >
+            {sending ? "Sending…" : `Email ${first(j.customer_name)}`}
+          </button>
+        )}
+      </div>
+      {!j.phone && !j.email && <p className="mt-2 text-[13px] text-white/50">No phone or email on this job.</p>}
     </div>
   );
 }
