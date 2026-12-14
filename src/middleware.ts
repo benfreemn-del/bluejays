@@ -290,9 +290,12 @@ const CLIENT_DOMAIN_MAP: Record<string, string | DomainRewrite> = {
   },
   // GHN Repair LLC (Dalton Richards, Sharon Springs KS). Bespoke
   // single-page showcase; images load from /clients/ghn-repair/* so
-  // they pass through untouched. Still noindex (layout.tsx) until
-  // Dalton approves; add robots/sitemap/llms subpaths at go-live.
-  "ghnrepair.com": { base: "/clients/ghn-repair", subpaths: [] },
+  // they pass through untouched. Live + indexable since 2026-12-13
+  // (Dalton approved); SEO files resolve at the root of his domain.
+  "ghnrepair.com": {
+    base: "/clients/ghn-repair",
+    subpaths: ["/llms.txt", "/sitemap.xml", "/robots.txt"],
+  },
   // Zenith Sports / TEKKY — multi-page showcase. Phase 1 deliverable
   // ($997 + WA tax, locked 2026-05-20) requires the SEO surfaces
   // (llms.txt + sitemap.xml + robots.txt) live at the root domain

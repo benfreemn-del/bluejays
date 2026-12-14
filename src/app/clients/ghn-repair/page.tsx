@@ -65,6 +65,7 @@ export default function GhnHome() {
               MOBILE AG + DIESEL REPAIR<span className="hidden sm:inline"> · SHARON SPRINGS, KS</span>
             </p>
             <h1 className="ghn-display mt-6 text-[58px] leading-[0.86] text-white sm:text-[88px] lg:text-[104px]">
+              <span className="sr-only">GHN Repair: mobile farm equipment and diesel repair in Sharon Springs, Kansas. </span>
               Down in the field?
               <span className="block text-[var(--ghn-acid)]">The shop comes to you.</span>
             </h1>
@@ -296,7 +297,9 @@ export default function GhnHome() {
           <p className="ghn-mono text-[12px] tracking-[0.2em] text-[var(--ghn-acid)]">HOME BASE</p>
           <h2 className="ghn-display mt-3 text-[48px] leading-[0.9] text-white sm:text-[68px]">Out of Sharon Springs, out to your field.</h2>
           <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-white/70">
-            Farm calls are welcome. Mileage is figured from Sharon Springs. Not sure if you&rsquo;re in range? Send the request and ask.
+            Farm calls are welcome. Mileage is figured from Sharon Springs, in the middle of Wallace County, a run out toward Goodland,
+            Colby, Oakley, Scott City, Leoti, Tribune and across the line to Cheyenne Wells and Burlington. Not sure if you&rsquo;re in
+            range? Send the request and ask.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#request" className="ghn-btn">
