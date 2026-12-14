@@ -5,7 +5,7 @@ import { BluejayLogoCircle } from "@/components/BluejayLogo";
 
 const BASE_URL = "https://bluejayportfolio.com";
 const PAGE_URL = `${BASE_URL}/terms`;
-const LAST_UPDATED = "April 10, 2026";
+const LAST_UPDATED = "December 14, 2026";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -85,6 +85,7 @@ const sections = [
     title: "SMS Messaging Program — Terms and Consent",
     content: [
       "Program description: BlueJays operates an A2P (application-to-person) 10DLC SMS messaging program in the United States. Messages sent through this program include: a link to your free custom website preview, short follow-ups regarding that preview, links to a scheduling calendar, payment links if you express interest in purchasing, and transactional notices related to any active project. Participation in the SMS program is entirely optional and is not a condition of purchasing any product or service.",
+      "Lead alert texts: BlueJays clients may opt in at https://bluejayportfolio.com/alerts to receive a text message each time a customer sends a request through their BlueJays website. Texts go only to the business owner who opted in, carry no marketing, and are limited to up to 10 messages per day. Consent is given by ticking an unchecked box, is optional, and is never a condition of buying any product or service. Message and data rates may apply. Reply STOP to opt out at any time, or HELP for help.",
       "Message frequency: typically 2–4 messages per month per recipient. Frequency may be higher if you are actively engaged in a purchase flow or have an active project with us.",
       "Message and data rates: standard message and data rates may apply based on your mobile carrier plan. BlueJays does not charge recipients for messages.",
       "Opt-in: SMS consent is OPTIONAL and is NOT a condition of submitting our get-started form, receiving a website preview, or purchasing any product or service. You provide express written consent to receive SMS messages from BlueJays at the phone number you submit ONLY when you affirmatively tick the SMS consent checkbox on the public web form at https://bluejayportfolio.com/get-started, OR when you affirmatively tick the SMS consent checkbox on the post-submit opt-in page at https://bluejayportfolio.com/opt-in-sms/[your-id], OR when you reply 'YES' to a one-time confirmation SMS, OR when you provide explicit written or recorded verbal consent through another documented channel. The form can be submitted and the website preview delivered without ticking the SMS box; SMS consent is collected separately from form submission.",
