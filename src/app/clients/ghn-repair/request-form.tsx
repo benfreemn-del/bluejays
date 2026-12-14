@@ -12,7 +12,7 @@ import {
   Warning,
   X,
 } from "@phosphor-icons/react";
-import { BUSINESS, MACHINE_TYPES, MAKES, PRESET_EVENT, SYMPTOMS, URGENCY, type Preset } from "./data";
+import { BUSINESS, MACHINE_TYPES, MAKES, PRESET_EVENT, SYMPTOMS, URGENCY, WHEN_OPTIONS, HOURS_NOTE, type Preset } from "./data";
 
 /**
  * The service request, built around what a field tech needs before he
@@ -57,6 +57,8 @@ export default function RequestForm() {
   const [busyPhotos, setBusyPhotos] = useState(false);
   const [urgency, setUrgency] = useState("");
   const [sitting, setSitting] = useState("In the field");
+  const [when, setWhen] = useState<string[]>([]);
+  const [whenNote, setWhenNote] = useState("");
   const [gps, setGps] = useState<{ lat: number; lng: number; acc: number } | null>(null);
   const [gpsState, setGpsState] = useState<"idle" | "busy" | "err">("idle");
   const [directions, setDirections] = useState("");
@@ -186,6 +188,7 @@ export default function RequestForm() {
     set("details", details.trim());
     set("urgency", urgencyLabel);
     set("sitting", sitting);
+    set("preferred", urgency === "down" ? "" : [...when, whenNote.trim()].filter(Boolean).join(", "));
     set("gps", gps ? `${gpsText} (±${gps.acc} m)` : "");
     set("directions", directions.trim());
     set("town", town.trim());
@@ -400,14 +403,41 @@ export default function RequestForm() {
                   </button>
                 ))}
               </div>
+              <p className="mt-3 text-[13px] leading-relaxed text-white/55">{HOURS_NOTE}</p>
               {urgency === "down" && (
                 <p className="mt-3 rounded-xl border border-[var(--ghn-red)]/40 bg-[var(--ghn-red)]/10 px-4 py-3 text-[14px] text-white/85">
-                  Down right now? Send this, then call{" "}
+                  Emergency, even on a weekend? Send this, then call{" "}
                   <a href={BUSINESS.phoneHref} className="font-bold text-white underline underline-offset-4">
                     {BUSINESS.phoneDisplay}
                   </a>
                   . A call gets the fastest answer.
                 </p>
+              )}
+
+              {urgency && urgency !== "down" && (
+                <>
+                  <p className="ghn-mono mt-6 text-[12px] tracking-[0.16em] text-[var(--ghn-acid)]">WHEN WORKS FOR YOU? TAP ALL THAT FIT</p>
+                  <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {WHEN_OPTIONS.map((w) => (
+                      <button
+                        key={w}
+                        type="button"
+                        aria-pressed={when.includes(w)}
+                        onClick={() => setWhen((cur) => (cur.includes(w) ? cur.filter((x) => x !== w) : [...cur, w]))}
+                        className={chip(when.includes(w))}
+                      >
+                        {w}
+                      </button>
+                    ))}
+                  </div>
+                  <input
+                    className="ghn-input mt-2"
+                    value={whenNote}
+                    onChange={(e) => setWhenNote(e.target.value)}
+                    placeholder="Any days that don't work? (optional)"
+                  />
+                  <p className="mt-2 text-[13px] text-white/55">I&rsquo;ll confirm the day with you before I head out.</p>
+                </>
               )}
 
               <p className="ghn-mono mt-6 text-[12px] tracking-[0.16em] text-[var(--ghn-acid)]">WHERE&rsquo;S THE MACHINE?</p>
@@ -535,6 +565,7 @@ export default function RequestForm() {
           <TicketRow k="Priority" v={urgencyLabel} hot={urgency === "down"} />
           <TicketRow k="Location" v={gps ? `GPS ${gpsText}` : [directions, town].filter(Boolean).join(", ")} />
           <TicketRow k="Sitting" v={step >= 2 ? sitting : ""} />
+          <TicketRow k="When" v={urgency === "down" ? "" : [...when, whenNote.trim()].filter(Boolean).join(", ")} />
           <TicketRow k="Customer" v={[name, farm].filter(Boolean).join(" · ")} />
           <div className="mt-4 border-t border-dashed border-black/25 pt-3">
             <p className="ghn-mono text-[10px] leading-relaxed tracking-[0.12em] text-black/50">

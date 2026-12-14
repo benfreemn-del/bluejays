@@ -68,12 +68,13 @@ const jsonLd = {
         name: `${name}, ${state}`,
         containedInPlace: { "@type": "State", name: state },
       })),
-      // "Always open" on his Facebook page: breakdown calls any hour.
+      // Regular hours (Ben 2026-12-14): weekdays 7-6 Mountain (Sharon
+      // Springs is on Mountain time). Weekend/after-hours = emergencies only.
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        opens: "00:00",
-        closes: "23:59",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "07:00",
+        closes: "18:00",
       },
       founder: { "@id": `${SITE_URL}/#dalton` },
       sameAs: ["https://www.facebook.com/profile.php?id=61590245090402"],

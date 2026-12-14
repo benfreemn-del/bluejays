@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendEmailToWithAlert, sendOwnerAlert, sendOwnerEmail } from "@/lib/alerts";
 import { createClientLead } from "@/lib/client-leads";
+import { createJob } from "@/lib/client-jobs";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
 
 /**
@@ -83,6 +84,7 @@ export async function POST(request: NextRequest) {
     gps: str(fd, "gps", 80),
     directions: str(fd, "directions", 300),
     town: str(fd, "town", 80),
+    preferred: str(fd, "preferred", 300),
   };
   const coords = f.gps.match(/^(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
   const mapsLink = coords ? `https://www.google.com/maps?q=${coords[1]},${coords[2]}` : "";
@@ -146,6 +148,7 @@ export async function POST(request: NextRequest) {
     line("Map", mapsLink),
     line("Directions", f.directions),
     line("Nearest town", f.town),
+    line("When works", f.preferred),
     "",
     photoUrls.length ? `Photos (${photoUrls.length}):` : "Photos: none sent",
     ...photoUrls.map((u, i) => `  ${i + 1}. ${u}`),
@@ -173,6 +176,23 @@ export async function POST(request: NextRequest) {
       console.error("[ghn-repair/request] client_leads insert failed:", err);
     }
   }
+
+  // Every request becomes a "new" job on Dalton's board (ghnrepair.com/jobs).
+  await createJob({
+    client_slug: SLUG,
+    lead_id: leadId,
+    source: "web",
+    priority: f.urgency || null,
+    customer_name: [name, f.farm].filter(Boolean).join(" · "),
+    phone: phone || null,
+    email: email || null,
+    town: f.town || null,
+    machine: unit || f.machine || null,
+    issue: [f.symptoms, f.codes && `Codes: ${f.codes}`, f.details].filter(Boolean).join(" · ") || null,
+    preferred: f.preferred || null,
+    maps_link: mapsLink || null,
+    notes: [f.directions && `Directions: ${f.directions}`, photoUrls.length ? `${photoUrls.length} photo(s) in the email` : ""].filter(Boolean).join(" · ") || null,
+  });
 
   const subject = `${down ? "🚨 DOWN" : "🔧"} ${name}${unit || f.machine ? ` · ${unit || f.machine}` : ""}${f.town ? ` (${f.town})` : ""}${photoUrls.length ? ` · ${photoUrls.length} photo${photoUrls.length > 1 ? "s" : ""}` : ""}`;
   await Promise.allSettled([

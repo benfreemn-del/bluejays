@@ -297,7 +297,8 @@ export default function GhnHome() {
           <p className="ghn-mono text-[12px] tracking-[0.2em] text-[var(--ghn-acid)]">HOME BASE</p>
           <h2 className="ghn-display mt-3 text-[48px] leading-[0.9] text-white sm:text-[68px]">Out of Sharon Springs, out to your field.</h2>
           <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-white/70">
-            Farm calls are welcome, any hour. I cover Wallace, Logan, Sherman and Barton counties in Kansas, and Kit Carson, Lincoln,
+            I work Monday to Friday, 7 AM to 6 PM Mountain time. Weekends and after hours are for emergencies, like a machine you need
+            running today to feed cattle. I cover Wallace, Logan, Sherman and Barton counties in Kansas, and Kit Carson, Lincoln,
             Yuma, Kiowa and Prowers counties in Colorado. Mileage is figured from Sharon Springs. Not sure if you&rsquo;re in range? Send
             the request and ask.
           </p>

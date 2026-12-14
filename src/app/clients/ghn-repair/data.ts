@@ -101,11 +101,19 @@ export const SYMPTOMS = [
 ];
 
 export const URGENCY = [
-  { key: "down", label: "Down in the field", sub: "Stopped. Need help now." },
+  { key: "down", label: "Down in the field", sub: "Stopped, and you need it running today (like feeding cattle)." },
   { key: "limping", label: "Running, but not right", sub: "Codes, derate, leaking." },
   { key: "schedule", label: "Schedule it", sub: "Repair when it works for you." },
   { key: "inspect", label: "Inspection", sub: "Pre-season or pre-purchase." },
 ] as const;
+
+/** "When works for you?" choices (skipped for down-in-the-field). They feed
+ *  the job board so Dalton can schedule around the customer. */
+export const WHEN_OPTIONS = ["As soon as you can", "This week", "Next week", "Mornings", "Afternoons"] as const;
+
+/** Regular hours (Ben, 2026-12-14): weekdays 7 AM to 6 PM Mountain. Weekends
+ *  and after hours are for emergencies only (e.g. same-day for cattle feed). */
+export const HOURS_NOTE = "My regular hours are Monday to Friday, 7 AM to 6 PM Mountain time. Weekends and after hours are for emergencies only, like a machine you need running today to feed cattle.";
 
 /** Event the inspection cards fire to pre-fill the request form. */
 export const PRESET_EVENT = "ghn:preset";
