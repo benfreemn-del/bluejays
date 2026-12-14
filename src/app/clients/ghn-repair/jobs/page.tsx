@@ -15,6 +15,10 @@
  *
  * Access: the link Ben sends has ?k=<key>; we keep the key on this phone
  * and strip it from the address bar.
+ *
+ * Preview: /jobs?demo=1 runs the same board on sample jobs that live only
+ * in the browser (no key, nothing saved, no emails), so Ben can show
+ * Dalton the design without handing out the real link.
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -46,6 +50,59 @@ const TIMES = Array.from({ length: 22 }, (_, i) => {
   const m = i % 2 ? "30" : "00";
   return `${String(h).padStart(2, "0")}:${m}`;
 }); // 07:00 … 17:30
+
+const DEMO = "__demo__";
+let demoStore: Job[] | null = null;
+function demoJobs(): Job[] {
+  if (demoStore) return demoStore;
+  const now = Date.now();
+  const hrsAgo = (h: number) => new Date(now - h * 3600_000).toISOString();
+  // Tomorrow-ish weekdays at Mountain wall-clock times (winter = UTC-7).
+  const day = (addDays: number, hh: number) => {
+    const d = new Date(now);
+    d.setUTCDate(d.getUTCDate() + addDays);
+    while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d.setUTCDate(d.getUTCDate() + 1);
+    d.setUTCHours(hh + 7, 0, 0, 0);
+    return d.toISOString();
+  };
+  const base = { email: null, maps_link: null, notes: null, scheduled_at: null, est_hours: null, preferred: null } as const;
+  demoStore = [
+    { ...base, id: "d1", created_at: hrsAgo(0.3), source: "web", status: "new", priority: "Down in the field", customer_name: "Sample: Wade K. · K Bar Farms", phone: "6205550101", town: "Weskan", machine: "2018 John Deere S780", issue: "Engine derate, won't go over 1,200 rpm · Codes: SPN 3251 FMI 0", maps_link: "https://www.google.com/maps?q=38.86,-101.96", notes: "3 photo(s) in the email" },
+    { ...base, id: "d2", created_at: hrsAgo(2), source: "call", status: "new", priority: "Running, but not right", customer_name: "Sample: Jim R.", phone: "7855550102", town: "Oakley", machine: "John Deere 8R 370", issue: "Hydraulics slow when warm", preferred: "This week, Mornings" },
+    { ...base, id: "d3", created_at: hrsAgo(5), source: "text", status: "new", priority: "Inspection", customer_name: "Sample: Cody M.", phone: "7195550103", email: "sample@example.com", town: "Cheyenne Wells, CO", machine: "2014 John Deere 4730 sprayer", issue: "Pre-purchase inspection", preferred: "Next week" },
+    { ...base, id: "d4", created_at: hrsAgo(26), source: "web", status: "scheduled", priority: "Schedule it", customer_name: "Sample: Tom H. · H Farms", phone: "6205550104", town: "Sharon Springs", machine: "John Deere 1770NT planter", issue: "Row unit monitor errors", scheduled_at: day(1, 8), est_hours: 3 },
+    { ...base, id: "d5", created_at: hrsAgo(30), source: "call", status: "scheduled", priority: "Running, but not right", customer_name: "Sample: Luke P.", phone: "7855550105", town: "Wallace", machine: "Peterbilt 389", issue: "DEF warning light", scheduled_at: day(1, 13), est_hours: 2 },
+    { ...base, id: "d6", created_at: hrsAgo(50), source: "web", status: "scheduled", priority: "Inspection", customer_name: "Sample: Kyle D.", phone: "6205550106", town: "Goodland", machine: "2016 John Deere S680", issue: "Pre-season combine inspection", scheduled_at: day(2, 7), est_hours: 4 },
+    { ...base, id: "d7", created_at: hrsAgo(80), source: "text", status: "done", priority: "Down in the field", customer_name: "Sample: Ray S.", phone: "7195550107", town: "Kit Carson, CO", machine: "John Deere 9570R", issue: "No start, cranks fine" },
+  ];
+  return demoStore;
+}
+function demoApi(method: string, body?: unknown) {
+  const store = demoJobs();
+  const b = (body ?? {}) as Record<string, unknown>;
+  if (method === "GET") return { ok: true, jobs: [...store] };
+  if (method === "POST") {
+    const j: Job = {
+      id: `d${Date.now()}`, created_at: new Date().toISOString(), status: "new", source: String(b.source ?? "call"),
+      priority: String(b.priority ?? "") || null, customer_name: String(b.customer_name ?? "New job"), phone: String(b.phone ?? "") || null,
+      email: null, town: String(b.town ?? "") || null, machine: String(b.machine ?? "") || null, issue: String(b.issue ?? "") || null,
+      preferred: String(b.preferred ?? "") || null, maps_link: null, scheduled_at: null, est_hours: null, notes: null,
+    };
+    store.unshift(j);
+    return { ok: true, id: j.id };
+  }
+  const i = store.findIndex((x) => x.id === b.id);
+  if (i < 0) throw new Error("Job not found.");
+  const j = { ...store[i] };
+  const a = String(b.action);
+  if (a === "schedule") Object.assign(j, { status: "scheduled", scheduled_at: new Date(`${b.date}T${b.time}:00-07:00`).toISOString(), est_hours: Number(b.est_hours) || 2 });
+  else if (a === "unschedule") Object.assign(j, { status: "new", scheduled_at: null });
+  else if (a === "done") j.status = "done";
+  else if (a === "reopen") j.status = j.scheduled_at ? "scheduled" : "new";
+  else if (a === "cancel") j.status = "cancelled";
+  store[i] = j;
+  return { ok: true, job: j, emailed: a === "onmyway" || Boolean(b.email_customer) };
+}
 
 const isDown = (j: Job) => /down/i.test(j.priority ?? "");
 const digits = (p: string) => p.replace(/[^\d+]/g, "");
@@ -123,6 +180,11 @@ export default function JobBoard() {
   useEffect(() => {
     const t = setTimeout(() => {
       const url = new URL(window.location.href);
+      if (url.searchParams.get("demo") === "1") {
+        setKey(DEMO);
+        setReady(true);
+        return;
+      }
       const k = url.searchParams.get("k");
       if (k) {
         localStorage.setItem(STORE, k);
@@ -137,6 +199,7 @@ export default function JobBoard() {
 
   const api = useCallback(
     async (method: string, body?: unknown) => {
+      if (key === DEMO) return demoApi(method, body);
       const res = await fetch("/api/clients/ghn-repair/jobs", {
         method,
         headers: { "x-jobs-key": key ?? "", ...(body ? { "Content-Type": "application/json" } : {}) },
@@ -224,6 +287,11 @@ export default function JobBoard() {
         </button>
       </div>
       <p className="mt-1 text-[13px] text-white/45">Web requests land here on their own. Add calls and texts with the button.</p>
+      {key === DEMO && (
+        <p className="mt-3 rounded-xl border border-[var(--ghn-amber)]/50 bg-[var(--ghn-amber)]/10 p-3 text-[13px] text-white/85">
+          Preview with sample jobs. Tap around: nothing is saved and nobody gets a text or email.
+        </p>
+      )}
 
       {adding && <AddJob onSaved={() => { setAdding(false); setTab("new"); load(); }} api={api} />}
       {err && <p className="mt-4 rounded-xl border border-[var(--ghn-red)]/40 bg-[var(--ghn-red)]/10 p-3 text-[14px]">{err}</p>}
