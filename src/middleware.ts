@@ -294,7 +294,8 @@ const CLIENT_DOMAIN_MAP: Record<string, string | DomainRewrite> = {
   // (Dalton approved); SEO files resolve at the root of his domain.
   "ghnrepair.com": {
     base: "/clients/ghn-repair",
-    subpaths: ["/llms.txt", "/sitemap.xml", "/robots.txt"],
+    // + the IndexNow key file (Bing, Yandex, etc.; public by design).
+    subpaths: ["/llms.txt", "/sitemap.xml", "/robots.txt", "/3e263f5c6925a8f35910fac3b984cb4f.txt"],
   },
   // Zenith Sports / TEKKY — multi-page showcase. Phase 1 deliverable
   // ($997 + WA tax, locked 2026-05-20) requires the SEO surfaces
