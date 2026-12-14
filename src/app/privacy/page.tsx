@@ -5,7 +5,7 @@ import { BluejayLogoCircle } from "@/components/BluejayLogo";
 
 const BASE_URL = "https://bluejayportfolio.com";
 const PAGE_URL = `${BASE_URL}/privacy`;
-const LAST_UPDATED = "April 10, 2026";
+const LAST_UPDATED = "December 14, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -49,6 +49,7 @@ const sections = [
     title: "SMS, Email, and Outreach Communications",
     content: [
       "BlueJays may send promotional emails to business owners and representatives regarding our services, including offers to view a free custom website preview. We send promotional SMS text messages ONLY to recipients who have provided express written consent through one of our documented opt-in channels — namely, by ticking the optional SMS consent checkbox on the get-started form at https://bluejayportfolio.com/get-started, by ticking the optional SMS consent checkbox on the post-submit opt-in page at https://bluejayportfolio.com/opt-in-sms/[your-id], or by providing explicit written or recorded verbal consent through another documented channel. SMS consent is OPTIONAL — it is NOT a condition of submitting any form, receiving a website preview, or purchasing any product or service.",
+      "Lead alert texts for BlueJays clients: business owners who are BlueJays clients may opt in at https://bluejayportfolio.com/alerts to receive a text message when a customer sends a request through their BlueJays website. These texts go only to the owner who opted in, contain no marketing, and are limited to up to 10 messages per day. Opting in requires ticking an unchecked consent box and is never a condition of buying any product or service. Message and data rates may apply. Reply STOP to opt out or HELP for help. We keep a record of the consent wording, date, and the number that opted in.",
       "Message frequency may vary (typically 2–4 messages per month per recipient). Message and data rates may apply based on your mobile carrier plan. To opt out of SMS messages at any time, reply STOP — you will receive one final confirmation and no further messages. For additional help, reply HELP or contact us at bluejaycontactme@gmail.com.",
       "Examples of the messages we send include: a link to your free custom website preview, a short follow-up if you have not responded, a link to a booking calendar to discuss your preview, a payment link if you express interest in purchasing, and transactional notices related to an active project.",
       "SMS consent, phone numbers, and mobile opt-in data are NOT shared with, sold to, or rented to any third parties or affiliates for marketing purposes. Phone numbers are used only by BlueJays and our direct messaging-service providers (such as Twilio) to deliver the messages you have consented to receive.",
