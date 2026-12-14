@@ -29,7 +29,7 @@ Mobile, based in Sharon Springs, KS. Kansas: Wallace, Logan, Sherman and Barton 
 
 ## Hours
 
-Open 24 hours, 7 days a week for breakdown calls.
+Monday to Friday, 7 AM to 6 PM Mountain time. Weekends and after hours for emergencies only (for example, equipment needed the same day to feed cattle).
 
 ## Contact
 

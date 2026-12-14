@@ -13,6 +13,8 @@ const body = `User-agent: *
 Allow: /
 Allow: /llms.txt
 Disallow: /clients/ghn-repair/scorecard
+Disallow: /jobs
+Disallow: /clients/ghn-repair/jobs
 
 Sitemap: ${HOST}/sitemap.xml
 `;
