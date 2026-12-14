@@ -32,11 +32,11 @@ const TITLE = "Mobile Farm Equipment & Diesel Repair | GHN Repair | Sharon Sprin
 const DESCRIPTION =
   "Mobile ag and diesel repair from Sharon Springs, Kansas. 13 years as a John Deere technician and Master Tech. Combines, tractors, sprayers, drills and semis fixed where they sit. Request service online or call (620) 282-9726.";
 
-// Towns drawn on the site's own service map (radar-map.tsx).
-const AREA_TOWNS: [string, string][] = [
-  ["Sharon Springs", "Kansas"], ["Goodland", "Kansas"], ["Colby", "Kansas"], ["Oakley", "Kansas"],
-  ["Scott City", "Kansas"], ["Leoti", "Kansas"], ["Tribune", "Kansas"],
-  ["Cheyenne Wells", "Colorado"], ["Burlington", "Colorado"],
+// Service area exactly as Dalton lists it on his Facebook page (2026-12-13).
+const AREA_COUNTIES: [string, string][] = [
+  ["Wallace County", "Kansas"], ["Logan County", "Kansas"], ["Sherman County", "Kansas"], ["Barton County", "Kansas"],
+  ["Kit Carson County", "Colorado"], ["Lincoln County", "Colorado"], ["Yuma County", "Colorado"],
+  ["Kiowa County", "Colorado"], ["Prowers County", "Colorado"],
 ];
 
 const SERVICES = [
@@ -63,10 +63,18 @@ const jsonLd = {
       // Service-area business: town only, no street address published.
       address: { "@type": "PostalAddress", addressLocality: "Sharon Springs", addressRegion: "KS", postalCode: "67758", addressCountry: "US" },
       geo: { "@type": "GeoCoordinates", latitude: 38.8978, longitude: -101.7518 },
-      areaServed: [
-        { "@type": "AdministrativeArea", name: "Wallace County, Kansas" },
-        ...AREA_TOWNS.map(([name, state]) => ({ "@type": "City", name, containedInPlace: { "@type": "State", name: state } })),
-      ],
+      areaServed: AREA_COUNTIES.map(([name, state]) => ({
+        "@type": "AdministrativeArea",
+        name: `${name}, ${state}`,
+        containedInPlace: { "@type": "State", name: state },
+      })),
+      // "Always open" on his Facebook page: breakdown calls any hour.
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "00:00",
+        closes: "23:59",
+      },
       founder: { "@id": `${SITE_URL}/#dalton` },
       sameAs: ["https://www.facebook.com/profile.php?id=61590245090402"],
       knowsAbout: ["John Deere combines", "John Deere tractors", "Self-propelled sprayers", "See & Spray", "Diesel engines", "DEF and emissions systems", "Agricultural equipment diagnostics"],

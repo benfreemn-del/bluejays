@@ -297,9 +297,9 @@ export default function GhnHome() {
           <p className="ghn-mono text-[12px] tracking-[0.2em] text-[var(--ghn-acid)]">HOME BASE</p>
           <h2 className="ghn-display mt-3 text-[48px] leading-[0.9] text-white sm:text-[68px]">Out of Sharon Springs, out to your field.</h2>
           <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-white/70">
-            Farm calls are welcome. Mileage is figured from Sharon Springs, in the middle of Wallace County, a run out toward Goodland,
-            Colby, Oakley, Scott City, Leoti, Tribune and across the line to Cheyenne Wells and Burlington. Not sure if you&rsquo;re in
-            range? Send the request and ask.
+            Farm calls are welcome, any hour. I cover Wallace, Logan, Sherman and Barton counties in Kansas, and Kit Carson, Lincoln,
+            Yuma, Kiowa and Prowers counties in Colorado. Mileage is figured from Sharon Springs. Not sure if you&rsquo;re in range? Send
+            the request and ask.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#request" className="ghn-btn">

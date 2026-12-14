@@ -25,7 +25,11 @@ John Deere Master Tech · Emissions Certified · Spray Application Certified · 
 
 ## Service area
 
-Mobile, based in Sharon Springs, KS. Mileage figured from Sharon Springs. Nearby: Goodland, Colby, Oakley, Scott City, Leoti, Tribune (Kansas); Cheyenne Wells and Burlington (Colorado). Farm calls welcome.
+Mobile, based in Sharon Springs, KS. Kansas: Wallace, Logan, Sherman and Barton counties. Colorado: Kit Carson, Lincoln, Yuma, Kiowa and Prowers counties. Mileage figured from Sharon Springs. Farm calls welcome.
+
+## Hours
+
+Open 24 hours, 7 days a week for breakdown calls.
 
 ## Contact
 
