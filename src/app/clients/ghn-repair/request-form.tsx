@@ -321,6 +321,7 @@ export default function RequestForm() {
                   onChange={(e) => setDetails(e.target.value)}
                   placeholder="When does it happen? Hot or cold? After a rain? Anything you already tried or replaced?"
                 />
+                <p className="mt-2 text-[13px] text-white/55">The more info you give me, the more time I can save you.</p>
               </Field>
 
               <p className="ghn-mono mt-6 text-[12px] tracking-[0.16em] text-[var(--ghn-acid)]">PHOTOS · UP TO {MAX_PHOTOS}</p>

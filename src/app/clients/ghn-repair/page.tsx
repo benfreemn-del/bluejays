@@ -150,7 +150,7 @@ export default function GhnHome() {
             <p className="ghn-mono text-[12px] tracking-[0.2em] text-[var(--ghn-acid)]">SERVICE REQUEST</p>
             <h2 className="ghn-display mt-3 text-[48px] leading-[0.9] text-white sm:text-[68px]">Tell me what broke.</h2>
             <p className="mt-4 text-[17px] leading-relaxed text-white/70">
-              The more I know before I call, the faster you&rsquo;re running. Your work order builds on the right as you go.
+              <span className="font-bold text-white">The more info you give me, the more time I can save you.</span> Your work order builds on the right as you go.
             </p>
           </div>
           <div className="mt-10">
