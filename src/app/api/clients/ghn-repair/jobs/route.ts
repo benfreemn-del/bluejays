@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { sendEmailToWithAlert } from "@/lib/alerts";
 import { createJob, getJob, jobsKeyValid, listJobs, updateJob, type ClientJob } from "@/lib/client-jobs";
 import { isSupabaseConfigured } from "@/lib/supabase";
+import { bookJob } from "@/lib/ghn-booking";
 import { sendOnMyWayEmail } from "@/lib/ghn-notify";
 
 /**
@@ -12,7 +12,7 @@ import { sendOnMyWayEmail } from "@/lib/ghn-notify";
  * Every call needs the board key in the x-jobs-key header.
  *
  * Times: Dalton works on Mountain time (Sharon Springs, Wallace County).
- * The board sends a wall-clock date + time; we convert from America/Denver.
+ * The board sends a wall-clock date + time; bookJob converts from America/Denver.
  */
 
 export const dynamic = "force-dynamic";
@@ -20,54 +20,9 @@ export const runtime = "nodejs";
 
 const SLUG = "ghn-repair";
 const TZ = "America/Denver";
-const BIZ_EMAIL = "ghnrepair@gmail.com";
 
 function denied() {
   return NextResponse.json({ ok: false, error: "This link isn't valid. Ask Ben for the job board link." }, { status: 401 });
-}
-
-/** "2026-12-15" + "09:30" on Mountain wall-clock → UTC ISO string. */
-function mountainToIso(date: string, time: string): string | null {
-  const m = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  const t = time.match(/^(\d{1,2}):(\d{2})$/);
-  if (!m || !t) return null;
-  const asUtc = Date.UTC(+m[1], +m[2] - 1, +m[3], +t[1], +t[2]);
-  // Offset of Denver at that moment (handles daylight time).
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-  }).formatToParts(new Date(asUtc));
-  const g = (k: string) => Number(parts.find((p) => p.type === k)?.value);
-  const shown = Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute"));
-  const offset = shown - asUtc; // negative for Mountain
-  return new Date(asUtc - offset).toISOString();
-}
-
-function fmtMountain(iso: string) {
-  return new Date(iso).toLocaleString("en-US", { timeZone: TZ, weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
-}
-
-async function confirmToCustomer(job: ClientJob) {
-  if (!job.email || !job.scheduled_at) return false;
-  const first = job.customer_name.split(/[ ·]/)[0] || "there";
-  const when = fmtMountain(job.scheduled_at);
-  const body = [
-    `Hi ${first},`,
-    "",
-    `You're on my schedule for ${when} (Mountain time)${job.machine ? ` for the ${job.machine}` : ""}.`,
-    "If that doesn't work, reply to this email or call or text me at (620) 282-9726.",
-    "",
-    "Dalton Richards",
-    "GHN Repair LLC",
-  ].join("\n");
-  return sendEmailToWithAlert({
-    to: job.email,
-    subject: `You're on the schedule: ${when}`,
-    body,
-    replyTo: BIZ_EMAIL,
-    fromName: "Dalton at GHN Repair",
-    clientSlug: SLUG,
-    alertContext: `🔧 GHN Repair schedule confirmation (job ${job.id})`,
-  });
 }
 
 export async function GET(request: NextRequest) {
@@ -115,16 +70,14 @@ export async function PATCH(request: NextRequest) {
     let updated: ClientJob | null = null;
     let emailed = false;
     if (action === "schedule") {
-      const iso = mountainToIso(String(b.date ?? ""), String(b.time ?? ""));
-      if (!iso) return NextResponse.json({ ok: false, error: "Pick a day and a time." }, { status: 400 });
-      const est = Number(b.est_hours);
-      updated = await updateJob(SLUG, id, {
-        status: "scheduled",
-        scheduled_at: iso,
-        est_hours: Number.isFinite(est) && est > 0 ? Math.min(est, 24) : 2,
-        done_at: null,
+      const booked = await bookJob(id, {
+        date: String(b.date ?? ""),
+        time: String(b.time ?? ""),
+        estHours: Number(b.est_hours),
+        emailCustomer: b.email_customer === true,
       });
-      if (b.email_customer === true && updated) emailed = await confirmToCustomer(updated);
+      if (!booked) return NextResponse.json({ ok: false, error: "Pick a day and a time." }, { status: 400 });
+      ({ job: updated, emailed } = booked);
     } else if (action === "unschedule") {
       updated = await updateJob(SLUG, id, { status: "new", scheduled_at: null });
     } else if (action === "done") {

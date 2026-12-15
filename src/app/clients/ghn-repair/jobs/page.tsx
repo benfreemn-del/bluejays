@@ -13,8 +13,10 @@
  * on his calendar in one tap), a pre-written confirmation text he sends
  * from his own phone, and an optional confirmation email to the customer.
  *
- * Access: the link Ben sends has ?k=<key>; we keep the key on this phone
- * and strip it from the address bar.
+ * Access: the link Ben sends has ?k=<key>; we keep the key on this phone and
+ * also keep it in the address. On iPhone, "Add to Home Screen" saves whatever
+ * address is showing and gets its own empty storage, so without the key in
+ * the address that icon opens to a locked page.
  *
  * Preview: /jobs?demo=1 runs the same board on sample jobs that live only
  * in the browser (no key, nothing saved, no emails), so Ben can show
@@ -22,6 +24,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { GCAL_APP_URL, JOB_HOURS, START_TIMES, confirmText, dayKey, digits, firstName as first, gcalLink, hm12, mt, nextWorkday, timeKey } from "@/lib/ghn-schedule";
 
 type Job = {
   id: string;
@@ -42,15 +45,8 @@ type Job = {
   notes: string | null;
 };
 
-const TZ = "America/Denver";
 const STORE = "ghn-jobs-key";
 const PRIORITIES = ["Down in the field", "Running, but not right", "Schedule it", "Inspection"];
-const TIMES = Array.from({ length: 22 }, (_, i) => {
-  const h = 7 + Math.floor(i / 2);
-  const m = i % 2 ? "30" : "00";
-  return `${String(h).padStart(2, "0")}:${m}`;
-}); // 07:00 … 17:30
-
 const DEMO = "__demo__";
 let demoStore: Job[] | null = null;
 function demoJobs(): Job[] {
@@ -105,15 +101,6 @@ function demoApi(method: string, body?: unknown) {
 }
 
 const isDown = (j: Job) => /down/i.test(j.priority ?? "");
-const digits = (p: string) => p.replace(/[^\d+]/g, "");
-const first = (n: string) => n.split(/[ ·]/)[0] || n;
-
-function mt(iso: string, opts: Intl.DateTimeFormatOptions) {
-  return new Date(iso).toLocaleString("en-US", { timeZone: TZ, ...opts });
-}
-function dayKey(iso: string) {
-  return new Date(iso).toLocaleDateString("en-CA", { timeZone: TZ }); // YYYY-MM-DD
-}
 function ago(iso: string) {
   const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
   if (m < 60) return `${Math.max(m, 1)} min ago`;
@@ -121,52 +108,11 @@ function ago(iso: string) {
   if (h < 24) return `${h} hr ago`;
   return `${Math.round(h / 24)} days ago`;
 }
-function hm12(t: string) {
-  const [h, m] = t.split(":").map(Number);
-  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
-}
-/** Next weekday in Mountain time, as YYYY-MM-DD. */
-function nextWorkday() {
-  const d = new Date(new Date().toLocaleString("en-US", { timeZone: TZ }));
-  do d.setDate(d.getDate() + 1);
-  while (d.getDay() === 0 || d.getDay() === 6);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
 function weekendOf(date: string) {
   const [y, m, d] = date.split("-").map(Number);
   const day = new Date(y, m - 1, d).getDay();
   return day === 0 || day === 6;
 }
-function gcalLink(j: Job) {
-  if (!j.scheduled_at) return "#";
-  const start = new Date(j.scheduled_at);
-  const end = new Date(start.getTime() + (j.est_hours ?? 2) * 3600_000);
-  const z = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const details = [
-    j.phone && `Phone: ${j.phone}`,
-    j.machine && `Machine: ${j.machine}`,
-    j.issue && `Problem: ${j.issue}`,
-    j.maps_link && `Pin: ${j.maps_link}`,
-    j.notes && `Notes: ${j.notes}`,
-    "From the GHN job board",
-  ].filter(Boolean).join("\n");
-  const q = new URLSearchParams({
-    action: "TEMPLATE",
-    text: `${first(j.customer_name)}${j.machine ? ` · ${j.machine}` : ""}`,
-    dates: `${z(start)}/${z(end)}`,
-    details,
-    location: j.town ?? "",
-    ctz: TZ,
-  });
-  return `https://calendar.google.com/calendar/render?${q.toString()}`;
-}
-function confirmText(j: Job) {
-  if (!j.scheduled_at || !j.phone) return "#";
-  const when = mt(j.scheduled_at, { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-  const body = `Hi ${first(j.customer_name)}, this is Dalton with GHN Repair. You're on my schedule for ${when}${j.machine ? ` for the ${j.machine}` : ""}. Text me if that doesn't work.`;
-  return `sms:${digits(j.phone)}?&body=${encodeURIComponent(body)}`;
-}
-
 export default function JobBoard() {
   const [key, setKey] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -186,12 +132,13 @@ export default function JobBoard() {
         return;
       }
       const k = url.searchParams.get("k");
-      if (k) {
-        localStorage.setItem(STORE, k);
-        url.searchParams.delete("k");
+      const saved = k || localStorage.getItem(STORE);
+      if (k) localStorage.setItem(STORE, k);
+      else if (saved) {
+        url.searchParams.set("k", saved);
         window.history.replaceState(null, "", url.pathname + url.search);
       }
-      setKey(k || localStorage.getItem(STORE));
+      setKey(saved);
       setReady(true);
     }, 0);
     return () => clearTimeout(t);
@@ -404,6 +351,11 @@ function Card({
           </>
         )}
       </div>
+      {j.status === "scheduled" && (
+        <p className="mt-2 text-[13px] text-white/50">
+          No calendar app? <a href={GCAL_APP_URL} target="_blank" rel="noreferrer" className="text-[var(--ghn-acid)] underline">Get Google Calendar</a>
+        </p>
+      )}
 
       <div className="mt-3 flex flex-wrap gap-2 border-t border-white/10 pt-3">
         {(j.status === "new" || j.status === "scheduled") && (
@@ -481,7 +433,7 @@ function OnMyWay({ j, act }: { j: Job; act: (id: string, action: string, extra?:
 function ScheduleForm({ j, act }: { j: Job; act: (id: string, action: string, extra?: Record<string, unknown>) => Promise<unknown> }) {
   const [date, setDate] = useState(j.scheduled_at ? dayKey(j.scheduled_at) : nextWorkday());
   const [time, setTime] = useState(
-    j.scheduled_at ? mt(j.scheduled_at, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }) : "08:00",
+    j.scheduled_at ? timeKey(j.scheduled_at) : "08:00",
   );
   const [est, setEst] = useState(String(j.est_hours ?? 2));
   const [emailIt, setEmailIt] = useState(Boolean(j.email));
@@ -498,13 +450,13 @@ function ScheduleForm({ j, act }: { j: Job; act: (id: string, action: string, ex
         <label className="text-[12px] text-white/50">
           Start (Mountain)
           <select value={time} onChange={(e) => setTime(e.target.value)} className={`${sel} mt-1`}>
-            {(TIMES.includes(time) ? TIMES : [time, ...TIMES]).map((t) => <option key={t} value={t}>{hm12(t)}</option>)}
+            {(START_TIMES.includes(time) ? START_TIMES : [time, ...START_TIMES]).map((t) => <option key={t} value={t}>{hm12(t)}</option>)}
           </select>
         </label>
         <label className="text-[12px] text-white/50">
           About how long
           <select value={est} onChange={(e) => setEst(e.target.value)} className={`${sel} mt-1`}>
-            {["1", "2", "3", "4", "6", "8", "10"].map((h) => <option key={h} value={h}>{h} hr{h === "1" ? "" : "s"}</option>)}
+            {JOB_HOURS.map((h) => <option key={h} value={h}>{h} hr{h === "1" ? "" : "s"}</option>)}
           </select>
         </label>
       </div>
