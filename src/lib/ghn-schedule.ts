@@ -5,14 +5,6 @@
 
 export const GHN_TZ = "America/Denver";
 
-/**
- * Google Calendar on the App Store. The calendar link below is a universal
- * link (Google lists /calendar/render for its iPhone app), so iOS opens the
- * app when it's installed and the website when it isn't. A web page can't
- * tell which, so we show this link next to the button instead of guessing.
- */
-export const GCAL_APP_URL = "https://apps.apple.com/us/app/google-calendar-get-organized/id909319292";
-
 type Booking = {
   customer_name: string;
   phone: string | null;
@@ -55,29 +47,17 @@ export function nextWorkday() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-/** Pre-filled Google Calendar event for a booked job. */
-export function gcalLink(j: Booking) {
-  if (!j.scheduled_at) return "#";
-  const start = new Date(j.scheduled_at);
-  const end = new Date(start.getTime() + (j.est_hours ?? 2) * 3600_000);
-  const z = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const details = [
-    j.phone && `Phone: ${j.phone}`,
-    j.machine && `Machine: ${j.machine}`,
-    j.issue && `Problem: ${j.issue}`,
-    j.maps_link && `Pin: ${j.maps_link}`,
-    j.notes && `Notes: ${j.notes}`,
-    "From the GHN job board",
-  ].filter(Boolean).join("\n");
-  const q = new URLSearchParams({
-    action: "TEMPLATE",
-    text: `${firstName(j.customer_name)}${j.machine ? ` · ${j.machine}` : ""}`,
-    dates: `${z(start)}/${z(end)}`,
-    details,
-    location: j.town ?? "",
-    ctz: GHN_TZ,
-  });
-  return `https://calendar.google.com/calendar/render?${q.toString()}`;
+/**
+ * The customer's GPS pin, read from the stored Google Maps link (?q=lat,lng).
+ * Dalton uses Apple Maps, so his buttons open the pin there.
+ */
+export function pinCoords(mapsLink: string | null) {
+  const m = (mapsLink ?? "").match(/[?&]q=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/);
+  return m ? { lat: m[1], lng: m[2] } : null;
+}
+export function appleMapsLink(mapsLink: string | null, label: string) {
+  const c = pinCoords(mapsLink);
+  return c ? `https://maps.apple.com/?ll=${c.lat},${c.lng}&q=${encodeURIComponent(label)}` : mapsLink ?? "";
 }
 
 /** Pre-written confirmation text from Dalton's own phone. */

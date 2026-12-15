@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createJob, getJob, jobsKeyValid, listJobs, updateJob, type ClientJob } from "@/lib/client-jobs";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { bookJob } from "@/lib/ghn-booking";
-import { sendOnMyWayEmail } from "@/lib/ghn-notify";
+import { calendarPath, sendOnMyWayEmail } from "@/lib/ghn-notify";
 
 /**
  * Dalton's job board API (ghnrepair.com/jobs).
@@ -21,6 +21,9 @@ export const runtime = "nodejs";
 const SLUG = "ghn-repair";
 const TZ = "America/Denver";
 
+/** The board can't sign links itself, so each job carries its calendar link. */
+const forBoard = (j: ClientJob) => ({ ...j, calendar_url: calendarPath(j.id) });
+
 function denied() {
   return NextResponse.json({ ok: false, error: "This link isn't valid. Ask Ben for the job board link." }, { status: 401 });
 }
@@ -29,7 +32,7 @@ export async function GET(request: NextRequest) {
   if (!jobsKeyValid(SLUG, request.headers.get("x-jobs-key"))) return denied();
   if (!isSupabaseConfigured()) return NextResponse.json({ ok: false, error: "Storage isn't set up." }, { status: 503 });
   try {
-    return NextResponse.json({ ok: true, jobs: await listJobs(SLUG) });
+    return NextResponse.json({ ok: true, jobs: (await listJobs(SLUG)).map(forBoard) });
   } catch (e) {
     return NextResponse.json({ ok: false, error: e instanceof Error ? e.message : "Couldn't load jobs." }, { status: 500 });
   }
@@ -97,7 +100,7 @@ export async function PATCH(request: NextRequest) {
     } else {
       return NextResponse.json({ ok: false, error: "Unknown action." }, { status: 400 });
     }
-    return NextResponse.json({ ok: true, job: updated, emailed });
+    return NextResponse.json({ ok: true, job: updated && forBoard(updated), emailed });
   } catch (e) {
     return NextResponse.json({ ok: false, error: e instanceof Error ? e.message : "Update failed." }, { status: 500 });
   }

@@ -3,6 +3,7 @@ import { sendEmailToWithAlert, sendOwnerAlert, sendOwnerEmail } from "@/lib/aler
 import { createClientLead } from "@/lib/client-leads";
 import { createJob } from "@/lib/client-jobs";
 import { onMyWayLink, pushNewRequest, scheduleLink } from "@/lib/ghn-notify";
+import { appleMapsLink } from "@/lib/ghn-schedule";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
 
 /**
@@ -241,7 +242,7 @@ function workOrderHtml(w: {
     tel ? btn(`tel:${tel}`, `Call ${esc(w.name.split(" ")[0])}`) : "",
     tel ? btn(`sms:${tel}`, "Text back", true) : "",
     w.email ? btn(`mailto:${w.email}?subject=${encodeURIComponent(`GHN Repair ${w.ticket || "work order"}`)}`, "Email back", true) : "",
-    w.mapsLink ? btn(w.mapsLink, "Open the pin in Maps", true) : "",
+    w.mapsLink ? btn(appleMapsLink(w.mapsLink, w.name.split(" ")[0]), "Open the pin in Maps", true) : "",
     w.schedule ? btn(w.schedule, "📅 Schedule it", true) : "",
     w.onMyWay ? btn(w.onMyWay, "🚚 On my way", true) : "",
   ].join("");

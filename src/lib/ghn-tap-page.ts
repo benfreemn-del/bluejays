@@ -20,7 +20,6 @@ button,a.b{display:flex;align-items:center;justify-content:center;min-height:52p
 button{background:#8fe04e;color:#0b0d0a;width:100%}
 a.b{background:#ffffff14;color:#fff;margin-top:8px}
 a.b.main{background:#8fe04e;color:#0b0d0a;margin-top:14px}
-a.t{color:#8fe04e}
 label{display:block;font-size:13px;color:#ece7da99;margin:0 0 12px}
 input[type=date],select{display:block;width:100%;min-height:50px;margin-top:5px;padding:0 12px;border-radius:12px;border:1px solid #ffffff24;background:#161a14;color:#fff;font:16px system-ui,sans-serif;-webkit-appearance:none;appearance:none}
 select{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238fe04e' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
