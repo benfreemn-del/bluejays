@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { sendEmailToWithAlert } from "@/lib/alerts";
 import type { ClientJob } from "@/lib/client-jobs";
-import { digits, firstName } from "@/lib/ghn-schedule";
+import { appleMapsLink, digits, firstName } from "@/lib/ghn-schedule";
 import { esc } from "@/lib/ghn-tap-page";
 
 /**
@@ -21,23 +21,28 @@ const BIZ_EMAIL = "ghnrepair@gmail.com";
 const BIZ_PHONE = "(620) 282-9726";
 const env = (k: string) => (process.env[k] ?? "").replace(/\\n/g, "").trim();
 
+type AlertLink = "onmyway" | "schedule" | "calendar";
+
 /** Per-job token for a one-tap alert link (keyed off the board key). */
-function jobToken(kind: "onmyway" | "schedule", jobId: string): string {
+function jobToken(kind: AlertLink, jobId: string): string {
   return createHmac("sha256", env("GHN_JOBS_KEY") || "unset").update(`${kind}:${jobId}`).digest("base64url").slice(0, 24);
 }
-function jobTokenValid(kind: "onmyway" | "schedule", jobId: string, t: string | null): boolean {
+function jobTokenValid(kind: AlertLink, jobId: string, t: string | null): boolean {
   if (!t || !env("GHN_JOBS_KEY")) return false;
   const a = Buffer.from(jobToken(kind, jobId));
   const b = Buffer.from(t);
   return a.length === b.length && timingSafeEqual(a, b);
 }
-const jobLink = (kind: "onmyway" | "schedule", jobId: string) =>
+const jobLink = (kind: AlertLink, jobId: string) =>
   `${SITE}/api/clients/ghn-repair/jobs/${kind}?id=${jobId}&t=${jobToken(kind, jobId)}`;
 
 export const onMyWayTokenValid = (jobId: string, t: string | null) => jobTokenValid("onmyway", jobId, t);
 export const onMyWayLink = (jobId: string) => jobLink("onmyway", jobId);
 export const scheduleTokenValid = (jobId: string, t: string | null) => jobTokenValid("schedule", jobId, t);
 export const scheduleLink = (jobId: string) => jobLink("schedule", jobId);
+export const calendarTokenValid = (jobId: string, t: string | null) => jobTokenValid("calendar", jobId, t);
+/** Path only, so it stays on whatever host the page is open on. */
+export const calendarPath = (jobId: string) => jobLink("calendar", jobId).slice(SITE.length);
 
 /** Pre-written text from Dalton's own phone. */
 export function onMyWaySms(job: Pick<ClientJob, "customer_name" | "phone">, etaMin?: number) {
@@ -83,7 +88,7 @@ export async function pushNewRequest(job: Pick<ClientJob, "id" | "customer_name"
     links.push(`<a href="tel:${digits(job.phone)}">📞 Call ${esc(firstName(job.customer_name))}</a>`);
     links.push(`<a href="sms:${digits(job.phone)}">💬 Text</a>`);
   }
-  if (job.maps_link) links.push(`<a href="${esc(job.maps_link)}">📍 Map pin</a>`);
+  if (job.maps_link) links.push(`<a href="${esc(appleMapsLink(job.maps_link, firstName(job.customer_name)))}">📍 Map pin</a>`);
   links.push(`<a href="${esc(scheduleLink(job.id))}">📅 Schedule it</a>`);
   links.push(`<a href="${esc(onMyWayLink(job.id))}">🚚 On my way</a>`);
   // Pushover cuts the message off at 1,024 characters and the links sit at the

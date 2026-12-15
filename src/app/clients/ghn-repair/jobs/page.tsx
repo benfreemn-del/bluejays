@@ -9,8 +9,8 @@
  *   Schedule    → booked jobs grouped by day, with the hours each day holds.
  *   Done        → the last 30 days.
  *
- * Scheduling a job gives him: an "Add to Google Calendar" button (puts it
- * on his calendar in one tap), a pre-written confirmation text he sends
+ * Scheduling a job gives him: an "Add to Apple Calendar" button (puts it
+ * on his iPhone calendar), a pre-written confirmation text he sends
  * from his own phone, and an optional confirmation email to the customer.
  *
  * Access: the link Ben sends has ?k=<key>; we keep the key on this phone and
@@ -24,7 +24,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { GCAL_APP_URL, JOB_HOURS, START_TIMES, confirmText, dayKey, digits, firstName as first, gcalLink, hm12, mt, nextWorkday, timeKey } from "@/lib/ghn-schedule";
+import { JOB_HOURS, START_TIMES, appleMapsLink, confirmText, dayKey, digits, firstName as first, hm12, mt, nextWorkday, timeKey } from "@/lib/ghn-schedule";
 
 type Job = {
   id: string;
@@ -43,7 +43,11 @@ type Job = {
   scheduled_at: string | null;
   est_hours: number | null;
   notes: string | null;
+  calendar_url?: string;
 };
+
+// Preview jobs aren't in the database, so they share one sample calendar event.
+const DEMO_CALENDAR = "/api/clients/ghn-repair/jobs/calendar?demo=1";
 
 const STORE = "ghn-jobs-key";
 const PRIORITIES = ["Down in the field", "Running, but not right", "Schedule it", "Inspection"];
@@ -343,19 +347,14 @@ function Card({
       <div className="mt-3 flex flex-wrap gap-2">
         {j.phone && <a href={`tel:${digits(j.phone)}`} className={`${link} bg-[var(--ghn-acid)] text-[#0b0d0a]`}>Call</a>}
         {j.phone && <a href={`sms:${digits(j.phone)}`} className={`${link} bg-white/10 text-white`}>Text</a>}
-        {j.maps_link && <a href={j.maps_link} target="_blank" rel="noreferrer" className={`${link} bg-white/10 text-white`}>Map pin</a>}
+        {j.maps_link && <a href={appleMapsLink(j.maps_link, first(j.customer_name))} target="_blank" rel="noreferrer" className={`${link} bg-white/10 text-white`}>Map pin</a>}
         {j.status === "scheduled" && (
           <>
-            <a href={gcalLink(j)} target="_blank" rel="noreferrer" className={`${link} bg-white text-[#0b0d0a]`}>+ Google Calendar</a>
+            <a href={j.calendar_url ?? DEMO_CALENDAR} className={`${link} bg-white text-[#0b0d0a]`}>+ Apple Calendar</a>
             {j.phone && <a href={confirmText(j)} className={`${link} bg-white/10 text-white`}>Text confirmation</a>}
           </>
         )}
       </div>
-      {j.status === "scheduled" && (
-        <p className="mt-2 text-[13px] text-white/50">
-          No calendar app? <a href={GCAL_APP_URL} target="_blank" rel="noreferrer" className="text-[var(--ghn-acid)] underline">Get Google Calendar</a>
-        </p>
-      )}
 
       <div className="mt-3 flex flex-wrap gap-2 border-t border-white/10 pt-3">
         {(j.status === "new" || j.status === "scheduled") && (
@@ -483,7 +482,7 @@ function ScheduleForm({ j, act }: { j: Job; act: (id: string, action: string, ex
       >
         {saving ? "Saving…" : "Put it on the schedule"}
       </button>
-      <p className="mt-2 text-[12px] text-white/45">Then tap &ldquo;+ Google Calendar&rdquo; on the card to add it to your calendar.</p>
+      <p className="mt-2 text-[12px] text-white/45">Then tap &ldquo;+ Apple Calendar&rdquo; on the card to add it to your calendar.</p>
     </div>
   );
 }

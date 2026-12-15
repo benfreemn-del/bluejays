@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getJob, type ClientJob } from "@/lib/client-jobs";
 import { bookJob } from "@/lib/ghn-booking";
-import { scheduleTokenValid } from "@/lib/ghn-notify";
-import { GCAL_APP_URL, JOB_HOURS, START_TIMES, confirmText, dayKey, firstName, gcalLink, hm12, mt, nextWorkday, timeKey } from "@/lib/ghn-schedule";
+import { calendarPath, scheduleTokenValid } from "@/lib/ghn-notify";
+import { JOB_HOURS, START_TIMES, confirmText, dayKey, firstName, hm12, mt, nextWorkday, timeKey } from "@/lib/ghn-schedule";
 import { esc, tapPage } from "@/lib/ghn-tap-page";
 
 /**
  * One-tap "Schedule it" from Dalton's phone alert or work order email.
- *   GET  → pick a day, time and length. Once booked, shows "Add to Google
+ *   GET  → pick a day, time and length. Once booked, shows "Add to Apple
  *          Calendar" and a pre-written confirmation text.
  *   POST → saves it to the job board, then redirects back to GET so a
  *          refresh can't book (or email the customer) twice.
@@ -69,10 +69,9 @@ export async function GET(request: NextRequest) {
     "On the schedule",
     `<div class="ok"><h1>On the schedule</h1>${who(job)}<p class="when">${esc(when)} · ~${job.est_hours ?? 2}&nbsp;hr</p>
 ${emailed === "1" ? `<p>${esc(first)} got an email with the day and time.</p>` : emailed === "0" ? `<p class="warn">It&rsquo;s booked, but the email to ${esc(first)} didn&rsquo;t send. Text them instead.</p>` : ""}</div>
-<a class="b main" href="${esc(gcalLink(job))}">Add to Google Calendar</a>
-<p>Don&rsquo;t have the app? <a class="t" href="${GCAL_APP_URL}">Get Google Calendar</a>, then come back and tap the button.</p>
+<a class="b main" href="${esc(calendarPath(job.id))}">Add to Apple Calendar</a>
 ${job.phone ? `<a class="b" href="${esc(confirmText(job))}">Text ${esc(first)} the time</a>` : ""}
-<details><summary>Change the day or time</summary>${form(request, job)}<p>If it&rsquo;s already on your Google Calendar, move it there too.</p></details>`,
+<details><summary>Change the day or time</summary>${form(request, job)}<p>If it&rsquo;s already on your calendar, move it there too.</p></details>`,
   );
 }
 
