@@ -1,0 +1,104 @@
+/* Legacy Homes & ADUs. Colors come off a jobsite: fog, fir, tape-measure
+   yellow, chalk-line blue, framing lumber. */
+.lh-root {
+  --lh-fog: #e8edea;
+  --lh-ink: #14211d;
+  --lh-fir: #1f4438;
+  --lh-tape: #f6c51b;
+  --lh-chalk: #2d5bd7;
+  background: var(--lh-fog);
+  color: var(--lh-ink);
+  font-family: var(--font-lh), system-ui, sans-serif;
+  font-size: 17px;
+}
+.lh-root ::selection { background: var(--lh-tape); color: var(--lh-ink); }
+.lh-root :focus-visible { outline: 3px solid var(--lh-chalk); outline-offset: 3px; }
+.lh-dark :focus-visible { outline-color: var(--lh-tape); }
+.lh-wide { font-stretch: 118%; letter-spacing: -0.02em; text-wrap: balance; }
+
+/* Buttons */
+.lh-btn, .lh-btn-line {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 26px; border-radius: 6px;
+  font-size: 18px; font-weight: 700; transition: background-color .18s, color .18s, transform .18s;
+}
+.lh-btn { background: var(--lh-tape); color: var(--lh-ink); }
+.lh-btn:hover { background: #ffd848; }
+.lh-btn:active, .lh-btn-line:active { transform: translateY(1px); }
+.lh-btn-line { min-height: 46px; padding: 0 20px; font-size: 17px; box-shadow: inset 0 0 0 2px currentColor; }
+.lh-btn-line:hover, .lh-btn-line[aria-pressed="true"] { background: var(--lh-ink); color: #fff; box-shadow: inset 0 0 0 2px var(--lh-ink); }
+.lh-link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--lh-chalk); }
+.lh-link:hover { color: var(--lh-chalk); }
+
+.lh-chip { min-height: 40px; padding: 0 12px; border-radius: 6px; font-size: 15px; font-weight: 700; background: rgba(20,33,29,.08); transition: background-color .18s; }
+.lh-chip:hover { background: rgba(20,33,29,.16); }
+.lh-chip[aria-pressed="true"] { background: var(--lh-ink); color: #fff; }
+.lh-chip-dark { min-height: 44px; padding: 0 16px; font-size: 16px; background: rgba(255,255,255,.14); color: #fff; }
+.lh-chip-dark:hover { background: rgba(255,255,255,.24); }
+.lh-chip-dark[aria-pressed="true"] { background: var(--lh-tape); color: var(--lh-ink); }
+
+/* The build: stages settle in from just above, framing draws itself. */
+.lh-stage { opacity: 0; transform: translateY(-16px); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.lh-stage.is-on { opacity: 1; transform: none; }
+.lh-fade { opacity: 0; transition: opacity .4s; }
+.lh-fade.is-on { opacity: 1; }
+.lh-frame { transform: none; }
+.lh-frame line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .55s ease-out; }
+.lh-frame.is-on line { stroke-dashoffset: 0; }
+.lh-unit { transition: x .25s, y .25s, width .25s, height .25s; }
+
+.lh-panel { position: relative; margin: -14px auto 0; max-width: 560px; background: #fff; border-radius: 10px; padding: 18px 18px 14px; box-shadow: 0 22px 44px -28px rgba(20,33,29,.55); }
+
+/* Tape measure slider: case on the left, hook on the thumb. */
+.lh-tape { position: relative; height: 48px; margin-top: 8px; }
+.lh-tape::before { content: ""; position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: rgba(20,33,29,.2); }
+.lh-tape-blade {
+  position: absolute; left: 0; top: 10px; height: 28px; border-radius: 3px;
+  width: calc(14px + (100% - 28px) * var(--pull));
+  background:
+    repeating-linear-gradient(90deg, var(--lh-ink) 0 1.5px, transparent 1.5px 40px) 0 0 / 100% 16px no-repeat,
+    repeating-linear-gradient(90deg, rgba(20,33,29,.75) 0 1px, transparent 1px 10px) 0 0 / 100% 9px no-repeat,
+    linear-gradient(#ffdc55, #f3bd0c);
+  transition: width .2s ease-out;
+}
+.lh-tape input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 48px; margin: 0; background: transparent; cursor: grab; }
+.lh-tape input:active { cursor: grabbing; }
+.lh-tape input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 44px; border-radius: 5px; background: var(--lh-ink); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(20,33,29,.4); }
+.lh-tape input::-moz-range-thumb { width: 22px; height: 38px; border-radius: 5px; background: var(--lh-ink); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(20,33,29,.4); }
+.lh-tape input::-webkit-slider-runnable-track { height: 48px; display: flex; align-items: center; }
+
+.lh-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 36px; background: transparent; cursor: pointer; }
+.lh-range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: rgba(255,255,255,.28); }
+.lh-range::-moz-range-track { height: 6px; border-radius: 3px; background: rgba(255,255,255,.28); }
+.lh-range::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -13px; width: 22px; height: 32px; border-radius: 5px; background: var(--lh-tape); }
+.lh-range::-moz-range-thumb { width: 22px; height: 32px; border: 0; border-radius: 5px; background: var(--lh-tape); }
+
+/* Permit guide */
+.lh-place { text-align: left; padding: 18px 16px; border-bottom: 2px solid var(--lh-ink); transition: background-color .18s, color .18s; }
+.lh-place:hover { background: rgba(20,33,29,.07); }
+.lh-place[aria-pressed="true"] { background: var(--lh-ink); color: #fff; }
+.lh-check { position: relative; padding-left: 34px; }
+.lh-check::before { content: ""; position: absolute; left: 4px; top: .35em; width: 9px; height: 17px; border: solid var(--lh-chalk); border-width: 0 4px 4px 0; transform: rotate(42deg); }
+
+/* Photos */
+.lh-photo { position: relative; overflow: hidden; border-radius: 8px; background: #c9d3cd; }
+.lh-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lh-photo figcaption { position: absolute; left: 10px; bottom: 10px; background: var(--lh-ink); color: #fff; font-size: 14px; font-weight: 600; padding: 5px 10px; border-radius: 4px; }
+
+/* Form */
+.lh-form { background: #fff; color: var(--lh-ink); border-radius: 10px; padding: 24px; }
+@media (min-width: 640px) { .lh-form { padding: 36px; } }
+.lh-form label { font-size: 16px; font-weight: 700; }
+.lh-form input:not([type="file"]), .lh-form select, .lh-form textarea {
+  display: block; width: 100%; margin-top: 7px; min-height: 50px; padding: 11px 13px; border-radius: 6px;
+  border: 2px solid rgba(20,33,29,.32); background: #fff; color: var(--lh-ink); font: inherit; font-size: 17px; font-weight: 500;
+}
+.lh-form input::placeholder, .lh-form textarea::placeholder { color: #5b6a64; }
+.lh-form input:focus, .lh-form select:focus, .lh-form textarea:focus { border-color: var(--lh-chalk); outline: none; }
+.lh-upload { display: flex; align-items: center; justify-content: center; min-height: 56px; border: 2px dashed rgba(20,33,29,.45); border-radius: 6px; cursor: pointer; }
+.lh-upload:hover { border-color: var(--lh-chalk); }
+.lh-upload:focus-within { outline: 3px solid var(--lh-chalk); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lh-root *, .lh-root *::before { transition: none !important; animation: none !important; }
+}

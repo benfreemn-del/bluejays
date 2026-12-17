@@ -16,6 +16,7 @@ const HIDE_PATTERNS = [
   /^\/test-cohort/,
   // Client sites with their own brand-colored progress bar
   /^\/clients\/ghn-repair/,
+  /^\/clients\/legacy-homes-adus/,
 ];
 
 export default function ScrollProgressBar() {
