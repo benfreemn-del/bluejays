@@ -118,6 +118,12 @@ const CLIENT_SITES: Record<string, ClientSite> = {
     kind: "external",
     href: "https://ghnrepair.com",
   },
+  // Legacy Homes & ADUs (Jack Helmkamp). Private draft built 2026-12-16,
+  // noindex, form unwired until Ben approves launch.
+  "legacy-homes-adus": {
+    kind: "internal",
+    href: "/clients/legacy-homes-adus",
+  },
   // WAYS Executive Sedan — luxury chauffeur service.
   "ways-executive-sedan": {
     kind: "internal",
