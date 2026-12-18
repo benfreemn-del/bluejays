@@ -498,3 +498,12 @@
   .oit-home section.oit-section, .oit-home section.calculator, .oit-home section.faq-section, .oit-home section.book { padding: 72px 0 !important; }
   .oit-home section.oit-band { padding: 80px 0 !important; }
 }
+
+/* Luke's requested lines (restored 2026-12-18) */
+.oit-hero-trust { color: rgba(250,246,238,.78); font-size: 1rem; line-height: 1.6; max-width: 540px; margin: -18px 0 34px; }
+.oit-hero-trust strong { color: var(--heat-a); }
+.oit-addons-intro { font: 500 1.15rem/1.55 var(--display); color: var(--ink); max-width: 760px; margin: 0 0 26px; }
+.oit-addons-local { margin: 22px 0 0; color: var(--ink-soft); font-size: .95rem; }
+.oit-addon-list strong::after { content: none; }
+.oit-addon-list em { font: 700 .82rem var(--sans); font-style: normal; color: var(--heat-b); margin-top: 6px; }
+.oit-addon-list .oit-addon-pkg em { color: var(--heat-a); }
