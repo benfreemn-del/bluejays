@@ -576,3 +576,14 @@
 }
 .oit-ticker-track span { font-style: normal; }
 @media (max-width: 760px) { .oit-ticker { display: none; } #services { padding-top: 72px !important; } }
+
+/* ---------- Google reviews (plain text, 2026-12-18) ---------- */
+#reviews { background: var(--cream-warm); }
+.oit-reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 26px; }
+.oit-review { margin: 0; background: var(--bone); border: 1px solid var(--line); border-radius: var(--oit-r); padding: 30px 28px; display: flex; flex-direction: column; gap: 16px; }
+.oit-stars { color: #e8a317; font-size: 1.35rem; letter-spacing: 3px; }
+.oit-review blockquote { margin: 0; font: 400 1.12rem/1.7 var(--serif); color: var(--ink); flex: 1; }
+.oit-review figcaption { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--line-soft); padding-top: 14px; }
+.oit-review figcaption strong { font: 700 1.05rem var(--sans); color: var(--ink); }
+.oit-review figcaption span { font-size: .95rem; color: var(--ink-soft); }
+@media (max-width: 1024px) { .oit-reviews { grid-template-columns: 1fr; max-width: 640px; } }
