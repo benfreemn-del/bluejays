@@ -1,3 +1,4 @@
+window.__oitLoadedAt = Date.now();
 /* ==========================================================================
    Olympic Inspections & Testing — main.js
    Cost calculator, booking form, FAQ, nav, reveal observer.
@@ -470,6 +471,10 @@
       if (!ZIP_RE.test(zip)) {
         setFieldError("bookZip", "bookZipError", "Please enter a valid 5-digit ZIP code.");
         hasError = true;
+      } else if (!/^9[89]/.test(zip)) {
+        // Spam guard + service area: every office is in Washington (98/99 ZIPs).
+        setFieldError("bookZip", "bookZipError", "We only serve Washington. Please enter a Washington ZIP code (starts with 98 or 99), or call (360) 670-3367.");
+        hasError = true;
       }
 
       if (hasError) {
@@ -514,6 +519,9 @@
         estimateLow: estimateLow,
         estimateHigh: estimateHigh,
         notes: combinedNotes,
+        // Spam guards: a hidden field people never see + time on the page.
+        hp: (fd.get("company_website") || "").toString(),
+        elapsedMs: Date.now() - (window.__oitLoadedAt || 0),
       };
 
       function resetButton() {

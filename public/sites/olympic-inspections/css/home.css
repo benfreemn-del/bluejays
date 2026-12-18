@@ -335,7 +335,7 @@
 .oit-band-bg {
   position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, rgba(12,25,19,.92) 20%, rgba(12,25,19,.5)),
-              url("https://images.unsplash.com/photo-1567688993206-43c34131b21f?w=2000&q=70&auto=format&fit=crop") center / cover;
+              url("/sites/olympic-inspections/img/rain-glass-1440.webp") center / cover;
 }
 .oit-band-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
 .oit-band h2 { font: 800 clamp(2rem, 4.4vw, 3.4rem)/1.04 var(--display); letter-spacing: -.025em; margin: 0 0 14px; color: var(--cream); max-width: 760px; }
@@ -362,7 +362,7 @@
 .oit-forest-bg {
   position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(12,25,19,.9), rgba(12,25,19,.74) 40%, rgba(12,25,19,.95)),
-              url("https://images.unsplash.com/photo-1659692812197-af24255835bc?w=2000&q=70&auto=format&fit=crop") center / cover;
+              url("/sites/olympic-inspections/img/forest-1440.webp") center / cover;
 }
 .oit-section--forest .oit-head h2 { color: var(--cream); }
 .oit-section--forest .oit-head p { color: rgba(250,246,238,.75); }
@@ -587,3 +587,16 @@
 .oit-review figcaption strong { font: 700 1.05rem var(--sans); color: var(--ink); }
 .oit-review figcaption span { font-size: .95rem; color: var(--ink-soft); }
 @media (max-width: 1024px) { .oit-reviews { grid-template-columns: 1fr; max-width: 640px; } }
+.oit-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- big call line in the hero (older callers prefer the phone) ---------- */
+.oit-hero-call {
+  display: inline-grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 14px; align-items: center;
+  margin-top: 26px; padding: 14px 22px 14px 16px; border-radius: 16px; text-decoration: none;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); color: #fff;
+}
+.oit-hero-call:hover { background: rgba(255,255,255,.14); }
+.oit-hero-call svg { grid-row: 1 / 3; width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--fern); color: var(--night); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.oit-hero-call span { font: 600 .95rem var(--sans); color: rgba(255,255,255,.85); }
+.oit-hero-call strong { font: 800 1.9rem/1.1 var(--display); color: #fff; letter-spacing: -.01em; }
+@media (max-width: 760px) { .oit-hero-call { display: none; } }

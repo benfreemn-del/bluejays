@@ -65,6 +65,8 @@ export async function POST(req: NextRequest) {
     estimateLow?: number;
     estimateHigh?: number;
     notes?: string;
+    hp?: string;
+    elapsedMs?: number;
   };
   try {
     body = await req.json();
@@ -74,6 +76,30 @@ export async function POST(req: NextRequest) {
       { status: 400, headers: CORS },
     );
   }
+
+  // ── Spam guards (2026-12-18). The form was getting marketing spam with
+  // out-of-state addresses. (1) Honeypot filled, or sent under 3s after
+  // the page loaded: pretend success, store nothing. (2) Non-WA ZIP:
+  // visible error so a real person can fix it. (3) Sales-pitch wording:
+  // still saved and Ben is still emailed, but Luke is not pinged.
+  if ((body.hp || "").trim() || (typeof body.elapsedMs === "number" && body.elapsedMs < 3000)) {
+    console.warn("[oit-bookings] spam guard tripped (honeypot/too fast)");
+    return NextResponse.json({ ok: true }, { headers: CORS });
+  }
+  const zipMatch = (body.address || "").match(/\b(\d{5})(?:-\d{4})?\s*$/);
+  if (zipMatch && !/^9[89]/.test(zipMatch[1])) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "outside_service_area",
+        message: "We only serve Washington. Please enter a Washington ZIP code (starts with 98 or 99)",
+      },
+      { status: 400, headers: CORS },
+    );
+  }
+  const SPAM_RE =
+    /\b(seo|backlinks?|negative reviews|fake (negative )?reviews|marketing (agency|services)|rank(ing)? (your|on google)|web ?design services|lead generation|guest post|job openings|valuable (insights|data))\b/i;
+  const likelySpam = SPAM_RE.test(body.notes || "");
 
   const name = (body.name || "").trim();
   const email = (body.email || "").trim().toLowerCase();
@@ -273,7 +299,7 @@ export async function POST(req: NextRequest) {
       const owners = await listOwnersWithPrefsForClient(SLUG);
       const ownerSends: Promise<unknown>[] = [];
       for (const o of owners) {
-        if (o.prefs.new_lead_email === "instant") {
+        if (o.prefs.new_lead_email === "instant" && !likelySpam) {
           ownerSends.push(
             sendEmailToWithAlert({
               to: o.email,
@@ -292,7 +318,7 @@ export async function POST(req: NextRequest) {
     }
     // Global owner SMS (Ben). Tagged with slug so /spending counts it
     // against OIT.
-    await sendOwnerAlert(smsMessage, { clientSlug: SLUG }).catch((err) =>
+    if (!likelySpam) await sendOwnerAlert(smsMessage, { clientSlug: SLUG }).catch((err) =>
       console.error("[oit-bookings] owner SMS failed:", err),
     );
     // Ben also gets the FULL detailed email (separate from the terse
@@ -300,7 +326,7 @@ export async function POST(req: NextRequest) {
     // mirrors the OIT-owner subject so it's filterable. Fire-and-forget;
     // failure logs to Vercel but doesn't block.
     sendOwnerEmail({
-      subject: `🛠 OIT booking — ${name}`,
+      subject: `${likelySpam ? "[likely spam] " : ""}🛠 OIT booking — ${name}`,
       body: fullMessage,
       clientSlug: SLUG,
     }).catch((err) =>
