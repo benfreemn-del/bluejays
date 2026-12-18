@@ -38,6 +38,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/sites/olympic-inspections/css/styles.css">
+    <!-- Homepage-only layer (2026-12 revamp). Kept separate so the 50+
+         town/service pages that share styles.css are untouched. -->
+    <link rel="stylesheet" href="/sites/olympic-inspections/css/home.css">
     <!-- Favicon — same brand mark, browsers down-scale to tab size. -->
     <link rel="icon" type="image/png" href="/sites/olympic-inspections/logo.png?v=2">
     <link rel="shortcut icon" type="image/png" href="/sites/olympic-inspections/logo.png?v=2">
@@ -174,26 +177,20 @@
           },
           {
             "@type": "Offer",
-            "itemOffered": { "@type": "Service", "name": "Air Sample" },
-            "price": "85",
+            "itemOffered": { "@type": "Service", "name": "Air Sample (first sample, includes outdoor control)" },
+            "price": "250",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Additional Air Sample" },
+            "price": "100",
             "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
             "itemOffered": { "@type": "Service", "name": "Surface / Swab Sample" },
-            "price": "55",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": { "@type": "Service", "name": "Thermal / Infrared Scan" },
-            "price": "95",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": { "@type": "Service", "name": "Priority 24-Hour Report" },
-            "price": "150",
+            "price": "100",
             "priceCurrency": "USD"
           },
           {
@@ -328,7 +325,7 @@
           "name": "How much does a mold inspection cost in Washington?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Full mold inspections start at just $150 — the most affordable, certified, quality-driven option in Washington State. Thermal/infrared scanning is included in every inspection. Lab samples (air or surface) are priced separately so you only pay for what you actually need."
+            "text": "Full mold inspections start at $150 for homes up to 1,500 sqft, plus $50 per additional 500 sqft. Thermal/infrared scanning is included in every inspection. Lab samples (air or surface) are priced separately so you only pay for what you actually need."
           }
         },
         {
@@ -343,32 +340,28 @@
     }
     </script>
 </head>
-<body>
+<body class="oit-home">
+
+    <!-- 2026-12 REVAMP (BlueJays). One job per section, no repeats:
+         hero -> services -> how it works + sample report -> why ->
+         estimate -> areas -> about -> FAQ -> book. Calculator, booking
+         form and FAQ keep their original IDs/classes so js/main.js is
+         unchanged. Luke's rules still hold: add-ons secondary, no
+         add-on prices, never name the lab, MVOC sits with mold. -->
 
     <!-- NAV -->
     <nav id="navbar">
         <div class="container nav-inner">
             <a href="#home" class="nav-logo" aria-label="Olympic Inspections & Testing home">
-                <!-- Logo refresh 2026-05-19: full-color brand mark
-                     (mountain + cabin + magnifier + OIT wordmark).
-                     Rendered natively as an <img> — no mask or
-                     filter needed. -->
-                <img
-                    src="/sites/olympic-inspections/logo.png"
-                    alt="Olympic Inspections &amp; Testing"
-                    class="nav-brand-img"
-                    width="240"
-                    height="240"
-                />
+                <img src="/sites/olympic-inspections/logo.png" alt="Olympic Inspections &amp; Testing" class="nav-brand-img" width="240" height="240" />
             </a>
             <div class="nav-links">
                 <a href="#services">Services</a>
-                <a href="#add-ons">Air Quality</a>
-                <a href="#markets">Markets</a>
-                <a href="#locations">Locations</a>
-                <a href="#about">About</a>
+                <a href="#process">How It Works</a>
                 <a href="#calculator">Pricing</a>
+                <a href="#areas">Areas</a>
                 <a href="#faq">FAQ</a>
+                <a href="tel:3606703367" class="oit-nav-phone">(360) 670-3367</a>
                 <a href="#book" class="nav-cta">Book Inspection</a>
             </div>
             <button class="hamburger" aria-label="Open menu" id="hamburgerBtn">
@@ -381,54 +374,37 @@
     <div class="mobile-drawer" id="mobileDrawer">
         <button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
         <a href="#services">Services</a>
-        <a href="#add-ons">Air Quality Testing</a>
-        <a href="#markets">Markets</a>
-        <a href="#locations">Locations</a>
-        <a href="#about">About</a>
         <a href="#process">How It Works</a>
         <a href="#calculator">Pricing</a>
+        <a href="#areas">Areas We Serve</a>
+        <a href="#about">About</a>
         <a href="#faq">FAQ</a>
+        <a href="tel:3606703367">Call (360) 670-3367</a>
         <a href="#book">Book Inspection</a>
     </div>
 
     <!-- HERO -->
-    <section id="home" class="hero">
+    <section id="home" class="hero oit-hero">
         <div class="container">
             <div class="hero-grid">
                 <div class="hero-content reveal">
-                    <span class="hero-eyebrow hero-eyebrow--glow">Upfront pricing &middot; No hidden fees</span>
+                    <span class="hero-eyebrow hero-eyebrow--glow">Independent mold inspection &middot; Washington</span>
                     <h1><span class="accent">Breathe Easier</span> Indoors.</h1>
-                    <p class="hero-subhead">Mold, radon, air quality, and water testing &mdash; a clear picture of what you&rsquo;re breathing, in plain English.</p>
-                    <p class="lead">Family-owned mold and air quality testing for homes and businesses across Washington. Honest answers. Lab-backed reports. No remediation upsell.</p>
-                    <p class="hero-trustline">Independent and family-owned. We don&rsquo;t offer remediation, so our only job is to give you honest results.</p>
+                    <p class="oit-hero-sub">Mold inspections from <strong>$150</strong>, with lab-backed answers in plain English. We don&rsquo;t do remediation, so we have nothing to sell you but the truth.</p>
                     <div class="hero-ctas">
                         <a href="#book" class="btn-primary">Book an Inspection</a>
-                        <a href="#calculator" class="btn-outline">Get an Estimate</a>
+                        <a href="#calculator" class="btn-outline">See My Price</a>
                     </div>
-                    <div class="hero-trust">
-                        <span class="hero-trust-item check">
-                            <span class="hero-trust-emoji" aria-hidden="true">✅</span>
-                            ISO/IEC 17025 lab
-                        </span>
-                        <span class="hero-trust-item check">
-                            <span class="hero-trust-emoji" aria-hidden="true">✅</span>
-                            Fast turnaround
-                        </span>
-                        <span class="hero-trust-item insured">
-                            <span class="hero-trust-shield" aria-hidden="true">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg>
-                            </span>
-                            No upselling, ever
-                        </span>
-                    </div>
+                    <ul class="oit-proof-row" aria-label="Why customers trust us">
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ISO/IEC 17025 accredited lab</li>
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Thermal imaging included</li>
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Report in 3 to 5 days</li>
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Family-owned, no upsell</li>
+                    </ul>
                 </div>
                 <div class="hero-card reveal">
                     <div class="hero-image">
-                        <img
-                            src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=900&q=80&auto=format&fit=crop"
-                            alt="Pacific Northwest home at twilight"
-                            loading="eager"
-                        />
+                        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=900&q=80&auto=format&fit=crop" alt="Pacific Northwest home at twilight" loading="eager" />
                         <div class="hero-image-overlay"></div>
                         <div class="hero-image-badge">
                             <span class="num">$150</span>
@@ -436,436 +412,205 @@
                         </div>
                     </div>
                     <div class="hero-card-stats">
-                        <div class="hero-card-stat">
-                            <span class="num">100+</span>
-                            <span class="label">Mold types tested</span>
-                        </div>
-                        <div class="hero-card-stat">
-                            <span class="num">ISO 17025</span>
-                            <span class="label">Accredited lab</span>
-                        </div>
-                        <div class="hero-card-stat">
-                            <span class="num">Family</span>
-                            <span class="label">Owned &amp; operated</span>
-                        </div>
+                        <div class="hero-card-stat"><span class="num">100+</span><span class="label">Lab tests per sample</span></div>
+                        <div class="hero-card-stat"><span class="num">3</span><span class="label">WA offices</span></div>
+                        <div class="hero-card-stat"><span class="num">1 day</span><span class="label">Reply to bookings</span></div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- TRUST BAR -->
-    <section class="trust-bar" aria-label="Why customers trust us">
-        <div class="container">
-            <div class="trust-bar-inner">
-                <div class="trust-bar-item">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><polyline points="9 12 11 14 15 10"/></svg>
-                    <span>Certified inspectors</span>
-                </div>
-                <div class="trust-bar-item">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 5-4 9-9 9s-9-4-9-9 4-9 9-9c2 0 4 .5 6 2"/></svg>
-                    <span>ISO/IEC 17025 lab</span>
-                </div>
-                <div class="trust-bar-item">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    <span>Fast turnaround</span>
-                </div>
-                <div class="trust-bar-item">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
-                    <span>No upselling, ever</span>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- SERVICES -->
-    <section id="services" class="services">
+    <section id="services" class="oit-section">
         <div class="container">
-            <div class="section-titlewrap">
-                <h2 class="section-title reveal">Tests &amp; Inspections We Offer</h2>
+            <div class="oit-head reveal">
+                <span class="oit-kicker">What we test</span>
+                <h2>Mold first. Everything in the air, if you need it.</h2>
+                <p>Start with a full inspection, or tell us exactly what you want sampled.</p>
             </div>
-            <p class="section-sub reveal">If you need it, we&rsquo;ve probably done it. Wondering if mold is affecting your air quality? Here&rsquo;s how easy it is to get answers with Olympic Inspections &amp; Testing.</p>
-            <div class="services-grid services-grid--center">
-                <div class="service-card reveal">
-                    <div class="service-icon" aria-hidden="true">🔬</div>
-                    <h3>Complete Mold Inspection</h3>
-                    <p>We walk through your space using non-invasive techniques to thoroughly inspect every area for signs of mold and water intrusion. Using thermal imaging, we scan the entire environment to detect hidden moisture, collect key data such as humidity levels, and identify areas of concern that may require sampling. A full inspection includes a comprehensive report detailing our findings along with recommendations for any necessary sampling.</p>
-                </div>
-                <div class="service-card reveal">
-                    <div class="service-icon" aria-hidden="true">💨</div>
-                    <h3>DIY Microbial Air &amp; Surface Sampling</h3>
-                    <p>This service is designed for clients who already have a good understanding of what they need and simply want us to handle the sampling process. It&rsquo;s ideal for those who want to verify whether an issue exists, as well as for contractors working with clients who need confirmation that the air and surfaces are clear. We take care of the sampling so you can focus on the rest.</p>
-                </div>
-                <!-- MVOC sits with the mold cards per Luke (2026-11-29): it is a hidden-mold test. -->
-                <div class="service-card reveal">
-                    <div class="service-icon" aria-hidden="true">🔎</div>
-                    <h3>MVOC (Hidden-Mold) Testing</h3>
-                    <p>Microbial VOCs are the gases mold produces as it grows &mdash; often detectable before mold is visible, such as behind walls or beneath flooring. An MVOC air test helps determine whether a hidden mold source is contributing to a musty odor, and pairs naturally with our mold inspections. Accredited-lab analysis, plain-English results.</p>
-                    <a href="/mvoc-hidden-mold-testing" class="card-link">Request a quote &rarr;</a>
-                </div>
-                <div class="service-card reveal">
-                    <div class="service-icon" aria-hidden="true">🧪</div>
+
+            <div class="oit-svc-grid">
+                <article class="oit-svc oit-svc--feature reveal">
+                    <span class="oit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><circle cx="12" cy="14" r="2.6"/><path d="m14 16 2.2 2.2"/></svg></span>
+                    <div>
+                        <span class="oit-tag">Most booked &middot; from $150</span>
+                        <h3>Complete Mold Inspection</h3>
+                        <p>A non-invasive walkthrough of the whole property. Thermal imaging finds hidden moisture, we log humidity, and we flag any spot worth sampling. You get a written report with photos and clear next steps.</p>
+                        <a href="/mold-inspection-sequim-wa" class="oit-link">How the inspection works &rarr;</a>
+                    </div>
+                </article>
+                <article class="oit-svc reveal">
+                    <span class="oit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span>
+                    <h3>Air &amp; Surface Sampling</h3>
+                    <p>Already know where the problem is? We pull the air or surface samples, the lab identifies what&rsquo;s there. Great for contractors who need a clearance check.</p>
+                </article>
+                <article class="oit-svc reveal">
+                    <span class="oit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-5h6v5"/><path d="M8 4.5c0 1.5 1 2 1 3.5M12 3c0 1.5 1 2 1 3.5"/></svg></span>
+                    <h3>MVOC Hidden-Mold Test</h3>
+                    <p>Mold gives off gases before you can see it. This air test helps find a hidden source behind walls or under floors when all you have is a musty smell.</p>
+                    <a href="/mvoc-hidden-mold-testing" class="oit-link">Learn more &rarr;</a>
+                </article>
+                <article class="oit-svc reveal">
+                    <span class="oit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L5 19a1.5 1.5 0 0 0 1.4 2h11.2A1.5 1.5 0 0 0 19 19l-5-10V3"/><path d="M7.5 15h9"/></svg></span>
                     <h3>ERMI Testing</h3>
-                    <p>We offer ERMI testing for clients who are working with healthcare professionals and need to document or track a history of mold exposure. This option is designed to be affordable, accessible, and straightforward, making it easier for clients to get the answers they need.</p>
+                    <p>For clients working with a doctor who need to document mold exposure over time. Affordable and straightforward.</p>
+                    <a href="/ermi-testing-olympic-peninsula" class="oit-link">Learn more &rarr;</a>
+                </article>
+                <article class="oit-svc reveal">
+                    <span class="oit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>
+                    <h3>Well &amp; Water Testing</h3>
+                    <p>Private wells, a tap that tastes off, or a home purchase. Coliform, E. coli, nitrates, lead, arsenic and more, with real-estate-ready chain of custody.</p>
+                    <a href="/well-water-testing-sequim" class="oit-link">Learn more &rarr;</a>
+                </article>
+            </div>
+
+            <div id="add-ons" class="oit-addons reveal">
+                <div class="oit-addons-head">
+                    <h3>Add-on &amp; specialty tests</h3>
+                    <p>Add any of these to your inspection, or book one on its own. All analyzed by an accredited lab.</p>
                 </div>
-                <div class="service-card reveal">
-                    <div class="service-icon" aria-hidden="true">💧</div>
-                    <h3>Water Testing</h3>
-                    <p>We test wells and general water quality for peace of mind. Whether it&rsquo;s a private well, a city tap that suddenly tastes off, or pre-purchase due-diligence, we collect samples and ship them to an accredited lab &mdash; coliform bacteria, E. coli, nitrates, lead, arsenic, hardness, pH, and the panel your situation calls for. Real-estate-ready chain-of-custody, plain-English results.</p>
+                <div class="oit-addon-list">
+                    <a href="/radon-testing"><strong>Radon</strong><span>Odorless gas the EPA says every home should test for.</span></a>
+                    <a href="/voc-air-quality-testing"><strong>VOC &amp; indoor air</strong><span>Chemicals off-gassing from paint, floors and cleaners.</span></a>
+                    <a href="/formaldehyde-testing"><strong>Formaldehyde</strong><span>Common in new builds, remodels and new furniture.</span></a>
+                    <a href="/allergen-testing"><strong>Allergens</strong><span>Dust mite, pet dander, cockroach and rodent.</span></a>
+                    <a href="/dust-particulate-testing"><strong>Dust &amp; particulates</strong><span>Fiberglass, soot, pollen or construction dust.</span></a>
+                    <a href="/meth-residue-testing"><strong>Meth residue screen</strong><span>For buyers, landlords and property managers.</span></a>
+                    <a href="/healthy-home-package" class="oit-addon-pkg"><strong>Healthy Home Package</strong><span>Radon, VOC/MVOC and allergens in one visit.</span></a>
                 </div>
+                <a href="/indoor-air-quality-testing" class="oit-link">All air quality tests &rarr;</a>
             </div>
         </div>
     </section>
 
-    <!-- ADD-ON & SPECIALTY TESTING (added 2026-11-29, Luke's brief).
-         Secondary to mold: lighter section, flat cards, NO prices,
-         never name the lab, no asbestos/lead. Each card links to its
-         own SEO page (scripts/oit-addon-testing-pages.mjs). MVOC lives
-         in the mold grid above, per Luke. -->
-    <section id="add-ons" class="addons">
+    <!-- HOW IT WORKS + SAMPLE REPORT -->
+    <section id="process" class="oit-section oit-section--tint">
         <div class="container">
-            <div class="section-titlewrap">
-                <h2 class="section-title reveal">Add-On &amp; Specialty Testing</h2>
+            <div class="oit-head reveal">
+                <span class="oit-kicker">How it works</span>
+                <h2>From your first call to a report you can use.</h2>
+                <p>Hand it to your insurance, your buyer, or your remediation contractor.</p>
             </div>
-            <p class="section-sub reveal">Beyond mold: we now offer radon, VOC air-quality, hidden-mold (MVOC), formaldehyde, and allergen testing &mdash; all through an accredited lab.</p>
-            <p class="addons-note reveal"><em>Add any of these to your inspection &mdash; or book them on their own. All analyzed by an accredited lab.</em></p>
-            <div class="addons-grid">
-                <a href="/radon-testing" class="addon-card reveal">
-                    <span class="addon-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4"/><path d="M4 20h16"/></svg></span>
-                    <h3>Radon Testing</h3>
-                    <p>Radon is a naturally occurring, odorless gas that can collect indoors. The EPA recommends testing every home, and it&rsquo;s a routine request during real-estate transactions. We place a lab-grade monitor for 48&ndash;96 hours, then send it to an accredited lab for clear, plain-English results. For homes on a private well, we also offer radon-in-water testing. Real-estate-ready chain-of-custody.</p>
-                    <span class="addon-cta">Request a quote &rarr;</span>
-                </a>
-                <a href="/voc-air-quality-testing" class="addon-card reveal">
-                    <span class="addon-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span>
-                    <h3>VOC &amp; Indoor Air Quality Testing</h3>
-                    <p>Volatile Organic Compounds (VOCs) are chemicals that off-gas from materials like paint, flooring, adhesives, cleaning products, and stored fuels &mdash; a common source of indoor-air complaints. We collect an air sample and an accredited lab identifies what&rsquo;s present, so you have facts rather than guesses. Plain-English results.</p>
-                    <span class="addon-cta">Request a quote &rarr;</span>
-                </a>
-                <a href="/formaldehyde-testing" class="addon-card reveal">
-                    <span class="addon-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></span>
-                    <h3>Formaldehyde Testing</h3>
-                    <p>Formaldehyde off-gasses from materials common in new and remodeled homes &mdash; cabinetry, laminate and LVP flooring, pressed-wood furniture, and some insulation. If your home is newly built, recently renovated, or newly furnished, a formaldehyde air test shows where levels stand. Accredited-lab analysis, plain-English results.</p>
-                    <span class="addon-cta">Request a quote &rarr;</span>
-                </a>
-                <a href="/allergen-testing" class="addon-card reveal">
-                    <span class="addon-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c0-6 2.2-10 8-12-1 7-4 11-8 12z"/><path d="M12 21c0-5-2.2-8.2-7-9.2 1 5 3 8.2 7 9.2z"/></svg></span>
-                    <h3>Allergen Testing</h3>
-                    <p>Dust-mite, pet dander, cockroach, and rodent allergens are common triggers for year-round congestion, sneezing, and asthma. From a single dust sample, an accredited lab measures the specific allergens present in the home &mdash; useful for allergy-sensitive households and for pre-purchase peace of mind.</p>
-                    <span class="addon-cta">Request a quote &rarr;</span>
-                </a>
-                <a href="/dust-particulate-testing" class="addon-card reveal">
-                    <span class="addon-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="1.6"/><circle cx="13" cy="5" r="1.1"/><circle cx="18" cy="9" r="1.8"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="15" r="1.5"/><circle cx="6" cy="18" r="1.3"/><circle cx="19" cy="19" r="1"/></svg></span>
-                    <h3>Dust &amp; Particulate Identification</h3>
-                    <p>Not every irritant is mold. Fiberglass, soot and char, skin cells, pollen, and construction dust can all look alike. This test identifies what&rsquo;s actually settling in the home, so the right issue gets addressed. Accredited-lab analysis, plain-English results.</p>
-                    <span class="addon-cta">Request a quote &rarr;</span>
-                </a>
-                <a href="/meth-residue-testing" class="addon-card reveal">
-                    <span class="addon-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 13.5l2 2 4-4.5"/></svg></span>
-                    <h3>Meth &amp; Drug-Residue Screening</h3>
-                    <p>Surface methamphetamine residue isn&rsquo;t visible and can remain long after use. Our lab-analyzed surface wipe gives buyers, landlords, and property managers a clear result. Note: this is a screening test, not a state cleanup clearance.</p>
-                    <span class="addon-cta">Request a quote &rarr;</span>
-                </a>
-                <a href="/healthy-home-package" class="addon-card addon-card--wide reveal">
-                    <span class="addon-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4.5 9 4.5-9 4.5-9-4.5z"/><path d="M3 7.5v9l9 4.5 9-4.5v-9"/><path d="M12 12v9"/></svg></span>
-                    <h3>Healthy Home Package</h3>
-                    <p>A single-visit bundle of our most-requested tests &mdash; radon, VOC/MVOC air quality, and an allergen panel &mdash; for an overall picture of your home&rsquo;s air.</p>
-                    <span class="addon-cta">Request a quote &rarr;</span>
-                </a>
+            <div class="oit-process">
+                <ol class="oit-steps reveal">
+                    <li><span class="oit-step-n">1</span><div><h3>Request online or call</h3><p>Send the form below or call us. We reply within one business day to set a time and answer questions first.</p></div></li>
+                    <li><span class="oit-step-n">2</span><div><h3>On-site inspection</h3><p>Visual walkthrough, moisture readings and thermal scanning, plus any samples we agreed on. About 1 to 2 hours.</p></div></li>
+                    <li><span class="oit-step-n">3</span><div><h3>Independent lab analysis</h3><p>Samples ship to an accredited lab. We never analyze our own samples. 2 to 3 days.</p></div></li>
+                    <li><span class="oit-step-n">4</span><div><h3>Your written report</h3><p>A photo-documented PDF with the lab data, plain-English findings and next steps. 3 to 5 days total.</p></div></li>
+                </ol>
+
+                <figure class="oit-report reveal" aria-label="Example of the report layout">
+                    <div class="oit-report-paper">
+                        <div class="oit-report-top">
+                            <img src="/sites/olympic-inspections/logo.png" alt="" width="40" height="40" />
+                            <div><strong>Mold Inspection Report</strong><span>Olympic Inspections &amp; Testing</span></div>
+                        </div>
+                        <div class="oit-report-block">
+                            <span class="oit-report-label">Summary</span>
+                            <p>Plain-English findings first: what we found, where, and what to do next.</p>
+                        </div>
+                        <div class="oit-report-block">
+                            <span class="oit-report-label">Moisture &amp; thermal</span>
+                            <div class="oit-report-rows">
+                                <div><span>Kitchen</span><i style="--w:34%"></i></div>
+                                <div><span>Bathroom</span><i style="--w:58%"></i></div>
+                                <div><span>Crawlspace</span><i class="hi" style="--w:82%"></i></div>
+                            </div>
+                        </div>
+                        <div class="oit-report-block">
+                            <span class="oit-report-label">Lab results</span>
+                            <div class="oit-report-chips"><span>Indoor vs outdoor control</span><span>Spores by genus</span><span>Chain of custody</span></div>
+                        </div>
+                        <div class="oit-report-block">
+                            <span class="oit-report-label">Photos &amp; recommendations</span>
+                            <div class="oit-report-photos"><i></i><i></i><i></i></div>
+                        </div>
+                    </div>
+                    <figcaption>Example layout. Your report shows your property&rsquo;s real readings, photos and lab data.</figcaption>
+                </figure>
             </div>
-            <p class="addons-note reveal">Serving Sequim, Port Angeles, Port Townsend, and the Olympic Peninsula. <a href="/indoor-air-quality-testing" style="color: var(--forest); font-weight: 600;">All air quality tests &rarr;</a></p>
         </div>
     </section>
 
-    <!-- MARKETS WE SERVE -->
-    <section id="markets" class="markets">
+    <!-- WHY US (merges the old markets, lab, why and pricing-pitch sections) -->
+    <section id="why" class="oit-section">
         <div class="container">
-            <div class="section-titlewrap">
-                <h2 class="section-title reveal">Markets We Serve</h2>
+            <div class="oit-head reveal">
+                <span class="oit-kicker">Why Olympic</span>
+                <h2>No franchise. No commission. No remediation upsell.</h2>
+                <p>Just an honest answer about what is in your air.</p>
             </div>
-            <p class="section-sub reveal">From the house you live in to the building you work in &mdash; lab-backed answers about the air inside it.</p>
-            <div class="markets-grid">
-                <div class="market-card reveal">
-                    <div class="market-icon" aria-hidden="true">🏡</div>
-                    <h3>Residential</h3>
-                    <p>Trusted, third-party mold and air quality inspections for homeowners, renters, landlords, and property managers. From subtle musty smells to visible mold growth or water damage, we help you get clear answers without the pressure of upselling remediation services.</p>
+            <div class="oit-why-grid">
+                <div class="oit-why reveal">
+                    <span class="oit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 6 0z"/><path d="m19 7-3 7a3.5 3.5 0 0 0 6 0z"/></svg></span>
+                    <h3>Independent</h3>
+                    <p>We don&rsquo;t fix mold, so we gain nothing by finding more than is there. That is why the report holds up with tenants, buyers and insurers.</p>
                 </div>
-                <div class="market-card reveal">
-                    <div class="market-icon" aria-hidden="true">🏢</div>
-                    <h3>Commercial</h3>
-                    <p>Indoor environmental testing for offices, retail spaces, and other commercial buildings across Washington. Lab-backed reports formatted for property managers, insurance, and tenant communication.</p>
+                <div class="oit-why reveal">
+                    <span class="oit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+                    <h3>Upfront pricing</h3>
+                    <p>The estimate below is the price. We confirm it in writing before the visit and never add charges after the report.</p>
                 </div>
-                <div class="market-card reveal">
-                    <div class="market-icon" aria-hidden="true">🏡</div>
-                    <h3>Real Estate Transactions</h3>
-                    <p>Pre-purchase and pre-listing inspections with chain-of-custody lab reports. Buyers get an independent answer before closing; sellers get documentation that a concern was tested rather than argued about.</p>
+                <div class="oit-why reveal">
+                    <span class="oit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L5 19a1.5 1.5 0 0 0 1.4 2h11.2A1.5 1.5 0 0 0 19 19l-5-10V3"/></svg></span>
+                    <h3>Accredited lab data</h3>
+                    <p>Every sample goes to an ISO/IEC 17025 accredited lab and is screened against 100+ tests. You get the chain-of-custody documents too.</p>
                 </div>
-                <div class="market-card reveal">
-                    <div class="market-icon" aria-hidden="true">🔑</div>
-                    <h3>Landlords &amp; Property Managers</h3>
-                    <p>Independent testing for tenant complaints, turnovers, and disputes. Because we do not perform remediation, the report carries weight with tenants, owners, and insurers alike.</p>
-                </div>
-                <div class="market-card reveal">
-                    <div class="market-icon" aria-hidden="true">💧</div>
-                    <h3>After Water Damage</h3>
-                    <p>Post-leak, post-flood, and post-repair verification. We test whether the problem is actually resolved &mdash; the step most often skipped between the repair and the insurance claim.</p>
+                <div class="oit-why reveal">
+                    <span class="oit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                    <h3>Fast turnaround</h3>
+                    <p>Closings and insurance windows don&rsquo;t wait. Most reports land within 3 to 5 days of the visit.</p>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- LOCATIONS — added 2026-05-10. Reuses the markets-grid +
-         market-card style for visual consistency. Three cards: Sequim
-         HQ (Olympic Peninsula) + Longview (Southwest WA) + Toledo
-         (Lewis & Thurston County, added 2026-09-30). Phone + Maps
-         link on each card. -->
-    <section id="locations" class="markets" aria-label="Office locations">
-        <div class="container">
-            <div class="section-titlewrap">
-                <h2 class="section-title reveal">Locations</h2>
-            </div>
-            <p class="section-sub reveal">Three Washington offices &mdash; Sequim, Longview, and Toledo. Service-area inspections dispatched from whichever location is closest.</p>
-            <div class="markets-grid">
-                <div class="market-card reveal">
-                    <div class="market-icon" aria-hidden="true">📍</div>
-                    <h3>Sequim, WA</h3>
-                    <p>
-                        <strong>Headquarters &middot; Sequim, WA</strong><br>
-                        336 Dungeness Meadows, Sequim, WA 98382<br>
-                        <a href="tel:3606703367" style="color: var(--forest); font-weight: 600;">(360) 670-3367</a><br>
-                        <a href="https://maps.google.com/?q=336%20Dungeness%20Meadows%2C%20Sequim%2C%20WA%2098382" target="_blank" rel="noopener noreferrer" style="color: var(--amber); font-weight: 600;">Open in Maps &rarr;</a>
-                    </p>
-                </div>
-                <div class="market-card reveal">
-                    <div class="market-icon" aria-hidden="true">📍</div>
-                    <h3>Longview, WA</h3>
-                    <p>
-                        <strong>Southwest WA office</strong><br>
-                        2005 Olympic Way, Longview, WA<br>
-                        <a href="tel:3606703367" style="color: var(--forest); font-weight: 600;">(360) 670-3367</a><br>
-                        <a href="https://maps.google.com/?q=2005%20Olympic%20Way%2C%20Longview%2C%20WA" target="_blank" rel="noopener noreferrer" style="color: var(--amber); font-weight: 600;">Open in Maps &rarr;</a>
-                    </p>
-                </div>
-                <!-- TODO-TOLEDO-ADDRESS: street address unknown. Add it here
-                     plus an "Open in Maps" link (same pattern as the cards
-                     above) once Luke sends it. -->
-                <div class="market-card reveal">
-                    <div class="market-icon" aria-hidden="true">📍</div>
-                    <h3>Toledo, WA</h3>
-                    <p>
-                        <strong>Lewis &amp; Thurston County office</strong><br>
-                        Toledo, WA 98591<br>
-                        <a href="tel:3606703367" style="color: var(--forest); font-weight: 600;">(360) 670-3367</a><br>
-                        <a href="/inspections-lewis-county" style="color: var(--amber); font-weight: 600;">Lewis County</a> &middot;
-                        <a href="/inspections-thurston-county" style="color: var(--amber); font-weight: 600;">Thurston County</a>
-                    </p>
-                </div>
+            <div class="oit-who reveal">
+                <span>Trusted by</span>
+                <ul>
+                    <li>Homeowners &amp; renters</li>
+                    <li>Buyers &amp; sellers</li>
+                    <li>Realtors &amp; escrow</li>
+                    <li>Landlords &amp; property managers</li>
+                    <li>Commercial buildings</li>
+                    <li>After water damage</li>
+                    <li>Healthcare referrals</li>
+                </ul>
             </div>
         </div>
     </section>
 
-    <!-- AREAS WE SERVE -->
-    <section id="areas" class="markets" aria-label="Service areas">
-        <div class="container">
-            <div class="section-titlewrap">
-                <h2 class="section-title reveal">Areas We Serve</h2>
+    <!-- PRICE BAND -->
+    <section class="oit-band">
+        <div class="container oit-band-inner reveal">
+            <div>
+                <h2>Don&rsquo;t get <em>spored</em> into a $2,500 mold bill.</h2>
+                <p>Full mold inspections start at <strong>$150</strong>. Thermal imaging included. Pay for lab samples only if you need them.</p>
             </div>
-            <p class="section-sub reveal">Independent mold and water inspections across the Olympic Peninsula, Kitsap, Lewis and Thurston County, and Southwest Washington. Tap your town for local details, or browse by county.</p>
-            <div class="markets-grid markets-grid--thirds">
-                <div class="market-card reveal">
-                    <div class="market-icon" aria-hidden="true">🌲</div>
-                    <h3><a href="/inspections-clallam-county" style="color: inherit;">Clallam County &rarr;</a></h3>
-                    <p>
-                        <a href="/mold-inspection-sequim-wa" style="color: var(--forest); font-weight: 600;">Sequim</a> &middot;
-                        <a href="/mold-inspection-port-angeles" style="color: var(--forest); font-weight: 600;">Port Angeles</a> &middot;
-                        <a href="/mold-inspection-forks" style="color: var(--forest); font-weight: 600;">Forks</a><br>
-                        Mold &amp; water inspection across the north Olympic Peninsula.
-                    </p>
-                </div>
-                <div class="market-card reveal">
-                    <div class="market-icon" aria-hidden="true">⛵</div>
-                    <h3><a href="/inspections-jefferson-county" style="color: inherit;">Jefferson County &rarr;</a></h3>
-                    <p>
-                        <a href="/mold-inspection-port-townsend" style="color: var(--forest); font-weight: 600;">Port Townsend</a> &middot;
-                        <a href="/mold-inspection-port-hadlock" style="color: var(--forest); font-weight: 600;">Port Hadlock</a> &middot;
-                        <a href="/mold-inspection-chimacum" style="color: var(--forest); font-weight: 600;">Chimacum</a> &middot;
-                        <a href="/mold-inspection-quilcene" style="color: var(--forest); font-weight: 600;">Quilcene</a> &middot;
-                        <a href="/mold-inspection-port-ludlow" style="color: var(--forest); font-weight: 600;">Port Ludlow</a><br>
-                        Mold &amp; water inspection across East Jefferson and Hood Canal.
-                    </p>
-                </div>
-                <div class="market-card reveal">
-                    <div class="market-icon" aria-hidden="true">🌉</div>
-                    <h3><a href="/inspections-kitsap-county" style="color: inherit;">Kitsap County &rarr;</a></h3>
-                    <p>
-                        <a href="/mold-inspection-bremerton" style="color: var(--forest); font-weight: 600;">Bremerton</a> &middot;
-                        <a href="/mold-inspection-silverdale" style="color: var(--forest); font-weight: 600;">Silverdale</a> &middot;
-                        <a href="/mold-inspection-poulsbo" style="color: var(--forest); font-weight: 600;">Poulsbo</a> &middot;
-                        <a href="/mold-inspection-port-orchard" style="color: var(--forest); font-weight: 600;">Port Orchard</a> &middot;
-                        <a href="/mold-inspection-bainbridge-island" style="color: var(--forest); font-weight: 600;">Bainbridge Island</a><br>
-                        Mold &amp; water testing across the Kitsap Peninsula.
-                    </p>
-                </div>
-                <div class="market-card reveal">
-                    <div class="market-icon" aria-hidden="true">🏞</div>
-                    <h3><a href="/inspections-lewis-county" style="color: inherit;">Lewis County &rarr;</a></h3>
-                    <p>
-                        <a href="/mold-inspection-centralia" style="color: var(--forest); font-weight: 600;">Centralia</a> &middot;
-                        <a href="/mold-inspection-chehalis" style="color: var(--forest); font-weight: 600;">Chehalis</a> &middot;
-                        <a href="/mold-inspection-toledo" style="color: var(--forest); font-weight: 600;">Toledo</a><br>
-                        Mold inspection across Lewis County, dispatched from our Toledo office.
-                    </p>
-                </div>
-                <div class="market-card reveal">
-                    <div class="market-icon" aria-hidden="true">🏛</div>
-                    <h3><a href="/inspections-thurston-county" style="color: inherit;">Thurston County &rarr;</a></h3>
-                    <p>
-                        <a href="/mold-inspection-olympia" style="color: var(--forest); font-weight: 600;">Olympia</a> &middot;
-                        <a href="/mold-inspection-lacey" style="color: var(--forest); font-weight: 600;">Lacey</a> &middot;
-                        <a href="/mold-inspection-tumwater" style="color: var(--forest); font-weight: 600;">Tumwater</a> &middot;
-                        <a href="/mold-inspection-yelm" style="color: var(--forest); font-weight: 600;">Yelm</a><br>
-                        Mold inspection across Thurston County and the South Sound, dispatched from our Toledo office.
-                    </p>
-                </div>
-                <div class="market-card reveal">
-                    <div class="market-icon" aria-hidden="true">🌊</div>
-                    <h3>Southwest Washington &rarr;</h3>
-                    <p>
-                        <a href="/mold-inspection-longview" style="color: var(--forest); font-weight: 600;">Longview</a> &middot;
-                        <a href="/mold-inspection-kelso" style="color: var(--forest); font-weight: 600;">Kelso</a> &middot;
-                        <a href="/mold-inspection-vancouver-wa" style="color: var(--forest); font-weight: 600;">Vancouver</a> &middot;
-                        <a href="/mold-inspection-camas" style="color: var(--forest); font-weight: 600;">Camas</a> &middot;
-                        <a href="/mold-inspection-battle-ground" style="color: var(--forest); font-weight: 600;">Battle Ground</a> &middot;
-                        <a href="/mold-inspection-washougal" style="color: var(--forest); font-weight: 600;">Washougal</a> &middot;
-                        <a href="/mold-inspection-ridgefield" style="color: var(--forest); font-weight: 600;">Ridgefield</a> &middot;
-                        <a href="/mold-inspection-la-center" style="color: var(--forest); font-weight: 600;">La Center</a><br>
-                        Mold inspection across Cowlitz and Clark County, dispatched from our Longview office.
-                    </p>
-                </div>
-            </div>
+            <a href="#calculator" class="btn-primary">Estimate my price</a>
         </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-titlewrap">
-                <h2 class="section-title reveal">About Olympic Inspections &amp; Testing</h2>
-            </div>
-            <div class="about-content reveal">
-                <p>Family-owned and operated, Olympic Inspections &amp; Testing was established in 2025 to fill a critical gap in high-quality air and mold testing services across Washington. Our journey began when we discovered mold in our newly built home &mdash; an experience that quickly turned into a frustrating and expensive ordeal. We encountered few service providers, sky-high prices, and far too many unanswered calls.</p>
-                <p>That experience inspired us to create something better.</p>
-                <p>Armed with firsthand insight and industry knowledge, we set out to offer reliable, affordable, and straightforward air and mold testing and inspection services to families and businesses across Washington. We believe the process should be simple, transparent, and effective &mdash; because everyone deserves peace of mind in their home or workspace.</p>
-                <p class="about-cta-line">Our affordable base pricing, fast turnaround times, and detailed certified-lab reports set us apart as Washington State&rsquo;s premier local air and mold testing and inspection specialists. Whether you&rsquo;re dealing with a known issue or want to ensure your air is safe, we&rsquo;re here to help. Let&rsquo;s connect &mdash; and help you breathe easier.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- LAB / WHAT WE TEST FOR -->
-    <section id="lab" class="lab-section">
-        <div class="container">
-            <div class="section-titlewrap">
-                <h2 class="section-title reveal">What the Lab Tests For</h2>
-            </div>
-            <p class="section-sub reveal">We use a modern, ISO/IEC 17025-accredited laboratory to analyze every air and surface sample. The lab follows strict international standards for accurate, reliable results &mdash; and screens each sample against:</p>
-
-            <div class="lab-stat-card reveal">
-                <div class="lab-stat-number">100<span class="lab-stat-plus">+</span></div>
-                <div class="lab-stat-label">distinct tests per sample</div>
-                <div class="lab-stat-sub">Mold species, common allergens, indoor-air particulates &mdash; the full panel an ISO/IEC 17025 lab can identify, on every report.</div>
-            </div>
-
-            <p class="lab-footnote reveal">You&rsquo;ll get a clear, detailed look at what&rsquo;s present in your environment &mdash; and what isn&rsquo;t.</p>
-        </div>
-    </section>
-
-    <!-- PRICING POSITIONING -->
-    <section id="pricing-pitch" class="pricing-pitch">
-        <div class="container">
-            <div class="pricing-pitch-card reveal">
-                <h2>Don&rsquo;t get <em>spored</em> into spending $2,500 on a mold inspector.</h2>
-                <p>We&rsquo;re the most affordable, certified, quality-driven option in Washington State &mdash; full mold inspections start at just <strong>$150</strong>.</p>
-                <p class="pricing-pitch-sub">Tell us what&rsquo;s going on, and we&rsquo;ll help you clear the air.</p>
-                <div class="pricing-pitch-ctas">
-                    <a href="#book" class="btn-primary">Book an Inspection</a>
-                    <a href="#calculator" class="btn-outline">Estimate My Price</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROCESS / HOW IT WORKS -->
-    <section id="process" class="process">
-        <div class="container">
-            <div class="section-titlewrap">
-                <h2 class="section-title reveal">How It Works</h2>
-            </div>
-            <p class="section-sub reveal">Four simple steps from first call to a written, lab-backed report you can hand to your insurance, your buyer, or your remediation contractor.</p>
-            <div class="process-grid">
-                <div class="process-step reveal">
-                    <div class="step-num">1</div>
-                    <h3>Book online or call</h3>
-                    <p>Pick a slot on the booking calendar or call us directly. We confirm the same day and answer any questions before we show up.</p>
-                    <span class="step-time">Same-day reply</span>
-                </div>
-                <div class="process-step reveal">
-                    <div class="step-num">2</div>
-                    <h3>On-site inspection</h3>
-                    <p>Visual walkthrough, moisture meter readings, infrared scanning where useful, plus any agreed-on samples (air or surface).</p>
-                    <span class="step-time">1-2 hours on site</span>
-                </div>
-                <div class="process-step reveal">
-                    <div class="step-num">3</div>
-                    <h3>Lab analysis</h3>
-                    <p>Samples ship to an independent accredited microbiology lab. They count and identify spores by genus. We never analyze our own samples.</p>
-                    <span class="step-time">2-3 days at lab</span>
-                </div>
-                <div class="process-step reveal">
-                    <div class="step-num">4</div>
-                    <h3>Written report delivered</h3>
-                    <p>Photo-documented PDF report with lab data, plain-English findings, and clear next-step recommendations. Email and printed copy on request.</p>
-                    <span class="step-time">3-5 days total</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- COST CALCULATOR -->
+    <!-- COST CALCULATOR (IDs + classes read by js/main.js, keep them) -->
     <section id="calculator" class="calculator">
         <div class="container">
-            <div class="section-titlewrap">
-                <h2 class="section-title reveal">Estimate Your Inspection</h2>
+            <div class="oit-head reveal">
+                <span class="oit-kicker">Pricing</span>
+                <h2>Estimate your inspection</h2>
+                <p>Pick your home size and any samples. The price updates as you go and carries into the booking form.</p>
             </div>
-            <p class="section-sub reveal">Mess with the numbers. Pick your home size and any add-ons — the price updates instantly. The estimate carries straight into the booking form below.</p>
 
             <div class="calc-wrap reveal">
-                <!-- Square footage tier -->
                 <div class="calc-step">
                     <span class="calc-step-label">1. Property size</span>
                     <div class="calc-slider-wrap">
-                        <input
-                            type="range"
-                            id="calcSqft"
-                            class="calc-slider"
-                            min="500"
-                            max="5000"
-                            step="100"
-                            value="1500"
-                            aria-label="Property size in square feet"
-                        >
+                        <input type="range" id="calcSqft" class="calc-slider" min="500" max="5000" step="100" value="1500" aria-label="Property size in square feet">
                         <div class="calc-slider-meta">
                             <span class="calc-slider-readout" id="calcSqftReadout">1,500 sqft · $150</span>
-                            <button type="button" class="calc-pill calc-over5000-btn" id="calcSizeOver5000">
-                                Over 5,000 sqft? Custom quote
-                            </button>
+                            <button type="button" class="calc-pill calc-over5000-btn" id="calcSizeOver5000">Over 5,000 sqft? Custom quote</button>
                         </div>
-                        <div class="calc-slider-formula">
-                            $150 base for 1,500 sqft &amp; under &middot; +$50 per additional 500 sqft
-                        </div>
+                        <div class="calc-slider-formula">$150 base for 1,500 sqft &amp; under &middot; +$50 per additional 500 sqft</div>
                     </div>
                 </div>
 
-                <!-- Add-ons -->
                 <div class="calc-step">
                     <span class="calc-step-label">2. Add-on samples (optional)</span>
                     <div class="calc-addons">
@@ -898,7 +643,6 @@
                     </div>
                 </div>
 
-                <!-- Price card -->
                 <div class="calc-price-card">
                     <div class="calc-price-label">Estimated total</div>
                     <div class="calc-price-value" id="calcTotal">$150</div>
@@ -906,153 +650,136 @@
                 </div>
 
                 <a href="#book" class="calc-cta" id="calcBookCta">Book this inspection &rarr;</a>
-                <p class="calc-disclaimer">Estimate only. Final price verified based on the location served and confirmed after the on-site walkthrough. Service area &mdash; Sequim, Port Angeles, Port Townsend, Forks, Hadlock, Chimacum, Quilcene.</p>
+                <p class="calc-disclaimer">Estimate only. Final price is confirmed in writing before your visit and may vary by location. We serve the Olympic Peninsula, Kitsap, Lewis, Thurston and Southwest Washington.</p>
             </div>
         </div>
     </section>
 
-    <!-- WHY OIT -->
-    <section id="why" class="why">
+    <!-- AREAS + OFFICES (merges the old locations + areas sections) -->
+    <section id="areas" class="oit-section">
         <div class="container">
-            <div class="section-titlewrap">
-                <h2 class="section-title reveal">Why Choose Olympic Inspections &amp; Testing</h2>
+            <div class="oit-head reveal">
+                <span class="oit-kicker">Areas we serve</span>
+                <h2>Three offices. Western Washington covered.</h2>
+                <p>Inspections go out from whichever office is closest. Tap your town for local details.</p>
             </div>
-            <p class="section-sub reveal">No franchise pressure. No commission incentive. No remediation upsell. Just an honest answer about what is in your air.</p>
-            <div class="why-grid">
-                <div class="why-card reveal">
-                    <div class="why-card-icon" aria-hidden="true">🧾</div>
-                    <h3>Upfront cost &mdash; no surprises</h3>
-                    <p>The number on our calculator is the number you pay. We quote you in writing before we book the visit, the lab fees are listed line-by-line, and we never add charges after the report. If anything about the scope changes once we&rsquo;re on-site, we&rsquo;ll tell you before we do the work &mdash; never after.</p>
+
+            <div id="locations" class="oit-offices reveal">
+                <div class="oit-office">
+                    <strong>Sequim <em>HQ</em></strong>
+                    <span>336 Dungeness Meadows, Sequim, WA 98382</span>
+                    <a href="https://maps.google.com/?q=336%20Dungeness%20Meadows%2C%20Sequim%2C%20WA%2098382" target="_blank" rel="noopener noreferrer">Open in Maps &rarr;</a>
                 </div>
-                <div class="why-card reveal">
-                    <div class="why-card-icon" aria-hidden="true">⚖️</div>
-                    <h3>Independent &mdash; not a remediator</h3>
-                    <p>We don't fix mold. That keeps the inspection honest. We have zero financial incentive to find more than is there.</p>
+                <div class="oit-office">
+                    <strong>Longview</strong>
+                    <span>2005 Olympic Way, Longview, WA</span>
+                    <a href="https://maps.google.com/?q=2005%20Olympic%20Way%2C%20Longview%2C%20WA" target="_blank" rel="noopener noreferrer">Open in Maps &rarr;</a>
                 </div>
-                <div class="why-card reveal">
-                    <div class="why-card-icon" aria-hidden="true">🔬</div>
-                    <h3>ISO/IEC 17025 lab</h3>
-                    <p>Samples ship to a modern ISO/IEC 17025-accredited laboratory for analysis. The lab follows strict international standards. Lab data, not a guess. You get the actual chain-of-custody documents.</p>
+                <!-- TODO-TOLEDO-ADDRESS: add street + Maps link once Luke sends it. -->
+                <div class="oit-office">
+                    <strong>Toledo</strong>
+                    <span>Toledo, WA 98591</span>
+                    <a href="tel:3606703367">(360) 670-3367</a>
                 </div>
-                <div class="why-card reveal">
-                    <div class="why-card-icon" aria-hidden="true">⏱</div>
-                    <h3>Fast turnaround</h3>
-                    <p>Real-estate timelines and insurance windows do not wait. Our affordable base pricing pairs with fast turnaround times so you get answers when you need them.</p>
+            </div>
+
+            <div class="oit-area-grid">
+                <div class="oit-area reveal">
+                    <h3><a href="/inspections-clallam-county">Clallam County</a></h3>
+                    <p><a href="/mold-inspection-sequim-wa">Sequim</a><a href="/mold-inspection-port-angeles">Port Angeles</a><a href="/mold-inspection-forks">Forks</a></p>
                 </div>
-                <div class="why-card reveal">
-                    <div class="why-card-icon" aria-hidden="true">📷</div>
-                    <h3>Photo-documented findings</h3>
-                    <p>Every report is photo-supported, plain-English, and written to be understood by a homeowner — not an industrial hygienist.</p>
+                <div class="oit-area reveal">
+                    <h3><a href="/inspections-jefferson-county">Jefferson County</a></h3>
+                    <p><a href="/mold-inspection-port-townsend">Port Townsend</a><a href="/mold-inspection-port-hadlock">Port Hadlock</a><a href="/mold-inspection-chimacum">Chimacum</a><a href="/mold-inspection-quilcene">Quilcene</a><a href="/mold-inspection-port-ludlow">Port Ludlow</a></p>
                 </div>
-                <div class="why-card reveal">
-                    <div class="why-card-icon" aria-hidden="true">🏠</div>
-                    <h3>Professional-ready reports</h3>
-                    <p>Reports are formatted for professional use across industries. We routinely work with realtors, escrow officers, insurance adjusters, property managers, and healthcare professionals.</p>
+                <div class="oit-area reveal">
+                    <h3><a href="/inspections-kitsap-county">Kitsap County</a></h3>
+                    <p><a href="/mold-inspection-bremerton">Bremerton</a><a href="/mold-inspection-silverdale">Silverdale</a><a href="/mold-inspection-poulsbo">Poulsbo</a><a href="/mold-inspection-port-orchard">Port Orchard</a><a href="/mold-inspection-bainbridge-island">Bainbridge Island</a></p>
+                </div>
+                <div class="oit-area reveal">
+                    <h3><a href="/inspections-lewis-county">Lewis County</a></h3>
+                    <p><a href="/mold-inspection-centralia">Centralia</a><a href="/mold-inspection-chehalis">Chehalis</a><a href="/mold-inspection-toledo">Toledo</a></p>
+                </div>
+                <div class="oit-area reveal">
+                    <h3><a href="/inspections-thurston-county">Thurston County</a></h3>
+                    <p><a href="/mold-inspection-olympia">Olympia</a><a href="/mold-inspection-lacey">Lacey</a><a href="/mold-inspection-tumwater">Tumwater</a><a href="/mold-inspection-yelm">Yelm</a></p>
+                </div>
+                <div class="oit-area reveal">
+                    <h3>Southwest Washington</h3>
+                    <p><a href="/mold-inspection-longview">Longview</a><a href="/mold-inspection-kelso">Kelso</a><a href="/mold-inspection-vancouver-wa">Vancouver</a><a href="/mold-inspection-camas">Camas</a><a href="/mold-inspection-battle-ground">Battle Ground</a><a href="/mold-inspection-washougal">Washougal</a><a href="/mold-inspection-ridgefield">Ridgefield</a><a href="/mold-inspection-la-center">La Center</a></p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- ABOUT -->
+    <section id="about" class="oit-section oit-section--tint">
+        <div class="container oit-about reveal">
+            <span class="oit-kicker">Our story</span>
+            <h2>We started this because we got burned.</h2>
+            <p>We found mold in our newly built home. What followed was frustrating and expensive: few providers, sky-high prices, and calls that never got returned.</p>
+            <p>So in 2025 we started Olympic Inspections &amp; Testing, a family-owned company built on the service we wished we&rsquo;d had. Affordable pricing, fast turnaround, real lab reports, and someone who picks up the phone.</p>
+            <p class="oit-about-sign">Whether you&rsquo;re dealing with a known issue or just want peace of mind, we&rsquo;re here to help you breathe easier.</p>
+        </div>
+    </section>
+
+    <!-- FAQ (visible text mirrors the FAQPage JSON-LD in <head>) -->
     <section id="faq" class="faq-section">
         <div class="container">
-            <div class="section-titlewrap">
-                <h2 class="section-title reveal">Common Questions</h2>
+            <div class="oit-head reveal">
+                <span class="oit-kicker">FAQ</span>
+                <h2>Common questions</h2>
+                <p>Most people are calling a mold inspector for the first time. Here is what they ask.</p>
             </div>
-            <p class="section-sub reveal">Most homeowners are calling us for the first time. Here is what they ask.</p>
             <div class="faq-list reveal">
                 <div class="faq-item">
-                    <button class="faq-question">
-                        <span>How do I know if I actually need a mold inspection?</span>
-                        <span class="faq-arrow">&#9660;</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>The honest answer: you usually don&rsquo;t need one until you see something, smell something, are buying/selling a home, or simply want peace of mind. Visible growth, a musty smell that won&rsquo;t leave, ongoing health symptoms after moving in, a real-estate transaction, or just wanting to know what&rsquo;s in your air are all good reasons. If none of those apply, save the money &mdash; we&rsquo;ll tell you that on the phone.</p>
-                    </div>
+                    <button class="faq-question"><span>How do I know if I actually need a mold inspection?</span><span class="faq-arrow">&#9660;</span></button>
+                    <div class="faq-answer"><p>The honest answer: you usually don&rsquo;t need one until you see something, smell something, are buying/selling a home, or simply want peace of mind. Visible growth, a musty smell that won&rsquo;t leave, ongoing health symptoms after moving in, a real-estate transaction, or just wanting to know what&rsquo;s in your air are all good reasons. If none of those apply, save the money &mdash; we&rsquo;ll tell you that on the phone.</p></div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question">
-                        <span>What is the difference between an inspection and air sampling?</span>
-                        <span class="faq-arrow">&#9660;</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Inspection is the visual + moisture + thermal walkthrough &mdash; we identify problems with our eyes and tools. Sampling is the lab test &mdash; we capture spores from the air or surfaces and send them to a lab for identification.</p>
-                    </div>
+                    <button class="faq-question"><span>What is the difference between an inspection and air sampling?</span><span class="faq-arrow">&#9660;</span></button>
+                    <div class="faq-answer"><p>Inspection is the visual + moisture + thermal walkthrough &mdash; we identify problems with our eyes and tools. Sampling is the lab test &mdash; we capture spores from the air or surfaces and send them to a lab for identification.</p></div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question">
-                        <span>How long does a typical inspection take on site?</span>
-                        <span class="faq-arrow">&#9660;</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>For an average home (1,500-3,000 sqft) a thorough inspection runs about 1.5 to 2 hours. Larger homes or homes with crawlspaces and finished attics can take longer. We do not rush.</p>
-                    </div>
+                    <button class="faq-question"><span>How long does a typical inspection take on site?</span><span class="faq-arrow">&#9660;</span></button>
+                    <div class="faq-answer"><p>For an average home (1,500-3,000 sqft) a thorough inspection runs about 1.5 to 2 hours. Larger homes or homes with crawlspaces and finished attics can take longer. We do not rush.</p></div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question">
-                        <span>Will you tell me to do remediation?</span>
-                        <span class="faq-arrow">&#9660;</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Only if the data says so. Our report includes recommendations, but we never perform remediation ourselves &mdash; that's a deliberate separation. You get an objective assessment, then you choose your remediation contractor.</p>
-                    </div>
+                    <button class="faq-question"><span>Will you tell me to do remediation?</span><span class="faq-arrow">&#9660;</span></button>
+                    <div class="faq-answer"><p>Only if the data says so. Our report includes recommendations, but we never perform remediation ourselves &mdash; that's a deliberate separation. You get an objective assessment, then you choose your remediation contractor.</p></div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question">
-                        <span>Do you serve Clark County?</span>
-                        <span class="faq-arrow">&#9660;</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Yes &mdash; out of our Longview office we serve Vancouver, Camas, Battle Ground, Washougal, Ridgefield, La Center, and the surrounding Clark County area. We work with homeowners, businesses, property managers, and healthcare professionals across Southwest Washington.</p>
-                    </div>
+                    <button class="faq-question"><span>Do you serve Clark County?</span><span class="faq-arrow">&#9660;</span></button>
+                    <div class="faq-answer"><p>Yes &mdash; out of our Longview office we serve Vancouver, Camas, Battle Ground, Washougal, Ridgefield, La Center, and the surrounding Clark County area. We work with homeowners, businesses, property managers, and healthcare professionals across Southwest Washington.</p></div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question">
-                        <span>Do you serve Lewis County and Thurston County?</span>
-                        <span class="faq-arrow">&#9660;</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Yes. Our office in Toledo, WA serves all of <a href="/inspections-lewis-county" style="color: var(--forest); font-weight: 600;">Lewis County</a> (Centralia, Chehalis, Toledo, Winlock, Napavine, Vader, Morton, Mossyrock, and Pe Ell) and <a href="/inspections-thurston-county" style="color: var(--forest); font-weight: 600;">Thurston County</a> (Olympia, Lacey, Tumwater, Yelm, Tenino, and Rainier). Mold inspections start at $150, the same as everywhere we work.</p>
-                    </div>
+                    <button class="faq-question"><span>Do you serve Lewis County and Thurston County?</span><span class="faq-arrow">&#9660;</span></button>
+                    <div class="faq-answer"><p>Yes. Our office in Toledo, WA serves all of <a href="/inspections-lewis-county">Lewis County</a> (Centralia, Chehalis, Toledo, Winlock, Napavine, Vader, Morton, Mossyrock, and Pe Ell) and <a href="/inspections-thurston-county">Thurston County</a> (Olympia, Lacey, Tumwater, Yelm, Tenino, and Rainier). Mold inspections start at $150, the same as everywhere we work.</p></div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question">
-                        <span>What does the final report look like?</span>
-                        <span class="faq-arrow">&#9660;</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A photo-supported PDF with every area inspected documented, moisture readings, lab results (if sampled), and clear plain-English recommendations. Formatted to share with insurance, realtors, or remediation contractors directly. Each report checks for over 100 types of mold and other particles.</p>
-                    </div>
+                    <button class="faq-question"><span>What does the final report look like?</span><span class="faq-arrow">&#9660;</span></button>
+                    <div class="faq-answer"><p>A photo-supported PDF with every area inspected documented, moisture readings, lab results (if sampled), and clear plain-English recommendations. Formatted to share with insurance, realtors, or remediation contractors directly. Each report checks for over 100 types of mold and other particles.</p></div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question">
-                        <span>How much does a mold inspection cost?</span>
-                        <span class="faq-arrow">&#9660;</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Full mold inspections start at just <strong>$150</strong> &mdash; the most affordable, certified, quality-driven option in Washington State. Thermal/infrared scanning is included in every inspection. Lab samples (air or surface) are priced separately so you only pay for what you actually need. Use the calculator above to estimate your total.</p>
-                    </div>
+                    <button class="faq-question"><span>How much does a mold inspection cost?</span><span class="faq-arrow">&#9660;</span></button>
+                    <div class="faq-answer"><p>Full mold inspections start at <strong>$150</strong> for homes up to 1,500 sqft, plus $50 per additional 500 sqft. Thermal/infrared scanning is included in every inspection. Lab samples (air or surface) are priced separately so you only pay for what you actually need. Use the calculator above to estimate your total.</p></div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question">
-                        <span>Do you inspect commercial buildings too?</span>
-                        <span class="faq-arrow">&#9660;</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Yes &mdash; we inspect residential and commercial properties alike: houses, rentals, offices, retail, and other buildings. Our affordable base pricing applies across both.</p>
-                    </div>
+                    <button class="faq-question"><span>Do you inspect commercial buildings too?</span><span class="faq-arrow">&#9660;</span></button>
+                    <div class="faq-answer"><p>Yes &mdash; we inspect residential and commercial properties alike: houses, rentals, offices, retail, and other buildings. Our affordable base pricing applies across both.</p></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- BOOKING -->
+    <!-- BOOKING (IDs read by js/main.js, keep them) -->
     <section id="book" class="book">
         <div class="container">
-            <div class="section-titlewrap">
-                <h2 class="section-title reveal">Book Your Inspection</h2>
+            <div class="oit-head reveal">
+                <span class="oit-kicker">Book</span>
+                <h2>Request your inspection</h2>
+                <p>Tell us about the property. We&rsquo;ll reach out within one business day to schedule. Prefer the phone? <a href="tel:3606703367">(360) 670-3367</a></p>
             </div>
-            <p class="section-sub reveal">Tell us about your property and we&rsquo;ll reach out within one business day to schedule your inspection. No phone call required.</p>
 
             <div class="book-form-wrap reveal">
                 <form id="bookForm" class="book-form" novalidate>
@@ -1065,19 +792,19 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="bookName">Your name <span class="required-mark" aria-hidden="true">*</span></label>
-                            <input type="text" id="bookName" name="name" placeholder="Jane Smith" required aria-required="true">
+                            <input type="text" id="bookName" name="name" placeholder="Jane Smith" required aria-required="true" autocomplete="name">
                             <p class="field-error" id="bookNameError" hidden></p>
                         </div>
                         <div class="form-group">
                             <label for="bookPhone">Phone <span class="required-mark" aria-hidden="true">*</span></label>
-                            <input type="tel" id="bookPhone" name="phone" placeholder="(360) 555-0123" required aria-required="true">
+                            <input type="tel" id="bookPhone" name="phone" placeholder="(360) 555-0123" required aria-required="true" autocomplete="tel">
                             <p class="field-error" id="bookPhoneError" hidden></p>
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="bookEmail">Email <span class="label-optional">(optional)</span></label>
-                        <input type="email" id="bookEmail" name="email" placeholder="you@email.com">
+                        <input type="email" id="bookEmail" name="email" placeholder="you@email.com" autocomplete="email">
                         <p class="field-error" id="bookEmailError" hidden></p>
                     </div>
 
@@ -1115,9 +842,7 @@
                     <p class="book-form-note">We will reach out within one business day to schedule your inspection. No deposit required for the booking request.</p>
                 </form>
                 <div id="bookSuccess">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="20 6 9 17 4 12"/>
-                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                     <h3>Got it &mdash; thank you.</h3>
                     <p>Your inspection request is in. We&rsquo;ll email and call you within one business day to schedule your inspection.</p>
                 </div>
@@ -1131,29 +856,16 @@
             <div class="footer-grid">
                 <div>
                     <div class="footer-mark">
-                        <!-- Footer logo — full-color brand mark in a
-                             cream "coin" so the bright art reads as an
-                             intentional brand badge against the dark
-                             forest footer background. -->
                         <div class="footer-brand-coin">
-                            <img
-                                src="/sites/olympic-inspections/logo.png"
-                                alt="Olympic Inspections &amp; Testing"
-                                class="footer-brand-img"
-                                width="240"
-                                height="240"
-                            />
+                            <img src="/sites/olympic-inspections/logo.png" alt="Olympic Inspections &amp; Testing" class="footer-brand-img" width="240" height="240" />
                         </div>
                         <div>
                             <strong>Olympic Inspections &amp; Testing</strong>
                             <small>Mold &middot; Air &middot; Water</small>
                         </div>
                     </div>
-                    <p style="font-size: 0.9rem; color: rgba(250,246,238,0.65); line-height: 1.6; max-width: 320px;">
-                        Independent mold inspection &amp; air quality testing. Lab-backed reports in 3-5 days.
-                    </p>
+                    <p style="font-size: 0.9rem; color: rgba(250,246,238,0.65); line-height: 1.6; max-width: 320px;">Independent mold inspection &amp; air quality testing. Lab-backed reports in 3-5 days.</p>
                 </div>
-
                 <div>
                     <h4>Get in touch</h4>
                     <ul>
@@ -1162,7 +874,6 @@
                         <li>336 Dungeness Meadows, Sequim, WA 98382</li>
                     </ul>
                 </div>
-
                 <div>
                     <h4>Inspections</h4>
                     <ul>
@@ -1188,10 +899,14 @@
         </div>
     </footer>
 
+    <!-- MOBILE ACTION BAR -->
+    <div class="oit-mbar" role="navigation" aria-label="Quick actions">
+        <a href="tel:3606703367" class="oit-mbar-call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+        <a href="#book" class="oit-mbar-book">Book from $150</a>
+    </div>
+
     <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
-      <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-        <path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/>
-      </svg>
+      <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg>
     </button>
 
     <script src="/sites/olympic-inspections/js/main.js"></script>
