@@ -486,3 +486,15 @@
   box-shadow: 0 6px 20px rgba(0,0,0,.25);
 }
 .oit-home #navbar:not(.scrolled) .hamburger span { background: var(--cream); }
+
+@media (max-width: 760px) {
+  .oit-hero { padding-top: 150px; }
+  .oit-hero-thermal, .oit-lens-ring { display: none; }
+}
+/* styles.css forces section{padding:56px 0 !important} under 680px; the hero and chooser need their own */
+@media (max-width: 680px) {
+  .oit-home section.oit-hero { padding: 150px 0 120px !important; }
+  .oit-home section.oit-chooser-wrap { padding: 0 !important; }
+  .oit-home section.oit-section, .oit-home section.calculator, .oit-home section.faq-section, .oit-home section.book { padding: 72px 0 !important; }
+  .oit-home section.oit-band { padding: 80px 0 !important; }
+}
