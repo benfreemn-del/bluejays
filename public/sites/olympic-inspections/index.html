@@ -36,7 +36,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/sites/olympic-inspections/css/styles.css">
     <!-- Homepage-only layer (2026-12 revamp). Kept separate so the 50+
          town/service pages that share styles.css are untouched. -->
@@ -384,7 +384,27 @@
     </div>
 
     <!-- HERO -->
-    <section id="home" class="hero oit-hero">
+    <!-- Thermal gradient-map filter (decorative "thermal camera" look used
+         by the hero lens and the mold-card slider). Luminance -> black,
+         violet, magenta, orange, yellow, white. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <filter id="oitThermal" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0"/>
+            <feComponentTransfer>
+                <feFuncR type="table" tableValues="0.02 0.25 0.62 0.93 1 1 1"/>
+                <feFuncG type="table" tableValues="0.01 0.04 0.10 0.32 0.62 0.88 1"/>
+                <feFuncB type="table" tableValues="0.12 0.45 0.55 0.28 0.08 0.22 0.9"/>
+            </feComponentTransfer>
+        </filter>
+    </svg>
+
+    <section id="home" class="oit-hero">
+        <div class="oit-hero-media" aria-hidden="true">
+            <img class="oit-hero-photo" src="https://images.unsplash.com/photo-1770742186509-4cad218a9653?w=2000&q=80&auto=format&fit=crop" alt="" loading="eager" fetchpriority="high" />
+            <img class="oit-hero-photo oit-hero-thermal" src="https://images.unsplash.com/photo-1770742186509-4cad218a9653?w=2000&q=80&auto=format&fit=crop" alt="" loading="eager" />
+            <span class="oit-lens-ring"><span>Thermal</span></span>
+            <div class="oit-hero-shade"></div>
+        </div>
         <div class="container">
             <div class="hero-grid">
                 <div class="hero-content reveal">
@@ -402,14 +422,10 @@
                         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Family-owned, no upsell</li>
                     </ul>
                 </div>
-                <div class="hero-card reveal">
-                    <div class="hero-image">
-                        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=900&q=80&auto=format&fit=crop" alt="Pacific Northwest home at twilight" loading="eager" />
-                        <div class="hero-image-overlay"></div>
-                        <div class="hero-image-badge">
-                            <span class="num">$150</span>
-                            <span class="label">Inspections start at</span>
-                        </div>
+                <div class="oit-hero-card reveal">
+                    <div class="oit-hero-price">
+                        <span class="label">Inspections start at</span>
+                        <span class="num">$150</span>
                     </div>
                     <div class="hero-card-stats">
                         <div class="hero-card-stat"><span class="num">100+</span><span class="label">Lab tests per sample</span></div>
@@ -467,6 +483,9 @@
     })();
     </script>
 
+    <!-- Decorative town ticker (names already listed in Areas below) -->
+    <div class="oit-ticker" aria-hidden="true"><div class="oit-ticker-track"><span>Sequim</span><span>Port Angeles</span><span>Port Townsend</span><span>Forks</span><span>Port Hadlock</span><span>Chimacum</span><span>Quilcene</span><span>Port Ludlow</span><span>Bremerton</span><span>Silverdale</span><span>Poulsbo</span><span>Port Orchard</span><span>Bainbridge Island</span><span>Centralia</span><span>Chehalis</span><span>Toledo</span><span>Olympia</span><span>Lacey</span><span>Tumwater</span><span>Yelm</span><span>Longview</span><span>Kelso</span><span>Vancouver</span><span>Camas</span><span>Battle Ground</span><span>Washougal</span><span>Ridgefield</span><span>La Center</span><span>Sequim</span><span>Port Angeles</span><span>Port Townsend</span><span>Forks</span><span>Port Hadlock</span><span>Chimacum</span><span>Quilcene</span><span>Port Ludlow</span><span>Bremerton</span><span>Silverdale</span><span>Poulsbo</span><span>Port Orchard</span><span>Bainbridge Island</span><span>Centralia</span><span>Chehalis</span><span>Toledo</span><span>Olympia</span><span>Lacey</span><span>Tumwater</span><span>Yelm</span><span>Longview</span><span>Kelso</span><span>Vancouver</span><span>Camas</span><span>Battle Ground</span><span>Washougal</span><span>Ridgefield</span><span>La Center</span></div></div>
+
     <!-- SERVICES -->
     <section id="services" class="oit-section">
         <div class="container">
@@ -484,6 +503,16 @@
                         <h3>Complete Mold Inspection</h3>
                         <p>A non-invasive walkthrough of the whole property. Thermal imaging finds hidden moisture, we log humidity, and we flag any spot worth sampling. You get a written report with photos and clear next steps.</p>
                         <a href="/mold-inspection-sequim-wa" class="oit-link">How the inspection works &rarr;</a>
+                    </div>
+                    <!-- Drag to compare: plain photo vs the decorative thermal
+                         filter. Illustration only, not a real scan. -->
+                    <div class="oit-compare" style="--pos:55%">
+                        <img src="https://images.unsplash.com/photo-1579830780149-0a7a0d8114ea?w=1200&q=75&auto=format&fit=crop" alt="Mold growing in the corner of a wall" loading="lazy" />
+                        <img class="oit-compare-thermal" src="https://images.unsplash.com/photo-1579830780149-0a7a0d8114ea?w=1200&q=75&auto=format&fit=crop" alt="" aria-hidden="true" loading="lazy" />
+                        <span class="oit-compare-handle" aria-hidden="true"></span>
+                        <span class="oit-compare-tag oit-compare-tag--l" aria-hidden="true">Thermal</span>
+                        <span class="oit-compare-tag oit-compare-tag--r" aria-hidden="true">Visible</span>
+                        <input type="range" min="0" max="100" value="55" aria-label="Drag to compare thermal and visible view">
                     </div>
                 </article>
                 <article class="oit-svc reveal">
@@ -503,7 +532,7 @@
                     <p>For clients working with a doctor who need to document mold exposure over time. Affordable and straightforward.</p>
                     <a href="/ermi-testing-olympic-peninsula" class="oit-link">Learn more &rarr;</a>
                 </article>
-                <article class="oit-svc reveal">
+                <article class="oit-svc oit-svc--photo reveal" style="--bg:url('https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=1200&q=75&auto=format&fit=crop')">
                     <span class="oit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>
                     <h3>Well &amp; Water Testing</h3>
                     <p>Private wells, a tap that tastes off, or a home purchase. Coliform, E. coli, nitrates, lead, arsenic and more, with real-estate-ready chain of custody.</p>
@@ -531,7 +560,7 @@
     </section>
 
     <!-- HOW IT WORKS + SAMPLE REPORT -->
-    <section id="process" class="oit-section oit-section--tint">
+    <section id="process" class="oit-section oit-section--night">
         <div class="container">
             <div class="oit-head reveal">
                 <span class="oit-kicker">How it works</span>
@@ -626,6 +655,7 @@
 
     <!-- PRICE BAND -->
     <section class="oit-band">
+        <div class="oit-band-bg" aria-hidden="true"></div>
         <div class="container oit-band-inner reveal">
             <div>
                 <h2>Don&rsquo;t get <em>spored</em> into a $2,500 mold bill.</h2>
@@ -702,7 +732,8 @@
     </section>
 
     <!-- AREAS + OFFICES (merges the old locations + areas sections) -->
-    <section id="areas" class="oit-section">
+    <section id="areas" class="oit-section oit-section--forest">
+        <div class="oit-forest-bg" aria-hidden="true"></div>
         <div class="container">
             <div class="oit-head reveal">
                 <span class="oit-kicker">Areas we serve</span>
@@ -962,6 +993,34 @@
       <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg>
     </button>
 
+    <script>
+    (function () {
+        // Hero thermal lens: follows the pointer; drifts on its own until touched.
+        var hero = document.getElementById('home');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (hero) {
+            var t0 = performance.now(), manual = false;
+            function set(x, y) { hero.style.setProperty('--lx', x + 'px'); hero.style.setProperty('--ly', y + 'px'); }
+            hero.addEventListener('pointermove', function (e) {
+                if (e.pointerType === 'touch') return;
+                var r = hero.getBoundingClientRect(); manual = true; set(e.clientX - r.left, e.clientY - r.top);
+            });
+            hero.addEventListener('pointerleave', function () { manual = false; });
+            (function drift(t) {
+                if (!manual) {
+                    var r = hero.getBoundingClientRect(), k = reduce ? 0 : (t - t0) / 4200;
+                    set(r.width * (0.66 + 0.16 * Math.cos(k)), r.height * (0.44 + 0.16 * Math.sin(k * 1.3)));
+                }
+                if (!reduce) requestAnimationFrame(drift);
+            })(t0);
+        }
+        // Thermal / visible compare slider
+        document.querySelectorAll('.oit-compare').forEach(function (c) {
+            var input = c.querySelector('input');
+            input.addEventListener('input', function () { c.style.setProperty('--pos', input.value + '%'); });
+        });
+    })();
+    </script>
     <script src="/sites/olympic-inspections/js/main.js"></script>
 </body>
 </html>
