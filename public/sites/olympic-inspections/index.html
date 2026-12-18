@@ -36,7 +36,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/sites/olympic-inspections/css/styles.css">
     <!-- Homepage-only layer (2026-12 revamp). Kept separate so the 50+
          town/service pages that share styles.css are untouched. -->
@@ -388,7 +388,7 @@
         <div class="container">
             <div class="hero-grid">
                 <div class="hero-content reveal">
-                    <span class="hero-eyebrow hero-eyebrow--glow">Independent mold inspection &middot; Washington</span>
+                    <span class="hero-eyebrow hero-eyebrow--glow">Family-owned in Sequim, WA &middot; Independent mold inspection</span>
                     <h1><span class="accent">Breathe Easier</span> Indoors.</h1>
                     <p class="oit-hero-sub">Mold inspections from <strong>$150</strong>, with lab-backed answers in plain English. We don&rsquo;t do remediation, so we have nothing to sell you but the truth.</p>
                     <div class="hero-ctas">
@@ -420,6 +420,52 @@
             </div>
         </div>
     </section>
+
+    <!-- SITUATION CHOOSER: meet people where they are. Answers only
+         restate services + pricing already published on this page. -->
+    <section id="start" class="oit-chooser-wrap" aria-labelledby="chooserTitle">
+        <div class="container">
+            <div class="oit-chooser reveal">
+                <div class="oit-chooser-q">
+                    <h2 id="chooserTitle">What&rsquo;s going on at your place?</h2>
+                    <div class="oit-chips" role="tablist">
+                        <button type="button" role="tab" aria-selected="true" data-sit="smell">It smells musty</button>
+                        <button type="button" role="tab" aria-selected="false" data-sit="see">I can see mold</button>
+                        <button type="button" role="tab" aria-selected="false" data-sit="buy">Buying or selling</button>
+                        <button type="button" role="tab" aria-selected="false" data-sit="leak">We had a leak</button>
+                        <button type="button" role="tab" aria-selected="false" data-sit="health">Someone feels sick</button>
+                    </div>
+                </div>
+                <div class="oit-chooser-a" role="tabpanel" aria-live="polite">
+                    <p class="oit-chooser-text" id="sitText"></p>
+                    <div class="oit-chooser-foot">
+                        <span id="sitRec"></span>
+                        <a href="#book" class="btn-primary">Book an Inspection</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+    (function () {
+        var S = {
+            smell:  ["A musty smell usually means moisture and growth you can't see yet. We start with a full walkthrough and thermal scan to find the source. If it stays hidden, an MVOC air test can confirm mold behind walls or under floors.", "Complete Mold Inspection, plus MVOC if needed"],
+            see:    ["Seeing it is actually the easy part. We'll check how far the moisture goes and can sample the growth so the lab tells you exactly what it is. Then you decide what to do. We don't do remediation, so we won't push you toward it.", "Mold Inspection + surface sample"],
+            buy:    ["Get an independent answer before closing, or show buyers a concern was tested instead of argued about. Reports come with chain-of-custody lab documents that realtors and escrow can use.", "Pre-purchase or pre-listing inspection"],
+            leak:   ["After a leak, flood or repair, the question is whether it's really dry and clear. We check moisture with thermal imaging and compare indoor air against an outdoor control sample. It's the step most people skip before the insurance claim.", "Inspection + air sample (outdoor control included)"],
+            health: ["If symptoms started after moving in, or get better when you're away, it's worth checking the air. We inspect and sample, and an accredited lab identifies what's there. If your doctor wants an exposure history, we also offer ERMI testing.", "Inspection + air sampling, ERMI on request"]
+        };
+        var chips = document.querySelectorAll('.oit-chips button');
+        var text = document.getElementById('sitText'), rec = document.getElementById('sitRec');
+        function show(k) {
+            chips.forEach(function (c) { c.setAttribute('aria-selected', String(c.dataset.sit === k)); });
+            text.textContent = S[k][0];
+            rec.innerHTML = '<small>We&rsquo;d suggest</small>' + S[k][1];
+        }
+        chips.forEach(function (c) { c.addEventListener('click', function () { show(c.dataset.sit); }); });
+        show('smell');
+    })();
+    </script>
 
     <!-- SERVICES -->
     <section id="services" class="oit-section">
@@ -714,12 +760,19 @@
 
     <!-- ABOUT -->
     <section id="about" class="oit-section oit-section--tint">
-        <div class="container oit-about reveal">
-            <span class="oit-kicker">Our story</span>
-            <h2>We started this because we got burned.</h2>
-            <p>We found mold in our newly built home. What followed was frustrating and expensive: few providers, sky-high prices, and calls that never got returned.</p>
-            <p>So in 2025 we started Olympic Inspections &amp; Testing, a family-owned company built on the service we wished we&rsquo;d had. Affordable pricing, fast turnaround, real lab reports, and someone who picks up the phone.</p>
-            <p class="oit-about-sign">Whether you&rsquo;re dealing with a known issue or just want peace of mind, we&rsquo;re here to help you breathe easier.</p>
+        <div class="container">
+            <div class="oit-letter reveal">
+                <span class="oit-kicker">A note from the owner</span>
+                <h2>We started this because we got burned.</h2>
+                <p>We found mold in our newly built home. New construction, everything supposed to be perfect, and there it was.</p>
+                <p>Getting answers was the hard part. There were hardly any providers around here, the prices were sky-high, and far too many of our calls went unanswered. It turned into a frustrating, expensive ordeal.</p>
+                <p>So in 2025 my family started Olympic Inspections &amp; Testing, the company I wish we&rsquo;d been able to call. A fair price you see up front. A real lab, not a guess. And no remediation side business, so we never have a reason to tell you it&rsquo;s worse than it is.</p>
+                <p>If something in your home doesn&rsquo;t smell or feel right, call us. If it turns out you don&rsquo;t need an inspection, we&rsquo;ll tell you that too.</p>
+                <div class="oit-letter-sign">
+                    <span class="oit-sig" aria-hidden="true">Luke Wright</span>
+                    <span>Luke Wright &middot; Owner, Olympic Inspections &amp; Testing &middot; Sequim, WA</span>
+                </div>
+            </div>
         </div>
     </section>
 

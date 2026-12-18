@@ -267,3 +267,52 @@
 .oit-home .book .oit-head p { color: rgba(250,246,238,.78); }
 .oit-home .book .oit-head p a { color: var(--wheat); }
 .oit-home .book .oit-kicker { color: var(--wheat); }
+
+/* ---------- human-touch pass (2026-12-17) ---------- */
+/* situation chooser */
+.oit-chooser-wrap { background: var(--cream); padding: 0 0 24px; margin-top: -40px; position: relative; z-index: 2; }
+.oit-chooser {
+  display: grid; grid-template-columns: 1fr 1.15fr; gap: 0;
+  background: var(--bone); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: var(--shadow-lg); overflow: hidden;
+}
+.oit-chooser-q { padding: 34px 36px; }
+.oit-chooser-q h2 { font: 700 1.5rem/1.25 var(--serif); color: var(--ink); margin: 0 0 18px; }
+.oit-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.oit-chips button {
+  font: 600 .93rem var(--sans); padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--cream); color: var(--ink-soft);
+  transition: all .2s;
+}
+.oit-chips button:hover { border-color: var(--forest); color: var(--forest); }
+.oit-chips button[aria-selected="true"] { background: var(--forest); border-color: var(--forest); color: var(--cream); }
+.oit-chooser-a {
+  padding: 34px 36px; background: var(--forest-dark); color: var(--cream);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+}
+.oit-chooser-text { margin: 0; font-size: 1.04rem; line-height: 1.7; color: rgba(250,246,238,.9); }
+.oit-chooser-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.oit-chooser-foot #sitRec { font: 700 1.02rem/1.35 var(--serif); color: var(--wheat); max-width: 300px; }
+.oit-chooser-foot #sitRec small { display: block; font: 700 .68rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(250,246,238,.55); margin-bottom: 4px; }
+.oit-chooser-foot .btn-primary { background: var(--wheat); border-color: var(--wheat); color: var(--forest-dark); }
+
+/* owner letter */
+.oit-letter {
+  max-width: 720px; margin: 0 auto; padding: 52px 56px;
+  background: #fffdf8; border-radius: 6px; border: 1px solid var(--cream-deep);
+  box-shadow: 0 1px 0 var(--cream-deep), 0 22px 40px -24px rgba(31,42,28,.35);
+  background-image: repeating-linear-gradient(transparent 0 31px, rgba(45,74,45,.05) 31px 32px);
+}
+.oit-letter h2 { font: 700 clamp(1.6rem, 3vw, 2.2rem)/1.2 var(--serif); color: var(--ink); margin: 10px 0 22px; }
+.oit-letter p { font: 400 1.06rem/1.8 var(--serif); color: var(--ink-soft); margin: 0 0 16px; }
+.oit-letter-sign { margin-top: 26px; display: flex; flex-direction: column; gap: 2px; }
+.oit-sig { font: 600 2.6rem/1 "Caveat", cursive; color: var(--forest); transform: rotate(-2deg); transform-origin: left; }
+.oit-letter-sign span:last-child { font: 500 .86rem var(--sans); color: var(--ink-mute); }
+
+@media (max-width: 860px) {
+  .oit-chooser { grid-template-columns: 1fr; }
+  .oit-chooser-q, .oit-chooser-a { padding: 26px 22px; }
+  .oit-chooser-wrap { margin-top: -24px; }
+  .oit-letter { padding: 34px 24px; }
+  .oit-sig { font-size: 2.2rem; }
+}
