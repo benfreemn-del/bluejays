@@ -236,7 +236,7 @@
 /* thermal compare */
 .oit-compare { position: relative; border-radius: 14px; overflow: hidden; min-height: 280px; --pos: 55%; }
 .oit-compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.oit-compare-thermal { filter: url(#oitThermal) contrast(1.25); clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.oit-compare-thermal { filter: brightness(.62) contrast(1.35) url(#oitThermal); clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .oit-compare-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: var(--heat-a); box-shadow: 0 0 18px rgba(255,207,74,.8); pointer-events: none; }
 .oit-compare-handle::after {
   content: "\2194"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -476,3 +476,13 @@
 @media (prefers-reduced-motion: reduce) {
   .oit-ticker-track { animation: none; }
 }
+
+/* ---------- nav over the dark hero (before scroll) ---------- */
+.oit-home #navbar:not(.scrolled) { background: transparent; box-shadow: none; border-color: transparent; }
+.oit-home #navbar:not(.scrolled) .nav-links a:not(.nav-cta) { color: rgba(250,246,238,.92); }
+.oit-home #navbar:not(.scrolled) .nav-links a:not(.nav-cta):hover { color: var(--heat-a); }
+.oit-home #navbar:not(.scrolled) .nav-logo {
+  background: rgba(250,246,238,.92); border-radius: 14px; padding: 4px 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+.oit-home #navbar:not(.scrolled) .hamburger span { background: var(--cream); }
