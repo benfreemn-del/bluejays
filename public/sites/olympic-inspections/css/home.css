@@ -80,30 +80,11 @@
   position: relative; overflow: hidden; isolation: isolate;
   min-height: min(100svh, 920px); display: flex; align-items: center;
   padding: 150px 0 160px; background: var(--night); color: var(--cream);
-  --lx: 70%; --ly: 45%;
 }
 .oit-hero > .container { width: 100%; }
 .oit-hero-media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .oit-hero-photo {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%;
-}
-.oit-hero-thermal {
-  filter: url(#oitThermal) contrast(1.15) saturate(1.2);
-  clip-path: circle(150px at var(--lx) var(--ly));
-}
-.oit-lens-ring {
-  position: absolute; left: var(--lx); top: var(--ly); width: 300px; height: 300px;
-  transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
-  box-shadow: 0 0 0 2px rgba(255,207,74,.85), 0 0 0 8px rgba(255,207,74,.12), 0 0 60px rgba(255,122,61,.35);
-  z-index: 2;
-}
-.oit-lens-ring::before, .oit-lens-ring::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: rgba(255,207,74,.75); }
-.oit-lens-ring::before { width: 22px; height: 2px; }
-.oit-lens-ring::after { width: 2px; height: 22px; }
-.oit-lens-ring span {
-  position: absolute; left: 50%; bottom: -32px; transform: translateX(-50%);
-  font: 700 .66rem var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--heat-a);
-  background: rgba(12,25,19,.75); padding: 5px 9px; border-radius: 999px;
 }
 .oit-hero-shade {
   position: absolute; inset: 0; z-index: 3; pointer-events: none;
@@ -233,20 +214,8 @@
 .oit-svc--photo .oit-icon { background: rgba(250,246,238,.12); color: #8fd3ff; }
 .oit-svc--photo .oit-link { color: #8fd3ff; }
 
-/* thermal compare */
-.oit-compare { position: relative; border-radius: 14px; overflow: hidden; min-height: 280px; --pos: 55%; }
-.oit-compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.oit-compare-thermal { filter: brightness(.62) contrast(1.35) url(#oitThermal); clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-.oit-compare-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: var(--heat-a); box-shadow: 0 0 18px rgba(255,207,74,.8); pointer-events: none; }
-.oit-compare-handle::after {
-  content: "\2194"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--heat-a); color: var(--night); font: 700 1.1rem var(--sans);
-}
-.oit-compare-tag { position: absolute; top: 14px; font: 700 .64rem var(--sans); letter-spacing: .18em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: rgba(12,25,19,.72); color: var(--cream); pointer-events: none; }
-.oit-compare-tag--l { left: 14px; color: var(--heat-a); }
-.oit-compare-tag--r { right: 14px; }
-.oit-compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.oit-svc-img { position: relative; min-height: 280px; border-radius: 14px; overflow: hidden; }
+.oit-svc-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* add-ons */
 .oit-addons { margin-top: 70px; padding: 0; border: 0; background: none; }
@@ -313,7 +282,6 @@
 .oit-report-chips span { font-size: .74rem; padding: 5px 9px; border-radius: 999px; background: var(--cream-warm); color: var(--ink-soft); }
 .oit-report-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .oit-report-photos i { height: 64px; border-radius: 6px; background: linear-gradient(135deg, var(--cream-deep), var(--cream-warm)); }
-.oit-report-photos i:nth-child(2) { background: linear-gradient(135deg, #2a0f4a, var(--heat-c) 45%, var(--heat-b) 75%, var(--heat-a)); }
 .oit-report figcaption { margin-top: 20px; font-size: .84rem; color: rgba(250,246,238,.55); text-align: center; font-style: italic; }
 
 /* ---------- why ---------- */
@@ -449,8 +417,6 @@
 @media (max-width: 760px) {
   .oit-section, .oit-home .calculator, .oit-home .faq-section, .oit-home .book { padding: 80px 0; }
   .oit-hero { padding: 120px 0 130px; min-height: 0; }
-  .oit-hero-thermal { clip-path: circle(95px at var(--lx) var(--ly)); }
-  .oit-lens-ring { width: 190px; height: 190px; }
   .oit-hero-shade { background: linear-gradient(180deg, rgba(12,25,19,.5) 0%, rgba(12,25,19,.84) 55%, rgba(12,25,19,.96) 100%); }
   .oit-proof-row { grid-template-columns: 1fr; }
   .oit-head { margin-bottom: 40px; }
@@ -460,7 +426,7 @@
   .oit-svc-grid, .oit-offices, .oit-area-grid { grid-template-columns: 1fr; }
   .oit-svc--feature { padding: 26px 22px; }
   .oit-svc--feature > .oit-icon { display: none; }
-  .oit-compare { min-height: 220px; }
+  .oit-svc-img { min-height: 220px; }
   .oit-addon-list { grid-template-columns: 1fr; }
   .oit-addon-list .oit-addon-pkg { grid-column: auto; }
   .oit-why-grid { grid-template-columns: 1fr; }
@@ -489,7 +455,6 @@
 
 @media (max-width: 760px) {
   .oit-hero { padding-top: 150px; }
-  .oit-hero-thermal, .oit-lens-ring { display: none; }
 }
 /* styles.css forces section{padding:56px 0 !important} under 680px; the hero and chooser need their own */
 @media (max-width: 680px) {
