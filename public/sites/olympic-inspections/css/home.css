@@ -565,3 +565,15 @@
 .oit-hero-call span { font: 600 .95rem var(--sans); color: rgba(255,255,255,.85); }
 .oit-hero-call strong { font: 800 1.9rem/1.1 var(--display); color: #fff; letter-spacing: -.01em; }
 @media (max-width: 760px) { .oit-hero-call { display: none; } }
+
+/* Real sample report (Luke, 12/23) */
+#process .oit-process { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+.oit-steps { grid-template-columns: 1fr 1fr; }
+#process .oit-report { max-width: 1000px; width: 100%; margin: 0 auto; }
+.oit-samples { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.oit-sample { display: block; text-decoration: none; }
+.oit-sample-label { display: block; margin-bottom: 14px; text-align: center; font: 700 1.2rem var(--display); color: var(--cream); }
+.oit-sample img { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; box-shadow: 0 40px 70px -30px rgba(0,0,0,.7); transition: transform .3s; }
+.oit-sample:hover img { transform: translateY(-4px); }
+.oit-sample:focus-visible { outline: 3px solid var(--heat-a); outline-offset: 6px; border-radius: 10px; }
+@media (max-width: 760px) { .oit-steps, .oit-samples { grid-template-columns: 1fr; } }
