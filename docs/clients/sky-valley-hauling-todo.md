@@ -37,3 +37,7 @@ Score Sky Valley honestly too: no prices, reviews, job photos or hours on the si
 
 - `CLIENT_EMAIL` in `src/app/api/clients/sky-valley-hauling/job/route.ts` (goes to BlueJays now)
 - `robots` in `layout.tsx` (noindex now), domain entry in `src/middleware.ts`
+
+## Deploy note
+
+- 2026-12-26: the first production deploy (PR #84) failed on Vercel. The same code built cleanly on the preview and locally, so it was retriggered with this commit. If it fails again, read the Vercel build log.
