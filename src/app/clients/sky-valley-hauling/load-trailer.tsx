@@ -1,14 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowCounterClockwise, ArrowDown, ChatCircleText, Plus } from "@phosphor-icons/react";
-import { BUSINESS, LOAD_EVENT, LOAD_ITEMS, TOWNS, loadSummary, smsWith, type ItemKey, type LoadDetail } from "./data";
+import { ArrowCounterClockwise, ArrowDown, ChatCircleText, Check, Plus } from "@phosphor-icons/react";
+import { BUSINESS, LOAD_EVENT, LOAD_ITEMS, PRICES_CONFIRMED, PRICE_EXTRAS, TOWNS, extrasText, loadSummary, priceFor, smsWith, type ExtraKey, type ItemKey, type LoadDetail } from "./data";
 import { Junk } from "./art";
 
 /**
- * Tap what you've got, watch it land in the trailer, and get the text
- * message already written. Deliberately shows NO dollar figures: Sky
- * Valley quotes from photos and hasn't given us prices.
+ * Price calculator. Tap what you've got, watch it land in the trailer, get
+ * a ballpark and the text message already written. The figures are samples
+ * until PRICES_CONFIRMED is true (see data.ts), so they stay out of the text.
  */
 
 const BED = { x: 34, y: 58, w: 532, h: 196 };
@@ -41,9 +41,11 @@ export default function LoadTrailer() {
   const [load, setLoad] = useState<ItemKey[]>([]);
   const [town, setTown] = useState<string>(TOWNS[0]);
   const [full, setFull] = useState(false);
+  const [extras, setExtras] = useState<ExtraKey[]>([]);
 
   const placed = useMemo(() => pack(load) ?? [], [load]);
-  const summary = loadSummary(load);
+  const summary = [loadSummary(load) || (extras.length ? "a few things" : ""), extrasText(extras)].filter(Boolean).join(", ");
+  const price = priceFor(load, extras, full);
   const message = `Hi Sky Valley! I'm in ${town}. I need hauled: ${summary || "a few things"}. Here are my photos:`;
 
   function add(key: ItemKey) {
@@ -56,7 +58,8 @@ export default function LoadTrailer() {
     setFull(false);
   }
   function toForm() {
-    window.dispatchEvent(new CustomEvent<LoadDetail>(LOAD_EVENT, { detail: { summary, town } }));
+    const estimate = price ? `$${price.low} to $${price.high}${PRICES_CONFIRMED ? "" : " (sample prices)"}` : "";
+    window.dispatchEvent(new CustomEvent<LoadDetail>(LOAD_EVENT, { detail: { summary, town, estimate } }));
     document.getElementById("quote")?.scrollIntoView();
   }
 
@@ -102,13 +105,36 @@ export default function LoadTrailer() {
           <p className="text-[15px] leading-snug text-[#0d2240]/80" aria-live="polite">
             {full ? "That's a full trailer. Send photos of the rest and we'll sort it out." : load.length ? "Tap a piece in the trailer to take it back out." : "Tap something above to load it up."}
           </p>
-          <button type="button" onClick={() => { setLoad([]); setFull(false); }} disabled={!load.length} className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-xl px-3 text-[15px] font-semibold hover:bg-white disabled:opacity-40">
+          <button type="button" onClick={() => { setLoad([]); setExtras([]); setFull(false); }} disabled={!load.length && !extras.length} className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-xl px-3 text-[15px] font-semibold hover:bg-white disabled:opacity-40">
             <ArrowCounterClockwise size={18} weight="bold" /> Start over
           </button>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Anything tricky?">
+          {PRICE_EXTRAS.map((e) => {
+            const on = extras.includes(e.key);
+            return (
+              <button key={e.key} type="button" aria-pressed={on} onClick={() => setExtras(on ? extras.filter((k) => k !== e.key) : [...extras, e.key])} className={`inline-flex min-h-[48px] items-center gap-2 rounded-xl px-4 text-[16px] font-semibold ring-2 transition ${on ? "bg-[#17707a] text-white ring-[#17707a]" : "bg-white ring-[#0d2240]/15 hover:ring-[#17707a]/50"}`}>
+                {on ? <Check size={18} weight="bold" /> : <Plus size={18} weight="bold" />} {e.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
       <div className="flex flex-col rounded-3xl bg-[#0d2240] p-6 text-white sm:p-7">
+        <div className="mb-6 border-b border-white/20 pb-6">
+          <p className="text-[15px] font-semibold text-white/85">Your ballpark</p>
+          <p className="sv-display mt-1 text-[44px] font-extrabold leading-none tabular-nums text-[#ffd978]" aria-live="polite" data-price>
+            {price ? <>${price.low}<span className="mx-2 text-[24px] text-white/75">to</span>${price.high}</> : <span className="text-[26px] text-white">Load the trailer to see it</span>}
+          </p>
+          <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-white/15" aria-hidden="true">
+            <div className="h-full rounded-full bg-[#e8a91f] transition-[width] duration-500" style={{ width: `${(price?.fill ?? 0) * 100}%` }} />
+          </div>
+          <p className="mt-3 text-[14px] leading-relaxed text-white/80">
+            {!PRICES_CONFIRMED && <strong className="text-white">Sample prices for this preview. </strong>}
+            Your real quote comes from your photos, before any work starts.
+          </p>
+        </div>
         <label className="block">
           <span className="text-[15px] font-semibold text-white/85">Where&rsquo;s the pickup?</span>
           <select className="sv-input mt-2" value={town} onChange={(e) => setTown(e.target.value)}>

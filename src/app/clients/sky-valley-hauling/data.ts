@@ -7,7 +7,12 @@
  * the service list, and "send a few photos and your city, usually get a
  * quote right from the photos".
  *
- * NOT known yet, so NOT on the site: reviews, prices, hours, owner name,
+ * PRICES ARE SAMPLES. The owner has not given us any. The calculator uses the
+ * same starter ranges as Go Getter's and says so on the page. Put his real
+ * numbers in PRICE_POINTS, PRICE_EACH and PRICE_EXTRAS, then set
+ * PRICES_CONFIRMED to true.
+ *
+ * NOT known yet, so NOT on the site: reviews, hours, owner name,
  * email, license, insurance. Don't add any of them without the owner.
  *
  * TO CONFIRM: TOWNS. Monroe is home base and they post in the Index
@@ -104,6 +109,63 @@ export function loadSummary(load: readonly ItemKey[]) {
   }).join(", ");
 }
 
+/* ─────────────── PRICE CALCULATOR (SAMPLE NUMBERS) ─────────────── */
+
+/** false = the page labels every figure as a sample. */
+export const PRICES_CONFIRMED: boolean = false;
+
+/** How full the trailer is (0 to 1) and the range for that much. */
+const PRICE_POINTS = [
+  { fill: 0, low: 75, high: 125 },
+  { fill: 0.125, low: 125, high: 175 },
+  { fill: 0.25, low: 200, high: 275 },
+  { fill: 0.5, low: 325, high: 425 },
+  { fill: 0.75, low: 450, high: 550 },
+  { fill: 1, low: 575, high: 700 },
+] as const;
+
+/** Added per piece in the trailer. */
+const PRICE_EACH: Partial<Record<ItemKey, { low: number; high: number }>> = {
+  fridge: { low: 25, high: 50 },
+  mattress: { low: 20, high: 40 },
+};
+
+/** Yes/no extras under the trailer. */
+export const PRICE_EXTRAS = [
+  { key: "stairs", label: "Stairs involved", low: 25, high: 50 },
+  { key: "heavy", label: "Concrete, dirt or roofing", low: 50, high: 150 },
+] as const;
+export type ExtraKey = (typeof PRICE_EXTRAS)[number]["key"];
+
+/** Pieces never pack perfectly, so this much drawn area counts as full. */
+const FULL_AREA = 532 * 196 * 0.72;
+
+export type Price = { low: number; high: number; fill: number };
+
+export function priceFor(load: readonly ItemKey[], extras: readonly ExtraKey[], full = false): Price | null {
+  if (!load.length) return null;
+  const area = load.reduce((sum, k) => {
+    const it = LOAD_ITEMS.find((x) => x.key === k)!;
+    return sum + it.w * it.h;
+  }, 0);
+  const fill = full ? 1 : Math.min(1, area / FULL_AREA);
+  const i = Math.max(1, PRICE_POINTS.findIndex((p) => p.fill >= fill));
+  const a = PRICE_POINTS[i - 1];
+  const b = PRICE_POINTS[i];
+  const t = (fill - a.fill) / (b.fill - a.fill);
+  let low = a.low + (b.low - a.low) * t;
+  let high = a.high + (b.high - a.high) * t;
+  for (const add of [...load.map((k) => PRICE_EACH[k]), ...PRICE_EXTRAS.filter((e) => extras.includes(e.key))]) {
+    low += add?.low ?? 0;
+    high += add?.high ?? 0;
+  }
+  const to5 = (n: number) => Math.round(n / 5) * 5;
+  return { low: to5(low), high: to5(high), fill };
+}
+
+export const extrasText = (extras: readonly ExtraKey[]) =>
+  PRICE_EXTRAS.filter((e) => extras.includes(e.key)).map((e) => e.label.toLowerCase()).join(", ");
+
 /** The trailer fires this so the quote form can pick the list up. */
 export const LOAD_EVENT = "sv:load";
-export type LoadDetail = { summary: string; town: string };
+export type LoadDetail = { summary: string; town: string; estimate: string };

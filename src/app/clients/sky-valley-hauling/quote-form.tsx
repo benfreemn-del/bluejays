@@ -32,6 +32,7 @@ export default function QuoteForm() {
   const [picked, setPicked] = useState<string[]>([]);
   const [details, setDetails] = useState("");
   const [load, setLoad] = useState("");
+  const [estimate, setEstimate] = useState("");
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [busyPhotos, setBusyPhotos] = useState(false);
   const [address, setAddress] = useState("");
@@ -55,6 +56,7 @@ export default function QuoteForm() {
     const onLoad = (e: Event) => {
       const d = (e as CustomEvent<LoadDetail>).detail;
       setLoad(d.summary);
+      setEstimate(d.estimate);
       setTown((TOWNS as readonly string[]).includes(d.town) ? d.town : "");
       setStep(0);
     };
@@ -132,6 +134,7 @@ export default function QuoteForm() {
     fd.set("services", picked.join(", "));
     fd.set("details", details.trim());
     fd.set("load", load);
+    fd.set("estimate", load ? estimate : "");
     fd.set("address", address.trim());
     fd.set("town", town.trim());
     fd.set("timing", timing === "Pick a day" && date ? `Pick a day: ${date}` : timing);
@@ -201,6 +204,7 @@ export default function QuoteForm() {
             <p className="text-[16px] leading-snug text-[#5c3d00]">
               <span className="font-bold">Your trailer list is attached: </span>
               {load}
+              {estimate && <span className="block">Ballpark: {estimate}</span>}
             </p>
             <button type="button" onClick={() => setLoad("")} aria-label="Remove trailer list" className="shrink-0 text-[#5c3d00]/60 hover:text-[#5c3d00]">
               <X size={18} weight="bold" />

@@ -14,7 +14,7 @@ ${services}
 
 ## Pricing
 
-Quoted per job, usually right from the customer's photos. No prices are published.
+Quoted per job, usually right from the customer's photos. The website has a calculator with sample ranges only. Those are not Sky Valley's confirmed prices.
 
 ## How it works
 

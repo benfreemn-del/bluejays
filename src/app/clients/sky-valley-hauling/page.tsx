@@ -76,9 +76,9 @@ export default function SkyValleyPage() {
       <section id="load" className={`sv-topo scroll-mt-16 ${PAD}`}>
         <div className={WRAP}>
           <div className="sv-reveal max-w-3xl">
-            <h2 className={H2}>What&rsquo;s going on the <span className="sv-road">trailer?</span></h2>
+            <h2 className={H2}>What&rsquo;ll it <span className="sv-road">cost?</span></h2>
             <p className="mt-5 text-[18px] leading-relaxed text-[#0d2240]/80">
-              Tap what you&rsquo;ve got. We&rsquo;ll write the text for you, then you add photos and send.
+              Tap what you&rsquo;ve got and watch the trailer fill up. You get a ballpark, plus a text that&rsquo;s already written. Add photos and send.
             </p>
           </div>
           <div className="sv-reveal mt-10"><LoadTrailer /></div>

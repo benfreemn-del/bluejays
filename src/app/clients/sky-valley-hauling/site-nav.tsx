@@ -6,7 +6,7 @@ import { BUSINESS } from "./data";
 import { Mark } from "./art";
 
 const LINKS = [
-  { href: "#load", label: "Load the trailer" },
+  { href: "#load", label: "Price calculator" },
   { href: "#services", label: "Services" },
   { href: "#how", label: "How it works" },
   { href: "#area", label: "Area" },

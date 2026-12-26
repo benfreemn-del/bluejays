@@ -80,6 +80,7 @@ export async function POST(request: NextRequest) {
     services: str(fd, "services", 400),
     details: str(fd, "details"),
     trailer_list: str(fd, "load", 300),
+    estimate: str(fd, "estimate", 80),
     address: str(fd, "address", 200),
     town: str(fd, "town", 80),
     timing: str(fd, "timing", 80),
@@ -131,6 +132,7 @@ export async function POST(request: NextRequest) {
     line("What's going", fields.services),
     line("Details", fields.details),
     line("Loaded on the trailer", fields.trailer_list),
+    line("Calculator showed", fields.estimate),
     line("Where it's sitting", fields.where_it_is),
     line("Address", [fields.address, fields.town].filter(Boolean).join(", ")),
     line("When", fields.timing),
@@ -164,18 +166,29 @@ export async function POST(request: NextRequest) {
   }
 
   const who = phone || email;
-  await Promise.allSettled([
+  const [forward, copy] = await Promise.allSettled([
     sendEmailToWithAlert({
       to: CLIENT_EMAIL,
       subject: `🏔️ New job — ${name}${fields.town ? ` (${fields.town})` : ""}${photoUrls.length ? ` · ${photoUrls.length} photo${photoUrls.length > 1 ? "s" : ""}` : ""}`,
       body: card,
       fromName: "Sky Valley Website",
       clientSlug: SLUG,
+      replyTo: email || undefined,
       alertContext: `🏔️ Sky Valley job-form forward (lead ${leadId ?? "unsaved"})`,
     }),
     sendOwnerEmail({ subject: `🏔️ New job — ${LABEL} — ${name}`, body: card, clientSlug: SLUG }),
     sendOwnerAlert(`🏔️ Sky Valley job\n${name} · ${who}\n${photoUrls.length} photo(s) → check email`, { clientSlug: SLUG }),
   ]);
+
+  // Never tell a customer "got it" when nobody did.
+  const emailed = [forward, copy].some((r) => r.status === "fulfilled" && r.value);
+  if (!leadId && !emailed) {
+    console.error("[sky-valley/job] request not saved and not emailed");
+    return NextResponse.json(
+      { ok: false, error: "That didn't go through on our end. Please call or text 425-350-7988." },
+      { status: 502 },
+    );
+  }
 
   return NextResponse.json({ ok: true, leadId, photos: photoUrls.length });
 }
