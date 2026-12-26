@@ -4,9 +4,11 @@ Preview: `/clients/sky-valley-hauling` (built 2026-12-26 from the owner's Facebo
 
 ## Ask the owner
 
+- **Email for quote requests.** Not on his Facebook page. Until we have it, requests go to BlueJays. Set `CLIENT_EMAIL` in the job route.
+- **Real prices.** The calculator runs on sample ranges and says so on the page. Set his numbers in `data.ts`, then `PRICES_CONFIRMED = true`.
 - Logo file (the site uses a drawn badge in the same style until then; swap `Mark` in `art.tsx`)
 - 6+ real job photos, and one before/after pair of the SAME job (replaces the drawn garage in `sweep.tsx`)
-- Email for quote requests, hours, owner's name, license and insurance, any reviews
+- Hours, owner's name, license and insurance, any reviews
 - Which name is official: "Hauling & Transport" or "Junk Removal & Hauling"
 - Towns: Monroe is confirmed. Sultan, Startup, Gold Bar and Index are listed from the map (Highway 2), not from the owner. Edit `TOWNS` in `data.ts`.
 - Read the FAQ and service one-liners in `data.ts` with them. The service names are theirs; the short descriptions are ours.
