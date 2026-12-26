@@ -1,0 +1,179 @@
+/* Sky Valley Hauling & Transport. Every class is sv-* so nothing leaks
+   into the rest of bluejayportfolio.com. */
+
+.sv-root {
+  --sv-navy: #0d2240;
+  --sv-gold: #e8a91f;
+  font-family: var(--font-sv-body), system-ui, sans-serif;
+  color: var(--sv-navy);
+  background: #fff;
+  overflow-x: clip;
+}
+.sv-display {
+  font-family: var(--font-sv-display), system-ui, sans-serif;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.sv-root p { text-wrap: pretty; }
+.sv-root :focus-visible {
+  outline: 3px solid var(--sv-gold);
+  outline-offset: 3px;
+}
+
+/* ── Hero ── */
+.sv-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(180deg, #081629 0%, #0d2240 34%, #1f4470 62%, #d98f2b 86%, #f6c766 100%);
+}
+.sv-valley {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: min(74%, 600px);
+  z-index: -1;
+}
+.sv-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: translate3d(0, calc(var(--sv-y, 0) * var(--k, 0) * 1px), 0);
+}
+.sv-sunwrap {
+  position: absolute;
+  left: 68%;
+  bottom: 42%;
+  width: 0;
+  height: 0;
+}
+.sv-sun {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  left: -150px;
+  top: -150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3cf 0%, #ffd978 42%, #f0b02a 72%);
+  box-shadow: 0 0 120px 50px rgba(246, 190, 80, 0.55);
+}
+.sv-sunrays {
+  position: absolute;
+  width: 1900px;
+  height: 1900px;
+  left: -950px;
+  top: -950px;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 205, 100, 0.34) 0 6deg, transparent 6deg 15deg);
+  -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 62%);
+  mask-image: radial-gradient(circle, #000 12%, transparent 62%);
+  animation: sv-spin 160s linear infinite;
+}
+@keyframes sv-spin { to { transform: rotate(360deg); } }
+
+.sv-rig {
+  position: absolute;
+  bottom: 3.2%;
+  right: 5%;
+  width: min(620px, 46vw);
+  animation: sv-arrive 2.6s cubic-bezier(0.16, 0.8, 0.3, 1) both;
+}
+.sv-rig svg { display: block; width: 100%; height: auto; overflow: visible; }
+@keyframes sv-arrive { from { transform: translateX(-70vw); } to { transform: none; } }
+.sv-bounce { animation: sv-bounce 0.9s ease-in-out infinite alternate; }
+@keyframes sv-bounce { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+.sv-wheel { animation: sv-spin 0.9s linear infinite; }
+.sv-dashes { animation: sv-dash 0.9s linear infinite; }
+@keyframes sv-dash { to { stroke-dashoffset: 96; } }
+
+@media (max-width: 1023px) {
+  .sv-valley { height: 360px; }
+  .sv-sun { width: 190px; height: 190px; left: -95px; top: -95px; }
+  .sv-sunwrap { left: 62%; bottom: 52%; }
+  .sv-rig { width: min(88vw, 560px); right: 4%; }
+}
+
+/* ── Section grounds ── */
+.sv-topo {
+  background-color: #eaf1f6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='360' viewBox='0 0 520 360' fill='none' stroke='%231f4470' stroke-opacity='.085' stroke-width='1.5'%3E%3Cpath d='M0 60c80-40 130 30 220 10s120-70 300-10M0 95c90-40 140 34 226 12s130-58 294-12M0 132c96-34 150 36 232 14s140-44 288-14M0 172c100-26 160 34 238 14s150-30 282-14M0 214c100-18 166 30 244 12s156-18 276-12M0 256c104-12 172 26 250 10s160-10 270-10M0 298c104-8 176 20 256 8s164-4 264-8'/%3E%3C/svg%3E");
+}
+.sv-paper {
+  background:
+    radial-gradient(60% 50% at 92% 0%, rgba(232, 169, 31, 0.14), transparent 70%),
+    radial-gradient(50% 45% at 0% 100%, rgba(31, 138, 146, 0.1), transparent 70%),
+    #fff;
+}
+.sv-night {
+  color: #fff;
+  background:
+    radial-gradient(70% 60% at 80% 0%, rgba(232, 169, 31, 0.2), transparent 65%),
+    linear-gradient(180deg, #0d2240, #0a1a31);
+}
+
+/* Accent words sit on a painted center line */
+.sv-road {
+  background: linear-gradient(90deg, var(--sv-gold) 62%, transparent 0) 0 100% / 0.62em 0.085em repeat-x;
+  padding-bottom: 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ── Buttons ── */
+.sv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px 26px;
+  border-radius: 14px;
+  font-family: var(--font-sv-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition: background-color 0.18s, transform 0.18s, box-shadow 0.18s;
+}
+.sv-btn:active { transform: translateY(2px); }
+.sv-btn-gold { background: var(--sv-gold); color: #0d2240; box-shadow: 0 5px 0 #a97307; }
+.sv-btn-gold:hover { background: #f5bb38; }
+.sv-btn-gold:active { box-shadow: 0 3px 0 #a97307; }
+.sv-btn-navy { background: #0d2240; color: #fff; }
+.sv-btn-navy:hover { background: #1b3b66; }
+.sv-btn-glass { background: rgba(8, 22, 41, 0.62); color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.38); }
+.sv-btn-glass:hover { background: rgba(8, 22, 41, 0.85); }
+
+/* ── Load the trailer ── */
+.sv-drop { animation: sv-drop 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+@keyframes sv-drop { from { transform: translateY(-170px) rotate(-7deg); } to { transform: none; } }
+
+/* Reveal: a small rise only. Content is never hidden, even without JS. */
+.sv-reveal { transform: translateY(26px); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.sv-reveal.sv-in { transform: none; }
+
+/* Inputs: 16px so iOS never zooms the page on focus */
+.sv-input {
+  width: 100%;
+  min-height: 50px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--sv-navy);
+  background: #fff;
+  border: 1.5px solid rgba(13, 34, 64, 0.42);
+  border-radius: 12px;
+  padding: 12px 14px;
+  outline: none;
+}
+.sv-input:focus { border-color: #17707a; box-shadow: 0 0 0 4px rgba(31, 138, 146, 0.2); }
+.sv-input::placeholder { color: rgba(13, 34, 64, 0.6); }
+
+@media (max-width: 767px) {
+  .sv-root { padding-bottom: 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-sunrays, .sv-rig, .sv-bounce, .sv-wheel, .sv-dashes, .sv-drop { animation: none !important; }
+  .sv-layer, .sv-reveal { transform: none; transition: none; }
+}

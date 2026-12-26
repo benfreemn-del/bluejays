@@ -17,6 +17,8 @@ const HIDE_PATTERNS = [
   // Client sites with their own brand-colored progress bar
   /^\/clients\/ghn-repair/,
   /^\/clients\/legacy-homes-adus/,
+  // Navy + gold brand: the blue bar clashes with it
+  /^\/clients\/sky-valley-hauling/,
 ];
 
 export default function ScrollProgressBar() {
