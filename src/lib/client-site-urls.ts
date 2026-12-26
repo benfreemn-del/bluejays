@@ -100,6 +100,13 @@ const CLIENT_SITES: Record<string, ClientSite> = {
     kind: "internal",
     href: "/clients/go-getters-junk-removal",
   },
+  // Sky Valley Hauling & Transport, Monroe WA. Free preview built
+  // 2026-12-26 from their Facebook page. No backend, no prices or
+  // reviews yet (form -> /api/clients/sky-valley-hauling/job).
+  "sky-valley-hauling": {
+    kind: "internal",
+    href: "/clients/sky-valley-hauling",
+  },
   // Honey Bee Pizzeria & Grinders, Hoodsport WA, and Crone & Co.
   // (Laura's gift and vintage shop). Free previews built 2026-12-12; Ben is offering
   // both sites for one $997 price.
